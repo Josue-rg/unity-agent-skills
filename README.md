@@ -114,6 +114,34 @@ On Windows:
 
 Installing only one skill leaves its routes to the others dead, so copy the whole folder unless you have a reason not to.
 
+## Compatibility
+
+| Unity | Status |
+|---|---|
+| Unity 6 (6000.x) | Primary target |
+| Unity 2022.3 LTS | Supported and reviewed |
+| Unity 2021.3 LTS | Mostly works; check the notes below |
+
+Version-specific APIs used in the skills:
+
+| API | Available since | Note |
+|---|---|---|
+| `Rigidbody.linearVelocity` | Unity 6 | Use `velocity` on older versions |
+| `Rigidbody2D.linearVelocity` | Unity 6 | Use `velocity` on older versions |
+| `FindFirstObjectByType` | 2023.1+ | `FindObjectOfType` is obsolete in Unity 6 |
+| `[SerializeReference]` | 2019.3+ | Needed for interfaces and abstract fields |
+| `[Min]` clamping | 2020.1+ | The attribute exists earlier; the Inspector clamp does not |
+| `double` serialization | 2020.2+ | Otherwise it serializes as `float` |
+| URP `Volume` post-processing | 2019+ | Built-in uses the Post Processing Stack v2 instead |
+
+If a snippet uses one of these and you are on an older version, the skill text or the table above names the alternative.
+
+## Changelog, contributing and agents
+
+- [CHANGELOG.md](CHANGELOG.md) — what changed in each version.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — the anatomy and the five rules a new skill must pass.
+- [AGENTS.md](AGENTS.md) — routing for Cursor, Codex and agents that read `AGENTS.md`.
+
 ## Principles behind this repo
 
 1. **One skill, one domain with one main decision.** If it bundles two unrelated jobs, it is two skills.
