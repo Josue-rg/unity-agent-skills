@@ -77,7 +77,7 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 |---|---|---|
 | [`unity-rendering`](skills/unity-rendering/SKILL.md) | Pipeline detection, materials, Shader Graph, batching, post-processing Volumes | **available** |
 | lighting | Baked vs realtime, lightmaps, probes, exposure | planned |
-| UI with uGUI | Canvas, layout groups, anchors, event system | next |
+| [`unity-ui-ugui`](skills/unity-ui-ugui/SKILL.md) | Canvases, anchors, Canvas Scaler, Layout Groups, screens and tabs | **available** |
 | UI with UI Toolkit | UXML, USS, data binding, runtime panels | planned |
 
 ## 8 · Animation & Audio
