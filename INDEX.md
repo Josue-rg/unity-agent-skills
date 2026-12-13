@@ -14,7 +14,7 @@ The pack is organized in **eight chapters** plus **one transversal contract**. C
 | 7 | Rendering, Materials, Lighting & UI | `rendering` |
 | 8 | Animation & Audio | `animation-audio` |
 
-A chapter is **not** a skill. A chapter can hold five skills; a skill covers one domain with one main decision. If it bundles two unrelated jobs, it is two skills.
+Looking for a symptom → skill table? See [SYMPTOMS.md](SYMPTOMS.md). A chapter is **not** a skill. A chapter can hold five skills; a skill covers one domain with one main decision. If it bundles two unrelated jobs, it is two skills.
 
 **Planned names are reserved.** A route to one is marked `(planned)`: the name is fixed, but there is no folder yet, so a loader cannot open it. When you hit one, do the work with the rules in the current skill and say in the report that the specialized skill is not available yet.
 
