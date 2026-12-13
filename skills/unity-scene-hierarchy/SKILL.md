@@ -25,9 +25,9 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 | If the job is… | Use |
 |---|---|
 | Moving folders or files in the Project | `unity-project-structure` |
-| Materials, textures, model import settings | `unity-asset-pipeline` |
-| Gameplay logic inside a component | `unity-code-style` |
-| Designing an `EditorWindow` or a `PropertyDrawer` | `unity-editor-scripting` |
+| Materials, textures, model import settings | `unity-asset-import` |
+| Gameplay logic inside a component | `unity-script-architecture` |
+| Designing an `EditorWindow` or a `PropertyDrawer` | `unity-editor-tooling` |
 | Tags, Layers, collision matrix, raycast masks, culling masks | `unity-tags-layers` |
 | Prefabs, Prefab Variants, nested Prefabs, overrides, Apply/Revert | `unity-prefabs` |
 

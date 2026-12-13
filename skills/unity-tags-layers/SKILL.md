@@ -25,8 +25,8 @@ Tags and Layers are not organization tools, not type systems and not labels. The
 |---|---|
 | Hierarchy, containers, Prefabs, static flags, bakes | `unity-scene-hierarchy` |
 | Serialized fields that hold a `LayerMask` or `Tag` | `unity-serialized-data` |
-| Custom `[TagSelector]` or `[Layer]` attributes and drawers | `unity-editor-scripting` |
-| Type checks, damage, health, gameplay state | `unity-code-style` |
+| Custom `[TagSelector]` or `[Layer]` attributes and drawers | `unity-editor-tooling` |
+| Type checks, damage, health, gameplay state | `unity-script-architecture` |
 
 ## The key decision: Tag, Layer, component or nothing
 

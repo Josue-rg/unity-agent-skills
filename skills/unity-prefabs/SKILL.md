@@ -27,7 +27,7 @@ Keep the contract small, the exceptions deliberate, and always know which level 
 |---|---|
 | Containers, transforms, naming, static flags, scene layout | `unity-scene-hierarchy` |
 | Serialized field defaults, validation, ScriptableObject data | `unity-serialized-data` |
-| Importing an FBX or a model as a Prefab | `unity-asset-pipeline` |
+| Importing an FBX or a model as a Prefab | `unity-asset-import` |
 | Colliders, Layers, hitboxes, collision matrix | `unity-tags-layers` |
 
 ## The key decision: which kind of object is this?

@@ -16,6 +16,8 @@ The pack is organized in **eight chapters** plus **one transversal contract**. C
 
 A chapter is **not** a skill. A chapter can hold five skills; a skill must hold one job. If a description needs an "and", it is two skills.
 
+**Planned names are reserved.** Skills route to them before they exist (`unity-lighting (planned)`), so the name is fixed now and a route never points at nothing. They are not folders yet.
+
 ---
 
 ## 0 · Visible-first contract
@@ -32,36 +34,37 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 |---|---|---|
 | [`unity-scene-hierarchy`](skills/unity-scene-hierarchy/SKILL.md) | Containers, transforms, naming, static flags, scene save safety | **available** |
 | [`unity-prefabs`](skills/unity-prefabs/SKILL.md) | Prefab base/Variant/nested, overrides, Apply/Revert, Prefab Mode | **available** |
-| scene loading and bootstrap | Additive loading, `SceneLoader`, single-event-system rule | planned |
-| editor tooling | Menus, windows, `PropertyDrawer`, custom inspectors | planned |
+| `unity-scene-loading` | Additive loading, `SceneLoader`, single-event-system rule | planned |
+| `unity-editor-tooling` | Menus, windows, `PropertyDrawer`, custom inspectors | planned |
 
 ## 2 · Inspector, Data & ScriptableObjects
 
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-serialized-data`](skills/unity-serialized-data/SKILL.md) | `[SerializeField]`, attributes, validation, ScriptableObject config vs state | **available** |
-| save and load serialization | Save files, versioning, migration of saved data | planned |
+| `unity-save-load` | Save files, versioning, migration of saved data | planned |
 
 ## 3 · Project Organization & Assets
 
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-project-structure`](skills/unity-project-structure/SKILL.md) | Folder layout, `.meta` GUIDs, git/LFS hygiene, naming, special folders, assemblies | **available** |
-| asset import | Model, texture and audio import settings; import presets | planned |
+| `unity-asset-import` | Model, texture and audio import settings; import presets | planned |
 
 ## 4 · C# Script Architecture
 
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-script-architecture`](skills/unity-script-architecture/SKILL.md) | Responsibility split, interfaces and events, lifecycle placement, allocation-free hot loops | **available** |
-| code conventions | Namespaces, file layout, naming, `#region` discipline, asmdef organization | planned |
+| `unity-code-conventions` | Namespaces, file layout, naming, `#region` discipline, asmdef organization | planned |
+| `unity-event-architecture` | Event channels, services, dependency direction between systems | planned |
 
 ## 5 · Maps & Worlds
 
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-worldbuilding`](skills/unity-worldbuilding/SKILL.md) | Tilemaps and Rule Tiles, Terrain, ProBuilder, modular kits and trim sheets, spawns, zones, level scale | **available** |
-| navigation | NavMesh bake, agents, off-mesh links, obstacles | planned |
+| `unity-navigation` | NavMesh bake, agents, off-mesh links, obstacles | planned |
 
 ## 6 · Physics, Collisions & Movement
 
@@ -69,16 +72,16 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 |---|---|---|
 | [`unity-tags-layers`](skills/unity-tags-layers/SKILL.md) | Tags, Layers, collision matrix, raycast masks, culling masks | **available** |
 | [`unity-physics-movement`](skills/unity-physics-movement/SKILL.md) | Body choice, movement APIs, FixedUpdate, tunneling, jitter, spawn explosions, character controllers | **available** |
-| 2D physics | Effectors, one-way platforms, joints 2D | planned |
+| `unity-2d-physics` | Effectors, one-way platforms, joints 2D | planned |
 
 ## 7 · Rendering, Materials, Lighting & UI
 
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-rendering`](skills/unity-rendering/SKILL.md) | Pipeline detection, materials, Shader Graph, batching, post-processing Volumes | **available** |
-| lighting | Baked vs realtime, lightmaps, probes, exposure | planned |
+| `unity-lighting` | Baked vs realtime, lightmaps, probes, exposure | planned |
 | [`unity-ui-ugui`](skills/unity-ui-ugui/SKILL.md) | Canvases, anchors, Canvas Scaler, Layout Groups, screens and tabs | **available** |
-| UI with UI Toolkit | UXML, USS, data binding, runtime panels | planned |
+| `unity-ui-toolkit` | UXML, USS, data binding, runtime panels | planned |
 
 ## 8 · Animation & Audio
 
@@ -86,7 +89,7 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 |---|---|---|
 | [`unity-animation`](skills/unity-animation/SKILL.md) | Animator Controllers, transitions, Blend Trees, layers and masks, root motion, Animation Events | **available** |
 | audio | Sources, mixers, groups, snapshots, spatial setup | **available** |
-| timeline and cutscenes | Timeline tracks, signals, binding | planned |
+| `unity-timeline` | Timeline tracks, signals, binding | planned |
 
 ---
 
