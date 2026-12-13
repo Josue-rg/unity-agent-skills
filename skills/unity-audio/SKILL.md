@@ -222,9 +222,10 @@ Pool size is a design decision: 12 voices is plenty for most games; 40 for a bul
 
 ## Delivery
 
-1. **What was added**: clips, sources, mixer groups, snapshots, with `Assets/` paths.
-2. **Routing**: which group each source uses.
-3. **What to tune**: volumes, distances, pitch ranges.
+1. **Created/changed** — clips, AudioSources, mixer groups, snapshots, pool.
+2. **Location** — `Assets/` paths; the scene object that owns each source; the mixer asset.
+3. **How to edit** — AudioSource Inspector (spatial blend, distance, priority); mixer groups and exposed parameters; per-clip import settings.
+4. **Still manual** — volumes and pitch ranges to tune by ear; any source left unrouted.
 
 ## Anti-patterns
 

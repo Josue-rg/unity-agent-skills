@@ -185,9 +185,10 @@ Full table and the avatar troubleshooting: `references/animator-setup.md`.
 
 ## Delivery
 
-1. **What was created**: controller, states, layers, blend trees, clips, with `Assets/` paths.
-2. **Parameters and events**: names, types, and which method each event calls.
-3. **What to tune in the Editor**: transition times, blend thresholds, event frames.
+1. **Created/changed** — Animator Controller, states, layers and masks, blend trees, clips, events.
+2. **Location** — `Assets/` paths for the controller and clips; the GameObject that owns the Animator.
+3. **How to edit** — Animator window: parameters, transitions, blend thresholds; event frames on the clip's import tab.
+4. **Still manual** — transition times and event frames to tune in play; avatar mapping if it is missing.
 
 ## Anti-patterns
 

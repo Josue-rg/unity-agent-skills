@@ -164,10 +164,10 @@ Recipes, listing overrides and the `PrefabStage` API: `references/prefab-mode-an
 
 ## Delivery
 
-1. **What was created or changed**: base Prefab, Variant, instance, or unpacked object, with the `Assets/` path.
-2. **Overrides left behind**: which properties, and on which instance.
-3. **What the user must Apply or Revert** by hand, and what it will affect.
-4. **Structural decisions**: new nesting, unpacked objects, or Variants created.
+1. **Created/changed** — base Prefab, Variant, instance or unpacked object.
+2. **Location** — `Assets/` path plus the level of the change: base, Variant, scene override or plain object.
+3. **How to edit** — Prefab Mode for structure; the instance's Inspector for overrides.
+4. **Still manual** — overrides to Apply or Revert, and what they will affect.
 
 ## Anti-patterns
 

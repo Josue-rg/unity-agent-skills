@@ -189,9 +189,10 @@ Masks and query APIs: `unity-tags-layers`.
 
 ## Delivery
 
-1. **Which approach and why**: dynamic, kinematic, `CharacterController` or transform.
-2. **What was configured**: colliders, body settings, detection mode, timestep if touched.
-3. **What to test in Play Mode**: walls, rest stability, spawn, slopes and moving platforms.
+1. **Created/changed** — body type, colliders, movement script, detection settings.
+2. **Location** — `Assets/` script path; the scene object and the components added to it.
+3. **How to edit** — Rigidbody or CharacterController Inspector; movement values as serialized fields.
+4. **Still manual** — Play Mode testing: walls, rest stability, spawn, slopes, moving platforms.
 
 ## Anti-patterns
 

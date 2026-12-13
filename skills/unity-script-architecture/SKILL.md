@@ -27,8 +27,8 @@ The rule that outranks the rest: **a class should be explainable in one sentence
 | Naming, namespaces, file layout, asmdefs | `unity-code-conventions` (planned) |
 | Serialized fields, `[SerializeField]`, ScriptableObject data | `unity-serialized-data` |
 | Visible-first structure instead of code-built objects | `unity-visual-first` |
-| Physics settings, Rigidbody tuning, movement | `unity-physics-movement`, chapter 6 |
-| Editor tooling | chapter 1 |
+| Physics settings, Rigidbody tuning, movement | `unity-physics-movement` |
+| Editor tooling | `unity-editor-tooling` (planned) |
 
 ## Decision 1: what kind of class is this?
 
@@ -175,9 +175,10 @@ Allocation sources, profiling and pooling: `references/hot-loops.md`.
 
 ## Delivery
 
-1. **What was created or split**: classes and their single responsibility.
-2. **How systems connect**: interfaces, events or references, and where they are removed.
-3. **Where the code runs**: which lifecycle method, and what was moved out of hot loops.
+1. **Created/changed** — classes, splits, event and interface wiring.
+2. **Location** — `Assets/` script paths and the GameObjects they sit on.
+3. **How to edit** — serialized fields in the Inspector; subscriptions in each component.
+4. **Still manual** — scene wiring that depends on other objects, and behaviour to verify in Play Mode.
 
 ## Anti-patterns
 

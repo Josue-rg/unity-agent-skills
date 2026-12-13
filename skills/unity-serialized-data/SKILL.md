@@ -211,10 +211,10 @@ Full patterns: `references/validation-and-defaults.md`.
 
 ## Delivery
 
-1. **What was added or changed**: fields, attributes, serializable groups, ScriptableObjects, and where each one is edited.
-2. **What moved out of code**: each hardcoded value or reference, and its new home.
-3. **Data safety notes**: renames with `[FormerlySerializedAs]`, changed defaults, required migration.
-4. **What must be reviewed in the Inspector**: references to assign, limits to confirm.
+1. **Created/changed** — fields, attributes, serializable groups, ScriptableObjects.
+2. **Location** — the component and its scene or Prefab; `Assets/` path for each asset.
+3. **How to edit** — the Inspector group and field names; the asset itself.
+4. **Still manual** — references to assign, renames that need `[FormerlySerializedAs]`, migrations for changed defaults.
 
 ## Anti-patterns
 

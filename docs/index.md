@@ -9,7 +9,7 @@ title: Unity Agent Skills
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Josue-rg/unity-agent-skills/blob/main/LICENSE)
 [![Skills](https://img.shields.io/badge/skills-13-brightgreen.svg)](https://github.com/Josue-rg/unity-agent-skills)
-[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20opencode-black.svg)](https://github.com/Josue-rg/unity-agent-skills)
+[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20opencode%20%7C%20Codex-black.svg)](https://github.com/Josue-rg/unity-agent-skills)
 
 [Source repository](https://github.com/Josue-rg/unity-agent-skills) · [Index](https://github.com/Josue-rg/unity-agent-skills/blob/main/INDEX.md) · [License](https://github.com/Josue-rg/unity-agent-skills/blob/main/LICENSE)
 
@@ -27,7 +27,7 @@ These skills are the standard.
 
 ## Install
 
-Copy the skills you want into your agent's skills folder.
+Copy the whole folder: the skills route to each other, and installing one leaves its routes dead.
 
 ```bash
 git clone https://github.com/Josue-rg/unity-agent-skills.git
@@ -39,13 +39,7 @@ cp -r unity-agent-skills/skills/* ~/.claude/skills/
 cp -r unity-agent-skills/skills/* ~/.config/opencode/skills/
 ```
 
-Or copy a single skill:
-
-```bash
-cp -r unity-agent-skills/skills/unity-visual-first ~/.claude/skills/
-```
-
-If you only install one, install **unity-visual-first**. It is the contract the other twelve assume: keep work visible and editable in the Editor instead of hidden in code.
+Start with **unity-visual-first**: it is the contract the other twelve assume — keep work visible and editable in the Editor instead of hidden in code.
 
 ---
 
@@ -119,7 +113,7 @@ skills/<name>/
 └── references/     depth, opened only when the task needs it
 ```
 
-Each `SKILL.md` is under 200 lines and follows the same shape: purpose, when it applies, when it does **not**, a decision table, rules, a verification checklist, delivery format and anti-patterns.
+Each `SKILL.md` is under ~200 lines and follows the same shape: purpose, when it applies, when it does **not**, a decision table, rules, a verification checklist, delivery format and anti-patterns.
 
 The `references/` files are read only when needed, so the agent keeps its context small and its answers consistent.
 
@@ -130,7 +124,7 @@ The `references/` files are read only when needed, so the agent keeps its contex
 1. **One skill, one job.** If the description needs an "and", it is two skills.
 2. **Decisions, not theory.** Tables and defaults, not explanations.
 3. **Verification.** Every skill ends with a checklist the agent can actually check.
-4. **No overlap.** When two skills would rule on the same thing, one is trimmed.
+4. **Routing instead of overlap.** Each skill declares when it does *not* apply and which skill takes over.
 5. **Agent-agnostic.** Plain Markdown, no vendor lock-in.
 
 ---

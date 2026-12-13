@@ -218,9 +218,10 @@ The gameplay system calls `Set`; it does not know `Image`, `fillAmount` or the C
 
 ## Delivery
 
-1. **Screens created** and their `Assets/` paths.
-2. **Structure**: canvases, scaler settings, layout groups, tabs.
-3. **What to check at other resolutions** and with the safe area.
+1. **Created/changed** — screens, canvases, tabs, layouts.
+2. **Location** — `Assets/` Prefab paths; the Canvas in the scene.
+3. **How to edit** — the screen Prefab (anchors, scaler, layout groups); the Canvas Scaler in the Inspector.
+4. **Still manual** — checking other resolutions and the safe area, and assigning references inside the Prefab.
 
 ## Anti-patterns
 
