@@ -32,24 +32,28 @@ namespace UnityAgentSkills.Audits
 
             foreach (var canvas in FindAll<Canvas>())
             {
+                // Nested canvases exist for rebuild isolation and inherit the root scaler.
+                if (!canvas.isRootCanvas) continue;
                 if (canvas.renderMode == RenderMode.WorldSpace) continue;
                 if (!canvas.TryGetComponent<CanvasScaler>(out _))
                 {
-                    report.AppendLine($"Canvas without CanvasScaler: {canvas.name}");
+                    report.AppendLine($"root Canvas without CanvasScaler: {canvas.name}");
                     issues++;
                 }
             }
 
-            int blocking = 0;
+            int review = 0;
             foreach (var graphic in FindAll<Graphic>())
             {
                 if (!graphic.raycastTarget) continue;
                 if (graphic.GetComponentInParent<Selectable>() != null) continue;
-                blocking++;
+                review++;
             }
 
-            if (blocking > 0)
-                report.AppendLine($"{blocking} decorative graphics still have Raycast Target on");
+            // A full-screen modal backdrop is supposed to block raycasts, so this is a
+            // review hint, not an issue.
+            if (review > 0)
+                report.AppendLine($"{review} graphics with Raycast Target and no Selectable: confirm they are modal backdrops, not decoration");
 
             if (issues == 0)
                 Debug.Log("[Audit] UI: no structural issues.");

@@ -19,6 +19,7 @@ namespace UnityAgentSkills.Audits
             var report = new StringBuilder();
             var seen = new Dictionary<string, int>();
             int used = 0;
+            int free = 0;
 
             for (int i = FirstUserLayer; i < 32; i++)
             {
@@ -33,7 +34,7 @@ namespace UnityAgentSkills.Audits
 
                 if (string.IsNullOrEmpty(name))
                 {
-                    report.AppendLine($"layer {i} is free");
+                    free++;
                     continue;
                 }
 
@@ -45,7 +46,6 @@ namespace UnityAgentSkills.Audits
                     seen[name] = i;
             }
 
-            int free = 23 - used;
             var header = $"[Audit] user layers: {used}/23 used, {free} free";
 
             if (report.Length == 0)
