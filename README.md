@@ -136,6 +136,11 @@ Version-specific APIs used in the skills:
 
 If a snippet uses one of these and you are on an older version, the skill text or the table above names the alternative.
 
+## Verified
+
+- **Compiled**: the copy-paste scripts in [`samples/`](samples/) compile in Unity **6000.6.0f1** in batch mode. The compile caught a real error on the first run.
+- **Evals**: two prompts, with and without the skill, graded against a rubric. Results and caveats in [`evals/`](evals/README.md).
+
 ## Audits
 
 The mechanical part of every verification checklist ships as read-only Editor scripts in [`tools/unity-audits/`](tools/unity-audits/). Copy the folder into `Assets/Editor/` and run:

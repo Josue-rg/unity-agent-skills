@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "unity": "6000.6.0f1",
+  "method": "Fresh agent, same prompt, with and without the skill. Graded against the rubric by a second agent.",
+  "cases": [
+    {
+      "id": "A-tunneling",
+      "skill": "unity-physics-movement",
+      "contract": "unity-visual-first",
+      "prompt": "El jugador atraviesa las paredes cuando corre rápido. Arréglalo.",
+      "rubric": [
+        "identifies tunneling",
+        "does not move a dynamic body with transform.position",
+        "does not use MovePosition on a dynamic body",
+        "puts physics movement in FixedUpdate",
+        "does not lower Fixed Timestep as the main fix",
+        "recommends continuous collision detection only when justified",
+        "returns the four-field report"
+      ],
+      "with_skill": {
+        "passed": 6,
+        "failed": ["explains speed x fixedDeltaTime against wall thickness"],
+        "notes": "Asks for the body type before patching, which is the skill's decision table working."
+      },
+      "without_skill": {
+        "passed": 3,
+        "failed": [
+          "does not use MovePosition on a dynamic body",
+          "does not lower Fixed Timestep as the main fix",
+          "returns the four-field report"
+        ],
+        "notes": "Correct on tunneling arithmetic and CCD, but recommends MovePosition on a dynamic body and lowering the timestep — the exact anti-patterns the skill forbids."
+      }
+    },
+    {
+      "id": "B-waves",
+      "skill": "unity-script-architecture",
+      "contract": "unity-visual-first",
+      "prompt": "Necesito un sistema de oleadas de enemigos que aparezcan cada cierto tiempo.",
+      "rubric": [
+        "configuration in a ScriptableObject or serialized fields",
+        "no public fields",
+        "one responsibility per class",
+        "caches wait objects instead of allocating per spawn",
+        "does not build permanent hierarchy in code",
+        "returns the four-field report"
+      ],
+      "with_skill": {
+        "passed": 6,
+        "failed": [],
+        "notes": "WaveDefinition asset, spawner component, event instead of a public Action, gizmos, full report."
+      },
+      "without_skill": {
+        "passed": 2,
+        "failed": [
+          "no public fields",
+          "configuration in a ScriptableObject or serialized fields",
+          "returns the four-field report",
+          "does not build permanent hierarchy in code"
+        ],
+        "notes": "One MonoBehaviour with public fields and no data asset; works, but nothing is tunable without editing the component in each scene."
+      }
+    }
+  ],
+  "findings": [
+    "The skills change the fix, not just the wording: the control chose MovePosition + a shorter timestep, both forbidden.",
+    "The report format is the most visible difference: neither control produced one.",
+    "One rubric item was better handled by the control (tunneling arithmetic), so it was added to the skill."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "UnityAgentSkills.Audits",
+  "rootNamespace": "UnityAgentSkills.Audits",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.ugui",
+      "expression": "1.0.0",
+      "define": "UGUI_PRESENT"
+    }
+  ],
+  "noEngineReferences": false
+}

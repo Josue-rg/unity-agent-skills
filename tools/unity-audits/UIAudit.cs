@@ -1,5 +1,7 @@
 // Read-only uGUI audit. Reports, never modifies the scene.
 // Install: copy this folder to Assets/Editor/UnityAgentSkills/ and use Tools > Audit.
+// Compiled only when com.unity.ugui is present (see the asmdef version define).
+#if UGUI_PRESENT
 using System.Text;
 using UnityEditor;
 using UnityEngine;
@@ -65,3 +67,4 @@ namespace UnityAgentSkills.Audits
         }
     }
 }
+#endif

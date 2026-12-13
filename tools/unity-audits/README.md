@@ -15,7 +15,7 @@ Assets/Editor/UnityAgentSkills/
 └── UIAudit.cs
 ```
 
-Any folder named `Editor` keeps them out of the build.
+Any folder named `Editor` keeps them out of the build. The `.asmdef` sets `UGUI_PRESENT` only when `com.unity.ugui` exists, so `UIAudit.cs` compiles in projects without uGUI instead of breaking the build.
 
 ## Menus
 

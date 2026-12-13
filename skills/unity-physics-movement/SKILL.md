@@ -128,6 +128,8 @@ Touching `Fixed Timestep` to "fix" jitter is usually wrong: it changes the behav
 
 An object passes through a wall when it moves further in one step than the wall is thick.
 
+**Do the arithmetic before changing anything:** `speed × Time.fixedDeltaTime`. At 50 Hz, 60 m/s is 1.2 m per step, so a 0.2 m wall is invisible to the body. Most "the collider is broken" reports end here.
+
 | Fix | When |
 |---|---|
 | `CollisionDetectionMode.Continuous` on the fast body | Fast dynamic bodies |

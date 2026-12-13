@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format follows
 
 ### Added
 
+- `samples/`: the copy-paste scripts, compiled in Unity 6000.6.0f1 in batch mode.
+- `evals/`: two A/B cases with rubrics and results.
+- `tools/unity-audits/`: read-only Editor checks.
+- `SYMPTOMS.md`: 45 symptom-to-skill routes.
+- `unity-scene-loading` skill.
 - `tools/check_skills.py`: validates frontmatter, folder/name agreement, required
   sections, the delivery contract, broken and orphan references, planned markers,
   code fences and size limits. `--self-test` runs its own fixtures.
@@ -28,6 +33,8 @@ All notable changes to this project are documented here. Format follows
 
 ### Fixed
 
+- `UIAudit.cs` did not compile without `com.unity.ugui`; now guarded by an asmdef version define.
+- Tunneling now starts with the speed x fixed-step arithmetic, the only rubric item the control answer got right.
 - Prefabs: `Apply All` does not move position or rotation; nested applies target the
   outermost Prefab; override listing covers property and object overrides.
 - Multi-scene ownership: `EventSystem`, `AudioListener` and global `Volume` are one
