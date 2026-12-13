@@ -32,18 +32,22 @@ skills/
   unity-serialized-data/
     SKILL.md
     references/
+  unity-tags-layers/
+    SKILL.md
+    references/
 ```
 
 The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX.md).
 
 ## Status
 
-Early development. Two skills are complete and the template is settled; the rest are being written one at a time.
+Early development. Three skills are complete and the template is settled; the rest are being written one at a time.
 
 | Skill | Status |
 |-------|--------|
 | `unity-scene-hierarchy` | available |
 | `unity-serialized-data` | available |
+| `unity-tags-layers` | available |
 | project structure and folder conventions | planned |
 | C# conventions and script architecture | planned |
 | MCP workflow: when to drive Unity from the agent | planned |

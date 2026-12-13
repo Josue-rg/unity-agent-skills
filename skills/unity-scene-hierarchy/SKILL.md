@@ -1,6 +1,6 @@
 ---
 name: unity-scene-hierarchy
-description: Organizes Unity scenes, Hierarchy containers, parent/child transforms, static flags, Tags, Layers, Prefabs and Prefab Variants so the result stays clean and hand-editable in the Editor. Use when creating or restructuring a scene, cleaning up a messy Hierarchy, choosing between a base Prefab, a Prefab Variant or a plain scene object, or adjusting Tags, Layers, the collision matrix or static flags.
+description: Organizes Unity scenes, Hierarchy containers, parent/child transforms, static flags, Prefabs and Prefab Variants so the result stays clean and hand-editable in the Editor. Use when creating or restructuring a scene, cleaning up a messy Hierarchy, choosing between a base Prefab, a Prefab Variant or a plain scene object, or deciding which objects should be marked static.
 ---
 
 # Scenes, Hierarchy and Prefabs
@@ -16,7 +16,7 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 - Creating a new scene, or restructuring an existing one.
 - Cleaning a Hierarchy with loose objects, duplicated names or meaningless containers.
 - Deciding whether something belongs in the scene, as a Prefab, or as a Prefab Variant.
-- Adjusting Tags, Layers, the collision matrix or static flags.
+- Adjusting static flags for baking and batching.
 - Preparing objects so someone else can edit them later.
 
 ## When it does not apply
@@ -27,6 +27,7 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 | Materials, textures, model import settings | `unity-asset-pipeline` |
 | Gameplay logic inside a component | `unity-code-style` |
 | Designing an `EditorWindow` or a `PropertyDrawer` | `unity-editor-scripting` |
+| Tags, Layers, collision matrix, raycast masks, culling masks | `unity-tags-layers` |
 
 ## The key decision: scene object, Prefab or Variant
 
@@ -77,28 +78,11 @@ Full templates, scene by scene: `references/scene-templates.md`.
 7. **Maximum depth 4–5 levels.** Beyond that nobody finds anything, in the Project or the Hierarchy.
 8. **Do not build hierarchy from code** (`Instantiate` in `Awake`, `new GameObject`) when the structure is fixed. It hides the design and breaks hand editing.
 
-## Tags
+## Filtering is not structure
 
-| Use a Tag for… | Do not use a Tag for… |
-|---|---|
-| Point identifiers: `Player`, `MainCamera`, `Respawn` | Categories: `Enemy`, `Weapon`, `Interactable` |
-| Rare, unique lookups (`CompareTag` in one place) | States: `IsDead`, `IsOpen` |
-| APIs that require one | Factions, types, anything that grows |
+Tags, Layers, the collision matrix and culling masks are **not** part of hierarchy design. They decide what can see, touch and hit an object, and they live in project settings shared by every scene.
 
-For categories and states, use **components, interfaces or ScriptableObjects**. A new Tag is debt: it cannot be renamed without breaking references in code.
-
-## Layers
-
-Layers are for **physics, raycasts and culling**. Nothing else.
-
-| A new Layer is justified if… | Example |
-|---|---|
-| It needs different collisions than everything else | `PlayerHitbox`, `EnemyHitbox` |
-| A raycast must ignore it | `IgnoreRaycast`, `Water` |
-| A camera must see or hide it | `MinimapOnly` |
-| A trigger must only react to certain objects | `Interactable` |
-
-If you add a Layer or change the **collision matrix**, say so explicitly in the delivery: it is project configuration, it affects every scene, and it does not show up in the scene diff.
+This skill only cares that things are where they belong. For filtering, use **`unity-tags-layers`**.
 
 ## Static flags
 
@@ -116,7 +100,7 @@ Marking everything `Static` "so it optimizes" is a frequent and expensive mistak
 
 An object that moves **cannot** carry static flags: the result is ghost geometry in the bake. `LightmapStatic` no longer exists as such; its current equivalent is `ContributeGI`.
 
-Per-flag detail and how to set them from code: `references/static-flags-and-layers.md`.
+Per-flag detail and how to set them from code: `references/static-flags.md`.
 
 ## Prefabs and overrides
 
@@ -170,7 +154,7 @@ Read the resulting hierarchy and check:
 Short, verifiable summary, always in this order:
 
 1. **What was created or changed**: containers, GameObjects, Prefabs, Variants.
-2. **Project settings touched**: Tags, Layers, collision matrix, static flags. If nothing was touched, say so.
+2. **Project settings touched**: static flags. If nothing was touched, say so.
 3. **Where each change lives**: base Prefab, Variant, scene override or plain scene object.
 4. **What is left pending** for manual editing (for example: "assign the `Canvas` reference in the Inspector").
 
@@ -183,7 +167,7 @@ Short, verifiable summary, always in this order:
 | Scaling the parent to "make it bigger" | Skews children, colliders and normals | Scale the mesh, or adjust each child |
 | Instantiating Prefabs and editing them in the scene | Invisible overrides that get lost | Prefab Mode or a Prefab Variant |
 | Marking everything `Static` | Batching memory, broken bakes | Flag by flag, justified |
-| A new Tag per enemy type | Debt that cannot be renamed | Component or ScriptableObject |
+| Adding a Layer to label a type of object | Consumes one of 24 permanent slots | Component, or `unity-tags-layers` |
 | Building the scene in `Awake()` | Not editable, not debuggable | Assemble it in the Editor |
 | Blind `Apply` on a shared Prefab | Overwrites other instances' settings | Review overrides before applying |
 
@@ -193,5 +177,5 @@ Short, verifiable summary, always in this order:
 |---|---|
 | `references/scene-templates.md` | You need the full hierarchy for a specific scene type |
 | `references/prefabs-and-overrides.md` | You must choose between Prefab, Variant or instance, or resolve overrides |
-| `references/static-flags-and-layers.md` | Static flags, Layers, Tags or the collision matrix are involved |
+| `references/static-flags.md` | Static flags, baking, batching or occlusion are involved |
 | `references/editor-api.md` | You are about to modify scenes or Prefabs from code |
