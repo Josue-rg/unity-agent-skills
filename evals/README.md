@@ -35,7 +35,7 @@ An agent received **only the 14 name+description pairs** ([`descriptions.txt`](d
 
 **Do not read this as "the pack routes perfectly".** The set was written by the
 pack author, who knows the descriptions; the prompts reuse the vocabulary of the
-skill that should answer them. A 25/25 ceiling on a friendly set means the
+skill that should answer them. A 26/26 ceiling on a friendly set means the
 descriptions are mutually distinguishable on these cases — nothing more.
 
 The residual risk is `unity-visual-first`: its description is the broadest, and it
@@ -92,7 +92,7 @@ asset, a component, an event and gizmos.
 **Proves:** the skills change API choices, structure and the final report. Two
 independent prompts, same pattern.
 
-**Proves (trigger):** on the 25 prompts above, an agent that sees only the
+**Proves (trigger):** on the 26 prompts above, an agent that sees only the
 descriptions picks the intended skill every time, including the ten near-misses.
 
 **Does not prove:** general trigger accuracy. The prompt set is author-written and

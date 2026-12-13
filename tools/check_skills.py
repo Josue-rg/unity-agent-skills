@@ -11,6 +11,7 @@ Exits 1 on any error so it can gate a pull request.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tempfile
@@ -70,6 +71,59 @@ def load_index(root: Path):
                 planned.add(m.group(1))
     categories = set(re.findall(r"\|\s*`([a-z][a-z-]*)`\s*\|\s*$", text, re.M))
     return planned, categories, text
+
+
+def check_evals(root: Path) -> list[str]:
+    """The eval matrix must be reconstructible from its own data."""
+    evals = root / "evals"
+    prompts_path = evals / "trigger-prompts.json"
+    results_path = evals / "trigger-results.json"
+    if not prompts_path.exists() or not results_path.exists():
+        return []
+
+    try:
+        data = json.loads(prompts_path.read_text(encoding="utf-8"))
+        results = json.loads(results_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"evals: invalid JSON ({exc})"]
+
+    errors: list[str] = []
+    prompts = data.get("prompts", [])
+    ids = [prompt.get("id") for prompt in prompts]
+    if len(ids) != len(set(ids)):
+        errors.append("evals/trigger-prompts.json: duplicate prompt ids")
+    known = set(ids)
+
+    assigned: list[int] = []
+    for skill, roles in data.get("matrix", {}).items():
+        positives = roles.get("positives", [])
+        negatives = roles.get("negatives", [])
+        if len(positives) != 3:
+            errors.append(f"evals: {skill} has {len(positives)} positives (expected 3)")
+        if len(negatives) != 2:
+            errors.append(f"evals: {skill} has {len(negatives)} negatives (expected 2)")
+        assigned += positives + negatives
+
+    if len(assigned) != len(set(assigned)):
+        errors.append("evals: a prompt has more than one matrix role")
+
+    not_in_matrix = set(data.get("notInMatrix", []))
+    missing = known - set(assigned) - not_in_matrix
+    if missing:
+        errors.append(f"evals: prompts without a role: {sorted(missing)}")
+    unknown = (set(assigned) | not_in_matrix) - known
+    if unknown:
+        errors.append(f"evals: ids that do not exist: {sorted(unknown)}")
+
+    observed = results.get("observed", [])
+    if {entry.get("id") for entry in observed} != known:
+        errors.append("evals/trigger-results.json: observed ids do not match the prompts")
+    correct = sum(1 for entry in observed if entry.get("ok"))
+    score = results.get("score", {})
+    if score.get("correct") != correct or score.get("total") != len(observed):
+        errors.append("evals/trigger-results.json: score does not match the observations")
+
+    return errors
 
 
 def run(root: Path) -> list[str]:
@@ -197,6 +251,7 @@ def run(root: Path) -> list[str]:
             if not (root / link).exists():
                 errors.append(f"{md_name}: broken link -> {link}")
 
+    errors.extend(check_evals(root))
     return errors
 
 
