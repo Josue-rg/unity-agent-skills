@@ -1,5 +1,6 @@
 ---
 name: unity-serialized-data
+category: data-inspector
 description: Places and exposes Unity data correctly through the serialization system — private [SerializeField] fields, Inspector attributes, validation, and ScriptableObject configuration assets — without magic numbers, broken references, or runtime state leaking into design data. Use when adding or reviewing serialized fields, designing a component's Inspector, creating a ScriptableObject for stats or tables, moving hardcoded values into configuration, or fixing references that are missing or values that reset themselves.
 ---
 

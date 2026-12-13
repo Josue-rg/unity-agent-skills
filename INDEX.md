@@ -1,20 +1,115 @@
 # Skill index
 
-Catalog of what exists and what is missing. Each skill is a folder under `skills/` with a `SKILL.md` and, when it needs depth, a `references/` folder.
+The pack is organized in **eight chapters** plus **one transversal contract**. Chapters are navigation; skills are jobs.
 
-## Available
-
-| Skill | What it solves | It activates when |
+| # | Chapter | `category` |
 |---|---|---|
-| [`unity-scene-hierarchy`](skills/unity-scene-hierarchy/SKILL.md) | Scenes, Hierarchy containers, Prefabs, Prefab Variants, Tags, Layers and static flags | You create or restructure a scene, clean up a Hierarchy, choose between Prefab and Variant, or adjust Layers and flags |
-| [`unity-serialized-data`](skills/unity-serialized-data/SKILL.md) | Serialized fields, Inspector attributes, validation, and ScriptableObject configuration assets | You add or review serialized fields, design an Inspector, create stats or tables, or move hardcoded values into configuration |
-| [`unity-tags-layers`](skills/unity-tags-layers/SKILL.md) | Tags, Layers, collision matrix, raycast masks and camera culling masks | A collision or raycast misbehaves, you add a Tag or Layer, or you set up hitboxes, triggers or camera filters |
-| [`unity-prefabs`](skills/unity-prefabs/SKILL.md) | Prefab architecture: base Prefabs, Variants, nested Prefabs, overrides, Apply/Revert and Prefab Mode | You create or edit a Prefab or Variant, resolve overrides, flatten nesting, or recover a Missing Prefab |
-| [`unity-visual-first`](skills/unity-visual-first/SKILL.md) | Keeps generated work visible and hand-editable: visible-first decisions, runtime generation rules, safe Editor edits and change reports | Anything is generated or modified from a prompt and someone will review, present or edit it later |
+| 0 | Visible-first contract | `contract` |
+| 1 | Editor, Hierarchy & Scenes | `editor-scenes` |
+| 2 | Inspector, Data & ScriptableObjects | `data-inspector` |
+| 3 | Project Organization & Assets | `project-assets` |
+| 4 | C# Script Architecture | `script-architecture` |
+| 5 | Maps & Worlds | `worlds` |
+| 6 | Physics, Collisions & Movement | `physics` |
+| 7 | Rendering, Materials, Lighting & UI | `rendering` |
+| 8 | Animation & Audio | `animation-audio` |
 
-## Being defined
+A chapter is **not** a skill. A chapter can hold five skills; a skill must hold one job. If a description needs an "and", it is two skills.
 
-The rest of the plan is still being scoped. A skill qualifies only if it is a narrow job, has a clear default answer, fixes something the agent currently gets wrong, and can be verified with a checklist.
+---
+
+## 0 · Visible-first contract
+
+Transversal. Applies to every other chapter, which is why it is not inside one.
+
+| Skill | What it solves | Status |
+|---|---|---|
+| [`unity-visual-first`](skills/unity-visual-first/SKILL.md) | Visible-first decisions, runtime generation rules, Editor code layout, change reports | **available** |
+
+## 1 · Editor, Hierarchy & Scenes
+
+| Skill | What it solves | Status |
+|---|---|---|
+| [`unity-scene-hierarchy`](skills/unity-scene-hierarchy/SKILL.md) | Containers, transforms, naming, static flags, scene save safety | **available** |
+| [`unity-prefabs`](skills/unity-prefabs/SKILL.md) | Prefab base/Variant/nested, overrides, Apply/Revert, Prefab Mode | **available** |
+| scene loading and bootstrap | Additive loading, `SceneLoader`, single-event-system rule | planned |
+| editor tooling | Menus, windows, `PropertyDrawer`, custom inspectors | planned |
+
+## 2 · Inspector, Data & ScriptableObjects
+
+| Skill | What it solves | Status |
+|---|---|---|
+| [`unity-serialized-data`](skills/unity-serialized-data/SKILL.md) | `[SerializeField]`, attributes, validation, ScriptableObject config vs state | **available** |
+| save and load serialization | Save files, versioning, migration of saved data | planned |
+
+## 3 · Project Organization & Assets
+
+| Skill | What it solves | Status |
+|---|---|---|
+| project structure | Folders, `.meta`, `.gitignore`, assembly definitions, naming | planned |
+| asset import pipeline | Model, texture and audio import settings; import presets | planned |
+
+## 4 · C# Script Architecture
+
+| Skill | What it solves | Status |
+|---|---|---|
+| code conventions | Naming, namespaces, file layout, `[SerializeField]` vs property | planned |
+| architecture patterns | Component composition, events vs singletons, interfaces, state machines | planned |
+
+## 5 · Maps & Worlds
+
+| Skill | What it solves | Status |
+|---|---|---|
+| level composition (3D) | Module kits, blockout, scale and grid discipline | planned |
+| tilemaps (2D) | Tilemap, tile palette, rule tiles, sorting | planned |
+| navigation | NavMesh bake, agents, off-mesh links, obstacles | planned |
+
+## 6 · Physics, Collisions & Movement
+
+| Skill | What it solves | Status |
+|---|---|---|
+| [`unity-tags-layers`](skills/unity-tags-layers/SKILL.md) | Tags, Layers, collision matrix, raycast masks, culling masks | **available** |
+| rigidbody setup | Mass, drag, interpolation, collision detection modes, joints | planned |
+| character movement | Character controller vs rigidbody, ground check, slopes, steps | planned |
+| 2D physics | `Rigidbody2D`, effectors, one-way platforms | planned |
+
+## 7 · Rendering, Materials, Lighting & UI
+
+| Skill | What it solves | Status |
+|---|---|---|
+| materials and shaders | Material assets, shader selection, GPU instancing, variants | planned |
+| lighting | Baked vs realtime, lightmaps, probes, exposure | planned |
+| render pipeline | URP/Built-in configuration, renderer features, post-processing | planned |
+| UI with uGUI | Canvas, layout groups, anchors, event system | planned |
+| UI with UI Toolkit | UXML, USS, data binding, runtime panels | planned |
+
+## 8 · Animation & Audio
+
+| Skill | What it solves | Status |
+|---|---|---|
+| animation | Animator controllers, blend trees, transitions, import settings | planned |
+| timeline and cutscenes | Timeline tracks, signals, binding | planned |
+| audio | Sources, mixers, groups, snapshots, spatial setup | planned |
+
+---
+
+## Why the folders are flat
+
+```
+skills/
+  unity-scene-hierarchy/
+    SKILL.md
+    references/
+```
+
+Skill loaders (Claude Code, opencode, most agent runtimes) discover `skills/<name>/SKILL.md`. Nesting by chapter — `skills/01-editor/scene-hierarchy/SKILL.md` — silently breaks discovery in some clients.
+
+So the chapter lives in two places that cannot break anything:
+
+1. `category:` in each `SKILL.md` frontmatter.
+2. The grouping in this file.
+
+---
 
 ## Anatomy of a skill
 
@@ -28,12 +123,12 @@ skills/<name>/
 
 `SKILL.md`:
 
-1. **Frontmatter**: `name` (slug, matching the folder) and `description` (what it does **and** when it activates).
+1. **Frontmatter**: `name` (slug, matching the folder), `category` (one of the nine above) and `description` (what it does **and** when it activates).
 2. **Purpose**: two or three lines. The rule that outranks the others.
 3. **When it applies / when it does not**: prevents overlap with other skills.
-4. **Key decision**: the table that resolves 80% of cases.
+4. **Key decision**: the table or tree that resolves 80% of cases.
 5. **Rules**: numbered, verifiable, with a clear default.
-6. **Verification**: a checklist the agent can actually check before handing off.
+6. **Verification**: a checklist the agent can check before handing off.
 7. **Delivery**: the format of the final summary.
 8. **Anti-patterns**: what not to do, and what breaks.
 9. **References**: which file to open, and in which case.
@@ -44,3 +139,13 @@ Style rules:
 - No theory: a skill decides, it does not teach.
 - Tables and checklists before paragraphs.
 - One default. Alternatives are mentioned, not offered.
+
+---
+
+## Rules for adding a skill
+
+1. **One job.** If the name or the description needs an "and", split it.
+2. **A default answer.** Five valid options and no recommendation is an article, not a skill.
+3. **Fixes something the agent gets wrong today.** Otherwise it is noise.
+4. **Verifiable.** There is a checklist that says when it is done.
+5. **No overlap.** If another skill already rules on it, either this one wins and the other is trimmed, or this one is dropped. Two skills with the same rule means the agent picks one at random.

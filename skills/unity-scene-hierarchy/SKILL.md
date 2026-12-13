@@ -1,5 +1,6 @@
 ---
 name: unity-scene-hierarchy
+category: editor-scenes
 description: Organizes Unity scenes and Hierarchy containers — grouping, parent/child transforms, naming, static flags and scene save safety — so the scene stays hand-editable in the Editor. Use when creating or restructuring a scene, cleaning up a messy Hierarchy, fixing non-uniform parent scale or reset transforms, or deciding which objects should be marked static.
 ---
 
