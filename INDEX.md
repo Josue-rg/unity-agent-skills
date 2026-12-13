@@ -75,10 +75,9 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 
 | Skill | What it solves | Status |
 |---|---|---|
-| materials and shaders | Material assets, shader selection, GPU instancing, variants | planned |
+| [`unity-rendering`](skills/unity-rendering/SKILL.md) | Pipeline detection, materials, Shader Graph, batching, post-processing Volumes | **available** |
 | lighting | Baked vs realtime, lightmaps, probes, exposure | planned |
-| render pipeline | URP/Built-in configuration, renderer features, post-processing | planned |
-| UI with uGUI | Canvas, layout groups, anchors, event system | planned |
+| UI with uGUI | Canvas, layout groups, anchors, event system | next |
 | UI with UI Toolkit | UXML, USS, data binding, runtime panels | planned |
 
 ## 8 · Animation & Audio
