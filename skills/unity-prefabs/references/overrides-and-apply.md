@@ -10,10 +10,12 @@ A stored difference between an instance and its source asset.
 
 | Kind | Stored as | Example |
 |---|---|---|
-| Property | `PropertyModification` | `_health = 150`, position, colour |
+| Property | `PropertyModification` | `_health = 150`, scale, colour |
 | Added object | Added child or component | A shield, an extra `BoxCollider` |
 | Removed object | Removed child or component | A Variant without the tail |
 | Name | `m_Name` modification | `Enemy_Grunt (2)` renamed to `Boss` |
+
+Root position and rotation are **default overrides**, not `PropertyModification` entries; that is why applying does not move other instances (section 4).
 
 Structural overrides (added/removed objects) are what turn a clean instance into an unmaintainable one.
 
@@ -34,6 +36,11 @@ static void ReportOverrides(GameObject instanceRoot)
         return;
     }
 
+    // Values: scale, colours, component fields
+    foreach (var mod in PrefabUtility.GetPropertyModifications(instanceRoot, null))
+        Debug.Log($"Property {mod.propertyPath} = {mod.value}");
+
+    // Structure: added or removed children and components
     List<ObjectOverride> objectOverrides =
         PrefabUtility.GetObjectOverrides(instanceRoot, true);
 
@@ -80,7 +87,7 @@ What it does apply:
 | Component values | The new value becomes the default everywhere |
 | Added or removed children | The structure changes for all instances |
 | Added or removed components | Same |
-| The instance name | Every instance keeps the `(1)` style name |
+| The instance name | The asset and every instance get that name |
 
 That last one is the quiet one: an instance renamed `Boss` and applied renames the asset, and every instance inherits the name.
 
@@ -105,13 +112,16 @@ Rule: **if the change is structural and permanent, it belongs in a Variant or in
 
 ## 6. Nested resolution order
 
-When an instance sits inside another Prefab, an override can be stored at more than one level. The innermost wins:
+When an instance sits inside another Prefab, an override can be stored at more than one level. The **most specific instance wins**:
 
 ```
 Base asset
-  └── Parent Prefab (override here beats the base)
-        └── Scene instance (override here beats everything)
+  └── Nested Prefab asset
+        └── Parent Prefab instance (beats the assets)
+              └── Scene instance (beats everything)
 ```
+
+Order: scene instance > outer Prefab instance > nested Prefab asset > base asset.
 
 Practical consequences:
 

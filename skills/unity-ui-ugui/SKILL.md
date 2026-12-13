@@ -74,7 +74,7 @@ Rules:
 1. **One Canvas per screen**, plus **nested Canvases for elements that change every frame** (health bar, timer). A nested Canvas isolates its rebuild from the rest.
 2. **Disable the screen root, not every child.** `SetActive(false)` on the Canvas root is one operation.
 3. **`CanvasGroup` for fading and interaction blocking.** `alpha = 0` and `interactable = false` without disabling the object, so tweens keep working.
-4. **One `EventSystem` per scene.** Two means double clicks and broken input.
+4. **One `EventSystem` active across the loaded scenes.** Two means double clicks and broken input. With a Bootstrap, it lives there.
 
 ---
 
@@ -212,7 +212,7 @@ The gameplay system calls `Set`; it does not know `Image`, `fillAmount` or the C
 - [ ] No fixed pixel positions on responsive elements.
 - [ ] Dynamic elements sit in their own nested Canvas.
 - [ ] `Raycast Target` off on decorative graphics.
-- [ ] One `EventSystem` in the scene.
+- [ ] One `EventSystem` active across the loaded scenes.
 - [ ] Each screen is a Prefab and is activated, not built in code.
 - [ ] Tabs are sub-containers with one `ToggleGroup`.
 
@@ -233,7 +233,7 @@ The gameplay system calls `Set`; it does not know `Image`, `fillAmount` or the C
 | `anchoredPosition` inside a Layout Group | Overwritten on rebuild | Let the group position it |
 | Text updated in `Update` | Rebuild per frame | Update on change |
 | `Raycast Target` on everything | Blocks clicks, costs raycasts | Disable on decoration |
-| Two `EventSystem`s | Double input | One per scene |
+| Two `EventSystem`s | Double input | One active, in the Bootstrap |
 | Recreating a screen to reset it | Loses state, costs allocations | Reset values |
 
 ## References

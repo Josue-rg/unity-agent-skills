@@ -12,13 +12,12 @@ using UnityEngine.Rendering;
 
 static void Report()
 {
-    var quality = QualitySettings.renderPipeline;      // per-quality override
-    var graphics = GraphicsSettings.currentRenderPipeline;
-    var effective = quality != null ? quality : graphics;
+    // Already includes the per-quality override.
+    var effective = GraphicsSettings.currentRenderPipeline;
 
     Debug.Log(effective == null
         ? "Built-in Render Pipeline"
-        : $"{effective.GetType().Name} (quality: {quality != null})");
+        : effective.GetType().Name);
 }
 ```
 
@@ -29,7 +28,13 @@ static void Report()
 | `HDRenderPipelineAsset` | HDRP |
 | Custom `RenderPipelineAsset` | Custom SRP |
 
-The **quality override wins**. Checking only `QualitySettings` gives the wrong answer when it is null; checking only `GraphicsSettings` gives the wrong answer when a quality level overrides it.
+`GraphicsSettings.currentRenderPipeline` is the **effective** pipeline: it already reflects `QualitySettings.renderPipeline`. Use `GraphicsSettings.defaultRenderPipeline` when you want the project-level asset regardless of quality.
+
+If you prefer the explicit form:
+
+```csharp
+var effective = QualitySettings.renderPipeline ?? GraphicsSettings.defaultRenderPipeline;
+```
 
 `Project Settings → Graphics → Scriptable Render Pipeline Settings` shows the project-level asset; `Project Settings → Quality` shows the per-level one.
 

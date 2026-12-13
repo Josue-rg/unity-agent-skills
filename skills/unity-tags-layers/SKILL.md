@@ -215,7 +215,7 @@ Creating them by code, and the diff/merge rules: `references/project-settings.md
 | Splitting an object into children to fake a second Tag | Child transforms, colliders and overrides for nothing | One component with the data |
 | Creating a Layer with no query behind it | Consumes an index forever | Component |
 | `1 << 31` | Overflows to a negative mask | `LayerMask.GetMask` |
-| `Physics.Raycast(..., mask: -1)` | Hits everything, including triggers and UI colliders | Explicit mask |
+| `Physics.Raycast(..., mask: -1)` | Hits every layer; whether it hits triggers depends on `QueryTriggerInteraction` | Explicit mask |
 | Changing the matrix silently | Global change invisible in the scene diff | Report it |
 | Storing a Layer name in a string | Rename breaks it with no compiler error | `LayerMask` field |
 | Hiding UI with a culling mask | Overlay canvases ignore it | Disable the canvas or use a camera stack |

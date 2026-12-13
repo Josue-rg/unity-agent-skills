@@ -124,7 +124,7 @@ Details, ducking and effects: `references/mixer-and-groups.md`.
 
 ## The listener
 
-- Exactly **one** active `AudioListener` per scene. Usually on the camera.
+- Exactly **one active** `AudioListener` across the loaded scenes. Usually on the camera of the active scene.
 - Two listeners produce a warning and unpredictable spatialisation.
 - In a split-screen or multi-camera setup, disable the listener on all but one camera.
 
@@ -143,6 +143,9 @@ AudioSource.PlayClipAtPoint(clip, position);
 Use a pool:
 
 ```csharp
+using UnityEngine;
+using UnityEngine.Audio;
+
 public class SfxPool : MonoBehaviour
 {
     [SerializeField] private int _size = 12;
@@ -208,7 +211,7 @@ Pool size is a design decision: 12 voices is plenty for most games; 40 for a bul
 
 ## Verification before delivery
 
-- [ ] One `AudioListener` per scene.
+- [ ] One `AudioListener` active across the loaded scenes.
 - [ ] Every source routed to a mixer group.
 - [ ] 2D or 3D chosen per clip's role.
 - [ ] `Doppler Level` set to 0 unless wanted.
@@ -227,7 +230,7 @@ Pool size is a design decision: 12 voices is plenty for most games; 40 for a bul
 
 | Anti-pattern | Why it hurts | Do this instead |
 |---|---|---|
-| Two `AudioListener`s | Duplicated, broken spatialisation | One per scene |
+| Two `AudioListener`s | Duplicated, broken spatialisation | One active; disable the rest |
 | `Play` for overlapping SFX | Cuts the previous sound | `PlayOneShot` |
 | `PlayClipAtPoint` per shot | Object churn, GC | Pool |
 | Per-source volume sliders | No global mix, inconsistent scenes | Mixer groups |

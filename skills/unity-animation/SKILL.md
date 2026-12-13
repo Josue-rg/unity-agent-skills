@@ -135,7 +135,7 @@ public void OnHitWindow(int on) => _combat.SetHitWindow(on == 1);
 
 Rules:
 
-1. **Renaming or moving the method breaks the event silently.** No compile error, no console warning — the action simply stops happening. Rename only with a full-project search for the animation asset.
+1. **Renaming it, or moving it to another GameObject, breaks the event silently.** No compile error, no console warning — the action simply stops happening. Moving it between components on the same GameObject is fine.
 2. **One parameter, primitive.** Anything more complex belongs in the component.
 3. **Events fire at a frame of the clip**, so they are frame-rate independent but tied to the clip. Retiming the clip moves them.
 4. **For state logic, prefer `StateMachineBehaviour`** (`OnStateEnter` / `OnStateExit`). It survives renames and does not live in the clip.
