@@ -1,0 +1,9 @@
+# Normaliza saltos de línea para que los diffs sean estables entre Windows/macOS/Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.fbx binary
+*.unitypackage binary
