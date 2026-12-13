@@ -1,6 +1,7 @@
 ---
 name: unity-project-structure
-category: project-assets
+metadata:
+  category: project-assets
 description: Keeps a Unity project's folders, assets, third-party packages, sandbox scenes and naming clean while protecting .meta GUIDs, git hygiene and build settings. Use when creating or reorganizing Assets folders, moving or renaming assets, isolating Asset Store imports, separating prototype scenes from production, or fixing broken references after a file move.
 ---
 
@@ -88,7 +89,7 @@ Full layout, including feature-based and type-based variants: `references/folder
 | No `(1)`, `Copy`, `Final`, `Final2` | Versioning belongs to git |
 | `PascalCase` for folders and assets | Consistent sorting and search |
 | `snake_case` only for data files if you already use it | Pick one and never mix |
-| The script file name **equals** the class name | Otherwise the component cannot be attached |
+| The script file name **equals** the class name | Required for `MonoBehaviour` and `ScriptableObject`; a plain C# class is free to differ |
 
 The last one is not cosmetic: rename `PlayerController.cs` to `Player.cs` without renaming the class and every component using it becomes `Missing (Mono Script)`.
 

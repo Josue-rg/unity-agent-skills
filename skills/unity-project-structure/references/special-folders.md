@@ -120,7 +120,7 @@ Rules:
 | One Editor asmdef per area | Keeps `UnityEditor` out of runtime |
 | Editor asmdef references the runtime it operates on | Otherwise it cannot see the types |
 | Runtime asmdefs never reference the Editor one | Build would fail |
-| `autoReferenced: true` on shared assemblies | `Assembly-CSharp` and other asmdefs see them |
+| `autoReferenced: true` on shared assemblies | The predefined assemblies (`Assembly-CSharp`) reference it automatically; other asmdefs still need an explicit entry in `references` |
 | Add asmdefs when the project passes ~50 scripts | Below that, the overhead is not worth it |
 
 Pitfall: after adding an asmdef, code that "suddenly cannot find" a type usually needs an explicit reference or the package's assembly (for example `Unity.TextMeshPro`).

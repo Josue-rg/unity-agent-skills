@@ -1,6 +1,7 @@
 ---
 name: unity-scene-hierarchy
-category: editor-scenes
+metadata:
+  category: editor-scenes
 description: Organizes Unity scenes and Hierarchy containers — grouping, parent/child transforms, naming, static flags and scene save safety — so the scene stays hand-editable in the Editor. Use when creating or restructuring a scene, cleaning up a messy Hierarchy, fixing non-uniform parent scale or reset transforms, or deciding which objects should be marked static.
 ---
 
@@ -25,9 +26,9 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 | If the job is… | Use |
 |---|---|
 | Moving folders or files in the Project | `unity-project-structure` |
-| Materials, textures, model import settings | `unity-asset-import` |
+| Materials, textures, model import settings | `unity-asset-import` (planned) |
 | Gameplay logic inside a component | `unity-script-architecture` |
-| Designing an `EditorWindow` or a `PropertyDrawer` | `unity-editor-tooling` |
+| Designing an `EditorWindow` or a `PropertyDrawer` | `unity-editor-tooling` (planned) |
 | Tags, Layers, collision matrix, raycast masks, culling masks | `unity-tags-layers` |
 | Prefabs, Prefab Variants, nested Prefabs, overrides, Apply/Revert | `unity-prefabs` |
 
@@ -37,7 +38,7 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 |---|---|---|
 | Repeats across scenes, or several times in one | **Prefab** → `unity-prefabs` | Single source of truth |
 | Is unique to this scene (lights, spawn points, level triggers) | **Scene object** | A Prefab here only adds indirection |
-| Is two copies that live only here | Copy in the scene | A Prefab only pays off when it is reused |
+| Two copies in one scene, never reused elsewhere | Copy in the scene | By the time a third appears, make it a Prefab |
 | Is configuration without a transform (stats, tables, dialogue) | **ScriptableObject** → `unity-serialized-data` | Needs no hierarchy |
 | Groups other objects for readability | **Empty container** | Real structure, no components |
 
@@ -71,7 +72,7 @@ Full templates, scene by scene: `references/scene-templates.md`.
 
 ## Hierarchy rules
 
-1. **Nothing loose at the root** except the setup container. If an object sits at the root, someone failed to decide where it belongs.
+1. **Nothing loose at the root** except top-level containers. If an object sits at the root without being a container, someone failed to decide where it belongs.
 2. **Reset the transform when parenting**: `localPosition = (0,0,0)`, `localRotation = identity`, `localScale = (1,1,1)`. Exception: when the local offset is part of the design (a grip, a sight).
 3. **Never non-uniform scale on a parent.** It skews children, colliders and normals. Scale the mesh, not the container.
 4. **Containers at the origin, no scale, no rotation.** A rotated container is a trap for the next person.

@@ -104,10 +104,16 @@ public class WeaponDefinition : ScriptableObject
 [Serializable]
 public class MovementSettings
 {
-    [Min(0f)] public float speed = 6f;
-    [Min(0f)] public float acceleration = 40f;
-    [Range(0f, 1f)] public float airControl = 0.5f;
+    [SerializeField, Min(0f)] private float _speed = 6f;
+    [SerializeField, Min(0f)] private float _acceleration = 40f;
+    [SerializeField, Range(0f, 1f)] private float _airControl = 0.5f;
+
+    public float Speed => _speed;
+    public float Acceleration => _acceleration;
+    public float AirControl => _airControl;
 }
 
 [SerializeField] private MovementSettings _movement = new();
 ```
+
+Public fields in a nested `[Serializable]` type are common, but the house rule is the same as everywhere: private field, `[SerializeField]`, public property for reading.

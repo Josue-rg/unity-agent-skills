@@ -66,7 +66,7 @@ When the voice limit (~32) is reached, the lowest-priority voices are stolen. Se
 
 ## 5. The listener
 
-- One `AudioListener` per scene, on the camera or the player.
+- Exactly **one active** `AudioListener` across the loaded scenes, on the main camera. Disable the listeners of any additional loaded camera.
 - `AudioListener.volume` is the master, above the mixer.
 - `AudioListener.pause` pauses everything; the mixer does not.
 - Spatialisation is computed from **the listener's** position, not the camera's, unless they are the same object.

@@ -1,6 +1,7 @@
 ---
 name: unity-tags-layers
-category: physics
+metadata:
+  category: physics
 description: Configures Unity Tags, Layers, the Layer Collision Matrix, raycast LayerMasks and camera culling masks so physics queries hit only what they should. Use when a collision or raycast does not behave, when assigning or creating Tags and Layers, when setting up hitboxes, trigger zones or camera visibility filters, or when auditing project-wide filtering settings.
 ---
 
@@ -25,7 +26,7 @@ Tags and Layers are not organization tools, not type systems and not labels. The
 |---|---|
 | Hierarchy, containers, Prefabs, static flags, bakes | `unity-scene-hierarchy` |
 | Serialized fields that hold a `LayerMask` or `Tag` | `unity-serialized-data` |
-| Custom `[TagSelector]` or `[Layer]` attributes and drawers | `unity-editor-tooling` |
+| Custom `[TagSelector]` or `[Layer]` attributes and drawers | `unity-editor-tooling` (planned) |
 | Type checks, damage, health, gameplay state | `unity-script-architecture` |
 
 ## The key decision: Tag, Layer, component or nothing
@@ -77,7 +78,7 @@ if (gameObject.CompareTag("Player")) { }
 |---|---|
 | 32 Layers total, indices `0–31` | Plan them; they run out permanently |
 | `0–7` are built-in (`Default`, `TransparentFX`, `Ignore Raycast`, `Water`, `UI`, plus empty slots) | Do not rename them; other packages expect them |
-| User Layers start at `8` | 24 usable |
+| User Layers start at `8` | 23 usable (`8–30`) |
 | Index `31` is used by Editor tooling internally | Leave it free |
 | `1 << 31` overflows `int` (becomes negative) | `LayerMask.GetMask("Name")` instead of manual shifts |
 | Layers are stored by **index**, not name | Renaming keeps the index; clearing the name breaks every meaning |

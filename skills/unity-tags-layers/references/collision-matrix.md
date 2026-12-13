@@ -11,7 +11,7 @@ Reference for `unity-tags-layers`. The matrix decides what **collides and trigge
 | 3D | `Project Settings → Physics` | `Physics.IgnoreLayerCollision` | `ProjectSettings/DynamicsManager.asset` |
 | 2D | `Project Settings → Physics 2D` | `Physics2D.IgnoreLayerCollision` | `ProjectSettings/Physics2DSettings.asset` |
 
-A project can have both (3D world with 2D UI mechanics). They do not share Layers or pairs.
+A project can have both (3D world with 2D UI mechanics). They share the same Layers; only the collision matrices are separate.
 
 ---
 

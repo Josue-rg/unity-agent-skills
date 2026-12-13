@@ -1,6 +1,7 @@
 ---
 name: unity-visual-first
-category: contract
+metadata:
+  category: contract
 description: Keeps AI-assisted Unity work visible and editable in the Editor — scene objects, Prefabs, components and serialized fields instead of hierarchies built in Awake, materials created at runtime or logic hidden in code — using safe Editor APIs and reporting every change with its exact location. Use when generating or modifying anything in a Unity project from a prompt, especially scenes, levels, UI, Prefabs and gameplay systems that someone will have to review, present or edit by hand later.
 ---
 
@@ -103,7 +104,9 @@ Safe editing APIs in detail: `unity-scene-hierarchy` (scenes) and `unity-prefabs
 
 ## The report
 
-Every task ends with the same four lines. No exceptions, no prose.
+Every task ends with these four fields, plus an optional `WARNING:` line. No prose.
+
+Domain skills list the same fields with their own detail; none may drop the location or the manual-edit field.
 
 ```
 1. Created/changed:  <what>, <type>
@@ -114,7 +117,7 @@ Every task ends with the same four lines. No exceptions, no prose.
 
 **Bad:**
 
-> He creado el sistema de enemigos.
+> I created the enemy system.
 
 **Good:**
 

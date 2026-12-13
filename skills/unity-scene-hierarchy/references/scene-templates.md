@@ -58,12 +58,26 @@ Bootstrap
 └── PERSISTENT_UI
     ├── Canvas_Fade
     ├── Canvas_Pause
-    └── Canvas_Notifications
+    ├── Canvas_Notifications
+    └── EventSystem
 ```
 
 - One `EventSystem` for the whole game: it lives here.
+- One `AudioListener`: on the main camera, and only one active across all loaded scenes.
 - No duplicated global managers in level scenes.
 - If a level needs its own manager, it is a level manager, not a global one, and it goes in `SYSTEMS`.
+
+### Who owns the singletons when scenes load additively
+
+| Object | Owner | Rule |
+|---|---|---|
+| `EventSystem` | Bootstrap | Exactly one active across loaded scenes. Without a Bootstrap, one in the first scene that loads |
+| `AudioListener` | Main camera of the active scene | Exactly one active; disable the listeners of other loaded scenes |
+| Global `Volume` | Bootstrap (or the persistent UI scene) | One base look; local volumes stay in their own scene |
+| Managers | Bootstrap | Persistent; never duplicated in a level |
+| Main camera | The level, unless the game uses one persistent camera | One active camera, or an explicit stack |
+
+"One per scene" is only correct while the game loads a single scene at a time. With additive loading, these become "one active in the loaded set".
 
 ---
 

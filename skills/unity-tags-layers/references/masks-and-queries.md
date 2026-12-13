@@ -117,7 +117,7 @@ Illegitimate: using the culling mask to hide UI from an Overlay canvas. Disable 
 
 | Code | Problem | Fix |
 |---|---|---|
-| `Physics.Raycast(o, d, out h, 10f)` | Mask omitted: hits everything | Pass the mask |
+| `Physics.Raycast(o, d, out h, 10f)` | Mask omitted: defaults to `DefaultRaycastLayers` (everything except `Ignore Raycast`) | Pass the mask |
 | `Physics.Raycast(o, d, out h, 10f, ~mask)` | Inverted | `mask` |
 | `1 << LayerMask.NameToLayer(name)` | `-1` when missing, `31` overflows | Validate, or `GetMask` |
 | `mask == (1 << layer)` | Fails when the mask has more than one bit | `(mask & bit) != 0` |

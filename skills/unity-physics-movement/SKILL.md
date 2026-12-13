@@ -1,6 +1,7 @@
 ---
 name: unity-physics-movement
-category: physics
+metadata:
+  category: physics
 description: Chooses and drives Unity bodies correctly — dynamic Rigidbody, kinematic bodies, CharacterController or plain transform — with the right movement API, FixedUpdate integration, and fixes for tunneling, jitter, spawn explosions and moving-platform bugs. Use when implementing player or object movement, choosing between Rigidbody and CharacterController, debugging pass-through walls, vibration at rest, or objects launching on spawn.
 ---
 
@@ -202,7 +203,7 @@ Masks and query APIs: `unity-tags-layers`.
 | `SimpleMove` and adding gravity | Gravity applied twice | `Move` and own gravity |
 | Camera in `Update` | Visible jitter | `LateUpdate` |
 | Spawning inside geometry | Body launched across the map | Spawn clear, cap depenetration |
-| `MeshCollider` convex on a dynamic body | Wrong shape, expensive | Primitive colliders, or convex |
+| Non-convex `MeshCollider` on a dynamic body | Invalid for dynamic bodies; auto-convexed on import and expensive | Primitives, or `Convex` on a simple mesh |
 | One `Rigidbody` on parent and children | Compound body chaos | One body at the root |
 | Lowering `Fixed Timestep` to fix jitter | Retunes the entire project | Fix interpolation and the code |
 | Mass ratio 1:1000 | Unstable stacking | Keep within ~10× |

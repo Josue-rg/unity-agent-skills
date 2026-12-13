@@ -55,7 +55,7 @@ static void AddLayer(string layer)
         return;
     }
 
-    Debug.LogError("No free Layers left (24 user slots, 8-30).");
+    Debug.LogError("No free Layers left (23 user slots, 8-30).");
 }
 ```
 

@@ -17,7 +17,7 @@ Four lines, always, in this order:
 
 Rules:
 
-- **Exact.** `Assets/Prefabs/Enemies/Enemy_Grunt.prefab`, not "en la carpeta de enemigos".
+- **Exact.** `Assets/Prefabs/Enemies/Enemy_Grunt.prefab`, not "in the enemies folder".
 - **Typed.** Say whether it is a scene object, a Prefab base, a Variant, an override or an asset.
 - **Actionable.** Line 3 names the fields. Line 4 says what is missing.
 - **No prose.** If a paragraph is needed, something is wrong with the project structure.

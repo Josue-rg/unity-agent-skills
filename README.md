@@ -93,21 +93,30 @@ Early development. Thirteen skills are complete, organized in **eight chapters p
 
 ## Installation
 
-Until the first release, clone the repository and copy the skills you want into your agent's skills directory:
+Until the first release, clone the repository and copy the skills into your agent's skills directory:
 
 ```bash
 git clone https://github.com/Josue-rg/unity-agent-skills.git
 
 # Claude Code / agents that use ~/.claude/skills
-cp -r unity-agent-skills/skills/unity-scene-hierarchy ~/.claude/skills/
+cp -r unity-agent-skills/skills/* ~/.claude/skills/
 
 # opencode
-cp -r unity-agent-skills/skills/unity-scene-hierarchy ~/.config/opencode/skills/
+cp -r unity-agent-skills/skills/* ~/.config/opencode/skills/
 ```
+
+On Windows:
+
+```powershell
+.\install.ps1                              # -> %USERPROFILE%\.claude\skills
+.\install.ps1 -Target C:\path\to\skills    # any agent folder
+```
+
+Installing only one skill leaves its routes to the others dead, so copy the whole folder unless you have a reason not to.
 
 ## Principles behind this repo
 
-1. **One skill, one job.** If the description needs an "and", it's two skills.
+1. **One skill, one domain with one main decision.** If it bundles two unrelated jobs, it is two skills.
 2. **Progressive disclosure.** Short entry file, deep references loaded on demand.
 3. **Opinionated, not exhaustive.** A default that works beats five options.
 4. **Verify before writing.** Inspect the project before generating files into it.
@@ -117,6 +126,14 @@ cp -r unity-agent-skills/skills/unity-scene-hierarchy ~/.config/opencode/skills/
 ## Contributing
 
 Issues and PRs are welcome. If you want to add a skill, open an issue describing the exact job it does before writing it — scope creep is the main failure mode here.
+
+Before opening a PR, run the validator:
+
+```bash
+python tools/check_skills.py
+```
+
+It checks frontmatter, folder/name agreement, `metadata.category`, broken references, mentions of skills that do not exist, code fences and size limits. CI runs it on every push and pull request.
 
 ## License
 

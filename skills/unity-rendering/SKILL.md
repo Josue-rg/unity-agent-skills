@@ -1,6 +1,7 @@
 ---
 name: unity-rendering
-category: rendering
+metadata:
+  category: rendering
 description: Works inside the project's actual render pipeline — URP, HDRP, Built-in or the URP 2D renderer — creating compatible materials, Shader Graphs and post-processing Volumes without pink materials, hidden material instances or broken batching. Use when creating or fixing materials, a Shader Graph shows pink, colours look wrong after a pipeline change, draw calls are high, or post-processing needs to be added or tuned.
 ---
 
@@ -28,7 +29,7 @@ Get that wrong and the result is a pink mesh that looks like a crash, plus a hun
 | Static flags for baking | `unity-scene-hierarchy` |
 | Import settings for textures and models | `unity-asset-import` (planned) |
 | UI Canvas and layout | `unity-ui-ugui` |
-| Creating a mesh or a prop | the Blender repo |
+| Creating a mesh or a prop | the separate Blender skills repo |
 
 ---
 
@@ -89,7 +90,7 @@ renderer.sharedMaterial.color = Color.red;
 
 Reading or writing `.material` in `Update` creates one copy per frame. That is a memory leak that looks like a colour bug.
 
-3. **One material per look, not per object.** Ten objects sharing a material batch; ten materials do not.
+3. **One material per look, not per object.** Sharing a material enables instancing and static batching; the SRP Batcher still batches different materials that use the same shader.
 4. **Expose parameters with names that mean something** (`_BaseColor`, `_EmissionStrength`), with `[Header]` groups in the shader.
 5. **No `_MainTex` from a Built-in material** reused in URP: the property names differ (`_BaseMap` in URP Lit).
 
@@ -117,7 +118,7 @@ URP and HDRP use the **Volume** system:
 
 | Concept | Rule |
 |---|---|
-| Global Volume | One per scene, for the base look: tonemapping, colour grading, vignette |
+| Global Volume | One for the loaded scene set, for the base look: tonemapping, colour grading, vignette |
 | Local Volume | For a zone: underwater, interior, cave. With a collider and a blend distance |
 | Profile | A shared asset, not one per volume |
 | Priority | Higher wins; do not stack two globals with the same priority |

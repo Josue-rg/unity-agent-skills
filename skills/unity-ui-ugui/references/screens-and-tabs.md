@@ -103,7 +103,7 @@ Tweens must survive a disabled object or be stopped on disable; a tween that kee
 
 | Piece | Rule |
 |---|---|
-| `EventSystem` | Exactly one per scene |
+| `EventSystem` | Exactly one **active** across the loaded scenes; with a Bootstrap it lives there |
 | Input module | `StandaloneInputModule` (legacy) or `InputSystemUIInputModule` (new Input System) |
 | `GraphicRaycaster` | Required on every Canvas that takes input |
 | Keyboard/controller navigation | `Navigation` settings on `Selectable`; set a default selected element |
@@ -121,4 +121,4 @@ Without a default selected element, controller and keyboard navigation start now
 - [ ] Tabs use one `ToggleGroup` and one panel each.
 - [ ] Popups stack; the modal backdrop blocks clicks.
 - [ ] Transitions use `CanvasGroup` and finish or stop on disable.
-- [ ] One `EventSystem`, correct input module, default selection set.
+- [ ] One `EventSystem` active across the loaded scenes, correct input module, default selection set.

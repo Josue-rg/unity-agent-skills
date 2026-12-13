@@ -1,6 +1,7 @@
 ---
 name: unity-serialized-data
-category: data-inspector
+metadata:
+  category: data-inspector
 description: Places and exposes Unity data correctly through the serialization system — private [SerializeField] fields, Inspector attributes, validation, and ScriptableObject configuration assets — without magic numbers, broken references, or runtime state leaking into design data. Use when adding or reviewing serialized fields, designing a component's Inspector, creating a ScriptableObject for stats or tables, moving hardcoded values into configuration, or fixing references that are missing or values that reset themselves.
 ---
 
@@ -25,9 +26,9 @@ The question that drives everything: **where does this value live, and who is al
 | If the job is… | Use |
 |---|---|
 | Hierarchy, Prefabs and scene references between Prefab and scene | `unity-scene-hierarchy` |
-| Naming, class structure, SOLID, general C# conventions | `unity-code-conventions` |
-| Custom drawers, `PropertyAttribute` or Inspector windows | `unity-editor-tooling` |
-| How systems talk to each other (event channels, services) | `unity-event-architecture` |
+| Naming, class structure, SOLID, general C# conventions | `unity-code-conventions` (planned) |
+| Custom drawers, `PropertyAttribute` or Inspector windows | `unity-editor-tooling` (planned) |
+| How systems talk to each other (event channels, services) | `unity-event-architecture` (planned) |
 
 ## The key decision: where does this value live?
 

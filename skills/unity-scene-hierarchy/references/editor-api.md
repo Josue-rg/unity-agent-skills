@@ -39,6 +39,7 @@ static GameObject CreateContainer(string name, Transform parent = null)
 static void Parent(Transform child, Transform parent)
 {
     Undo.SetTransformParent(child, parent, "Parent " + child.name);
+    Undo.RecordObject(child, "Reset local transform");
 
     child.localPosition = Vector3.zero;
     child.localRotation = Quaternion.identity;

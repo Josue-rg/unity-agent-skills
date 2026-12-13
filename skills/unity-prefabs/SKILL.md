@@ -1,6 +1,7 @@
 ---
 name: unity-prefabs
-category: editor-scenes
+metadata:
+  category: editor-scenes
 description: Designs and edits Unity Prefabs, Prefab Variants and nested Prefabs, and manages instance overrides, Apply/Revert and Prefab Mode without losing manual work. Use when creating a Prefab or Prefab Variant, deciding what belongs in the base, editing a Prefab from the Editor or from a script, resolving or reverting overrides, flattening a nesting chain, unpacking an instance, or recovering from a Missing Prefab.
 ---
 
@@ -27,7 +28,7 @@ Keep the contract small, the exceptions deliberate, and always know which level 
 |---|---|
 | Containers, transforms, naming, static flags, scene layout | `unity-scene-hierarchy` |
 | Serialized field defaults, validation, ScriptableObject data | `unity-serialized-data` |
-| Importing an FBX or a model as a Prefab | `unity-asset-import` |
+| Importing an FBX or a model as a Prefab | `unity-asset-import` (planned) |
 | Colliders, Layers, hitboxes, collision matrix | `unity-tags-layers` |
 
 ## The key decision: which kind of object is this?
@@ -86,7 +87,7 @@ The budget: when the same property is overridden across many instances, the base
 | **Revert All** | Discards the instance's overrides | Returning to the asset state |
 | **Revert (property)** | Discards one override | Removing an accidental change |
 
-The trap: **`Apply All` also applies the instance's position, rotation and name.** One click moves every other instance. Review the override list before applying, and prefer property-level Apply.
+`Apply All` does **not** move the Prefab: the root's position and rotation are instance data and are never applied. The real trap is **scale, component values, added or removed children and components, and the instance name** — applying those changes every other instance.
 
 On a Variant instance, `Apply All` writes into the **Variant asset**, never into the base. On a base-Prefab instance, it writes into the base and every Variant inherits it.
 
@@ -127,7 +128,7 @@ Resolution order: the **innermost** override wins, then the outer instances, the
 
 Unpacking is irreversible in practice: the object becomes plain scene hierarchy with no source asset. Use it only for a genuine one-off, and say so in the delivery.
 
-If you see a noticed conflict when applying a structural override on a nested Prefab, the change belongs one level up or down. Do not force it.
+If Unity reports a conflict when you apply a structural override on a nested Prefab, the change belongs one level up or down. Do not force it.
 
 ## Editing from code
 
@@ -172,7 +173,7 @@ Recipes, listing overrides and the `PrefabStage` API: `references/prefab-mode-an
 
 | Anti-pattern | Why it hurts | Do this instead |
 |---|---|---|
-| Editing an instance and hitting `Apply All` | Pushes position and name to every instance | Property-level Apply, or Prefab Mode |
+| Editing an instance and hitting `Apply All` | Pushes scale, values and structural overrides to every instance | Property-level Apply, or Prefab Mode |
 | Structural changes on a scene instance | Invisible overrides, lost on Revert | Variant or Prefab Mode |
 | A Variant that overrides 70% of the base | Inheritance fights you on every change | New Prefab |
 | Three levels of nesting | Nobody knows which override wins | Flatten to two |

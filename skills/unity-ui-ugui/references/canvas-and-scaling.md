@@ -26,7 +26,7 @@ Overlay ignores camera culling masks entirely. If the UI must be hidden from a c
 | Screen Match Mode | Match Width Or Height |
 | Match | 0.5 landscape balanced; 1.0 height critical; 0.0 width critical |
 
-How match works: at `0` the UI scales with width, at `1` with height, at `0.5` with a blend. A portrait phone with match `0` makes everything tiny; match `1` makes it huge. Test both aspects.
+How match works: at `0` the UI scales with width, at `1` with height, at `0.5` with a blend. Neither is universally right: `0` guarantees content fits horizontally, `1` vertically. Choose by which dimension must not overflow, then test portrait, ultrawide and 4:3.
 
 ### When to use the other modes
 

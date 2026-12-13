@@ -2,7 +2,7 @@
 
 The pack is organized in **eight chapters** plus **one transversal contract**. Chapters are navigation; skills are jobs.
 
-| # | Chapter | `category` |
+| # | Chapter | `metadata.category` |
 |---|---|---|
 | 0 | Visible-first contract | `contract` |
 | 1 | Editor, Hierarchy & Scenes | `editor-scenes` |
@@ -16,7 +16,7 @@ The pack is organized in **eight chapters** plus **one transversal contract**. C
 
 A chapter is **not** a skill. A chapter can hold five skills; a skill must hold one job. If a description needs an "and", it is two skills.
 
-**Planned names are reserved.** Skills route to them before they exist (`unity-lighting (planned)`), so the name is fixed now and a route never points at nothing. They are not folders yet.
+**Planned names are reserved.** A route to one is marked `(planned)`: the name is fixed, but there is no folder yet, so a loader cannot open it. When you hit one, do the work with the rules in the current skill and say in the report that the specialized skill is not available yet.
 
 ---
 
@@ -88,7 +88,7 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-animation`](skills/unity-animation/SKILL.md) | Animator Controllers, transitions, Blend Trees, layers and masks, root motion, Animation Events | **available** |
-| audio | Sources, mixers, groups, snapshots, spatial setup | **available** |
+| `unity-audio` | Sources, mixers, groups, snapshots, spatial setup | **available** |
 | `unity-timeline` | Timeline tracks, signals, binding | planned |
 
 ---
@@ -106,7 +106,7 @@ Skill loaders (Claude Code, opencode, most agent runtimes) discover `skills/<nam
 
 So the chapter lives in two places that cannot break anything:
 
-1. `category:` in each `SKILL.md` frontmatter.
+1. `metadata.category` in each `SKILL.md` frontmatter (inside `metadata`, so strict frontmatter validators do not reject an unknown top-level key).
 2. The grouping in this file.
 
 ---
@@ -123,7 +123,7 @@ skills/<name>/
 
 `SKILL.md`:
 
-1. **Frontmatter**: `name` (slug, matching the folder), `category` (one of the nine above) and `description` (what it does **and** when it activates).
+1. **Frontmatter**: `name` (slug, matching the folder), `metadata.category` (one of the nine above) and `description` (what it does **and** when it activates).
 2. **Purpose**: two or three lines. The rule that outranks the others.
 3. **When it applies / when it does not**: prevents overlap with other skills.
 4. **Key decision**: the table or tree that resolves 80% of cases.
@@ -144,7 +144,7 @@ Style rules:
 
 ## Rules for adding a skill
 
-1. **One job.** If the name or the description needs an "and", split it.
+1. **One domain, one main decision.** If the skill bundles two unrelated jobs, split it. A domain with depth (tilemaps + terrain + modular) is fine; two domains are not.
 2. **A default answer.** Five valid options and no recommendation is an article, not a skill.
 3. **Fixes something the agent gets wrong today.** Otherwise it is noise.
 4. **Verifiable.** There is a checklist that says when it is done.

@@ -124,7 +124,7 @@ public class EnemySpawner : MonoBehaviour
 
 What this gives you:
 
-- The generated content becomes real Prefab instances: selectable, editable, marshallable.
+- The generated content becomes real Prefab instances: selectable, editable, referenced by other systems.
 - The spawner stays as a recipe, disabled, so the bake can be repeated.
 - The `#if UNITY_EDITOR` block keeps the bake out of the build.
 
