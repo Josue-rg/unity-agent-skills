@@ -133,7 +133,15 @@ Before opening a PR, run the validator:
 python tools/check_skills.py
 ```
 
-It checks frontmatter, folder/name agreement, `metadata.category`, broken references, mentions of skills that do not exist, code fences and size limits. CI runs it on every push and pull request.
+It checks frontmatter, folder/name agreement, `metadata.category`, the required sections, the four delivery fields, broken references, orphan references, mentions of skills that do not exist, planned mentions without the `(planned)` marker, code fences and size limits.
+
+The validator has its own fixtures:
+
+```bash
+python tools/check_skills.py --self-test
+```
+
+CI runs both on every push and pull request.
 
 ## License
 
