@@ -8,6 +8,24 @@ All notable changes to this project are documented here. Format follows
 
 Nothing yet.
 
+## [0.8.1] - 2026-12-13
+
+### Fixed
+
+- Eval prompts no longer carry `kind` and `skill`: the role of a prompt lives only in `matrix`, so the two cannot contradict each other.
+- `CHANGELOG.md` gains the 0.8.0 section.
+
+### Added
+
+- The validator rejects per-prompt role fields, so the contradiction cannot come back.
+
+## [0.8.0] - 2026-12-13
+
+### Changed
+
+- Eval matrix is reconstructible from `matrix` + `notInMatrix`; prompt records keep only id, text and expected.
+- `check_skills.py` validates the eval data: unique ids, 3 positives and 2 negatives per skill, one role per prompt, every prompt accounted for, score matching observations.
+
 ## [0.7.0] - 2026-12-13
 
 ### Fixed

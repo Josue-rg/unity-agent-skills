@@ -92,6 +92,12 @@ def check_evals(root: Path) -> list[str]:
     ids = [prompt.get("id") for prompt in prompts]
     if len(ids) != len(set(ids)):
         errors.append("evals/trigger-prompts.json: duplicate prompt ids")
+
+    # A prompt can be a positive for one skill and a near-miss for another, so the
+    # role lives only in `matrix`. Per-prompt role fields contradict it.
+    stale = [prompt.get("id") for prompt in prompts if "kind" in prompt or "skill" in prompt]
+    if stale:
+        errors.append(f"evals: prompts {sorted(stale)} carry role fields; roles live in `matrix`")
     known = set(ids)
 
     assigned: list[int] = []
