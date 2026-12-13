@@ -46,8 +46,8 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 
 | Skill | What it solves | Status |
 |---|---|---|
-| project structure | Folders, `.meta`, `.gitignore`, assembly definitions, naming | planned |
-| asset import pipeline | Model, texture and audio import settings; import presets | planned |
+| [`unity-project-structure`](skills/unity-project-structure/SKILL.md) | Folder layout, `.meta` GUIDs, git/LFS hygiene, naming, special folders, assemblies | **available** |
+| asset import | Model, texture and audio import settings; import presets | planned |
 
 ## 4 · C# Script Architecture
 
