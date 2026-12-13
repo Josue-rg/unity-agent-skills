@@ -84,9 +84,9 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 
 | Skill | What it solves | Status |
 |---|---|---|
-| animation | Animator controllers, blend trees, transitions, import settings | planned |
+| [`unity-animation`](skills/unity-animation/SKILL.md) | Animator Controllers, transitions, Blend Trees, layers and masks, root motion, Animation Events | **available** |
+| audio | Sources, mixers, groups, snapshots, spatial setup | next |
 | timeline and cutscenes | Timeline tracks, signals, binding | planned |
-| audio | Sources, mixers, groups, snapshots, spatial setup | planned |
 
 ---
 
