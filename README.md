@@ -24,7 +24,7 @@ The agent isn't lazy — it just has no standard to follow. These skills are tha
 
 ## How it works
 
-Each skill is one narrow job, with a short `SKILL.md` at the top and deeper material in `references/`. The agent reads the short file every time, and only digs into the references when the task actually needs them. That keeps context small and answers consistent.
+Each skill covers one domain with one main decision, with a short `SKILL.md` at the top and deeper material in `references/`. The agent reads the short file every time, and only digs into the references when the task actually needs them. That keeps context small and answers consistent.
 
 ```
 skills/
@@ -75,7 +75,7 @@ The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX
 
 ## Status
 
-Early development. Thirteen skills are complete, organized in **eight chapters plus one transversal contract**. A chapter is navigation; a skill is a job.
+Early development. Thirteen skills are complete, organized in **eight chapters plus one transversal contract**. A chapter is navigation; a skill is a domain with one main decision.
 
 | Chapter | Skills |
 |---|---|

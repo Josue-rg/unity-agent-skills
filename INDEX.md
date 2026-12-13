@@ -14,7 +14,7 @@ The pack is organized in **eight chapters** plus **one transversal contract**. C
 | 7 | Rendering, Materials, Lighting & UI | `rendering` |
 | 8 | Animation & Audio | `animation-audio` |
 
-A chapter is **not** a skill. A chapter can hold five skills; a skill must hold one job. If a description needs an "and", it is two skills.
+A chapter is **not** a skill. A chapter can hold five skills; a skill covers one domain with one main decision. If it bundles two unrelated jobs, it is two skills.
 
 **Planned names are reserved.** A route to one is marked `(planned)`: the name is fixed, but there is no folder yet, so a loader cannot open it. When you hit one, do the work with the rules in the current skill and say in the report that the specialized skill is not available yet.
 
@@ -88,7 +88,7 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-animation`](skills/unity-animation/SKILL.md) | Animator Controllers, transitions, Blend Trees, layers and masks, root motion, Animation Events | **available** |
-| `unity-audio` | Sources, mixers, groups, snapshots, spatial setup | **available** |
+| [`unity-audio`](skills/unity-audio/SKILL.md) | Sources, mixers, groups, snapshots, spatial setup | **available** |
 | `unity-timeline` | Timeline tracks, signals, binding | planned |
 
 ---
@@ -148,4 +148,4 @@ Style rules:
 2. **A default answer.** Five valid options and no recommendation is an article, not a skill.
 3. **Fixes something the agent gets wrong today.** Otherwise it is noise.
 4. **Verifiable.** There is a checklist that says when it is done.
-5. **No overlap.** If another skill already rules on it, either this one wins and the other is trimmed, or this one is dropped. Two skills with the same rule means the agent picks one at random.
+5. **No conflicting rules.** If another skill already rules on it, either this one wins and the other is trimmed, or this one is dropped. Two skills with the same rule means the agent picks one at random.

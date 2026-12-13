@@ -29,7 +29,7 @@ Get that wrong and the result is a pink mesh that looks like a crash, plus a hun
 | Static flags for baking | `unity-scene-hierarchy` |
 | Import settings for textures and models | `unity-asset-import` (planned) |
 | UI Canvas and layout | `unity-ui-ugui` |
-| Creating a mesh or a prop | the separate Blender skills repo |
+| Creating a mesh or a prop | separate Blender skills repo (outside this pack) |
 
 ---
 
@@ -148,9 +148,10 @@ Volume setup, override list and costs: `references/post-processing.md`.
 
 ## Delivery
 
-1. **Pipeline detected** and how it was confirmed.
-2. **What was created**: materials, Shader Graphs, volumes, with their `Assets/` paths.
-3. **What to check in Game view**: colour, batching (Frame Debugger), post-processing.
+1. **Created/changed** — materials, Shader Graphs, Volumes, renderer settings.
+2. **Location** — `Assets/` paths; the scene object that holds each Volume.
+3. **How to edit** — material and shader properties; the Volume Profile asset; post-processing on the camera.
+4. **Still manual** — the base look in Game view and a batching check with the Frame Debugger.
 
 ## Anti-patterns
 

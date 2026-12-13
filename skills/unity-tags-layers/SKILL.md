@@ -200,10 +200,10 @@ Creating them by code, and the diff/merge rules: `references/project-settings.md
 
 ## Delivery
 
-1. **Tags**: which ones were used, created or renamed, and on which objects.
-2. **Layers**: which ones were created or assigned, on which objects or Prefabs.
-3. **Project settings touched**: collision matrix pairs (3D or 2D), culling masks, `LayerMask` fields.
-4. **What to check in the Editor** if something still does not collide, trigger or render.
+1. **Created/changed** — Tags, Layers, matrix pairs, raycast masks, culling masks.
+2. **Location** — the objects and Prefabs that received them; `ProjectSettings/TagManager.asset` and the physics assets.
+3. **How to edit** — Tags and Layers in Project Settings; the matrix under Physics or Physics 2D; masks on components and cameras.
+4. **Still manual** — re-checking collisions, triggers and rendering in Play Mode.
 
 ## Anti-patterns
 

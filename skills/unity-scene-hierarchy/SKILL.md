@@ -131,12 +131,10 @@ Read the resulting hierarchy and check:
 
 ## Delivery
 
-Short, verifiable summary, always in this order:
-
-1. **What was created or changed**: containers, GameObjects, and which objects are Prefab instances.
-2. **Project settings touched**: static flags. If nothing was touched, say so.
-3. **Where each change lives**: container, plain scene object or Prefab instance.
-4. **What is left pending** for manual editing (for example: "assign the `Canvas` reference in the Inspector").
+1. **Created/changed** — containers, scene objects and Prefab instances.
+2. **Location** — scene path and the container path inside the Hierarchy.
+3. **How to edit** — Hierarchy containers and Inspector fields; static flags per object.
+4. **Still manual** — references to assign, and any bake or static flag left pending.
 
 ## Anti-patterns
 

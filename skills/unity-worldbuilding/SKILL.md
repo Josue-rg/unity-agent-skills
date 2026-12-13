@@ -25,11 +25,11 @@ Two failures cause almost every bad level: the wrong technique for the job (a ti
 
 | If the job is… | Use |
 |---|---|
-| UI, menus, tabs, Canvas layout | chapter 7 (`unity-ui-ugui`) |
+| UI, menus, tabs, Canvas layout | `unity-ui-ugui` |
 | Container hierarchy, transforms, static flags | `unity-scene-hierarchy` |
 | Collision matrix, Layers, trigger physics | `unity-tags-layers` |
 | NavMesh, agents, patrol routes | `unity-navigation` (planned) |
-| Modelling a prop or a character | the separate Blender skills repo |
+| Modelling a prop or a character | separate Blender skills repo (outside this pack) |
 
 ---
 
@@ -182,9 +182,10 @@ Building the art first is the most expensive mistake in level design: every layo
 
 ## Delivery
 
-1. **Technique chosen and why**: tilemap, terrain, ProBuilder, modular kit.
-2. **What was created**: hierarchy, spawns, zones, colliders, tilemaps or modules.
-3. **What to check in the Editor**: collisions walk-through, sorting, screen scale, bake status.
+1. **Created/changed** — technique, geometry, tilemaps, terrain, modules, spawns, zones.
+2. **Location** — scene path and the container paths inside the Hierarchy.
+3. **How to edit** — paint and place in the Editor; spawn and zone components in the Inspector.
+4. **Still manual** — blockout playtest, lighting and NavMesh bakes, art pass.
 
 ## Anti-patterns
 

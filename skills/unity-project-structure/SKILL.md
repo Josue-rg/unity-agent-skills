@@ -25,8 +25,8 @@ Structure has one test: **a new team member clones the repo, opens it, and every
 
 | If the job is… | Use |
 |---|---|
-| Naming inside C#: namespaces, class names, file layout | chapter 4 |
-| Import settings for models, textures, audio | `unity-asset-import` (chapter 3) |
+| Naming inside C#: namespaces, class names, file layout | `unity-code-conventions` (planned) |
+| Import settings for models, textures, audio | `unity-asset-import` (planned) |
 | Scene composition and containers | `unity-scene-hierarchy` |
 | Prefab folders and Variant organisation | `unity-prefabs` |
 
@@ -147,7 +147,7 @@ By default, every runtime script compiles into `Assembly-CSharp`. Change one fil
 | Real project | One runtime asmdef per area, one Editor asmdef per area |
 | Editor tooling | Always its own `Editor` asmdef |
 
-This is structure (where the `.asmdef` lives and what references what), not style. Conventions for naming and contents of the assemblies go to chapter 4.
+This is structure (where the `.asmdef` lives and what references what), not style. Conventions for naming and contents of the assemblies go to `unity-code-conventions` (planned).
 
 ---
 
@@ -165,9 +165,10 @@ This is structure (where the `.asmdef` lives and what references what), not styl
 
 ## Delivery
 
-1. **What was created or moved**: exact `Assets/` paths.
-2. **What was marked as sandbox or third-party**, and how it is isolated.
-3. **What must be checked**: Build Settings, references to moved assets, package imports.
+1. **Created/changed** — folders, moved assets, sandbox and third-party isolation.
+2. **Location** — exact `Assets/` paths.
+3. **How to edit** — Project window; Build Settings if a scene moved.
+4. **Still manual** — references to re-check after a move, and any package import still pending.
 
 ## Anti-patterns
 

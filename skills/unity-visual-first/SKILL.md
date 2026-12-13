@@ -102,9 +102,9 @@ Safe editing APIs in detail: `unity-scene-hierarchy` (scenes) and `unity-prefabs
 
 ---
 
-## The report
+## Delivery
 
-Every task ends with these four fields, plus an optional `WARNING:` line. No prose.
+Every task ends with these four fields, plus an optional `WARNING:` line. No prose. Each domain skill uses the same four fields with its own detail.
 
 Domain skills list the same fields with their own detail; none may drop the location or the manual-edit field.
 
