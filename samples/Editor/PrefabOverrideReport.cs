@@ -11,11 +11,18 @@ namespace UnityAgentSkills.Samples
         private static void Report()
         {
             var selected = Selection.activeGameObject;
-            if (selected == null) { Debug.LogWarning("Select a Prefab instance first."); return; }
-            if (!PrefabUtility.IsPartOfPrefabInstance(selected)) { Debug.LogWarning($"{selected.name} is not a Prefab instance."); return; }
-            if (!PrefabUtility.HasPrefabInstanceAnyOverrides(selected, false)) { Debug.Log($"{selected.name}: no overrides."); return; }
+            if (selected == null) { Debug.LogWarning("Select a Prefab instance or one of its children."); return; }
+            if (!PrefabUtility.IsPartOfPrefabInstance(selected)) { Debug.LogWarning($"{selected.name} is not part of a Prefab instance."); return; }
 
+            // Resolve the root first: selecting a child must still report the root's overrides.
             var root = PrefabUtility.GetOutermostPrefabInstanceRoot(selected);
+            if (root == null) { Debug.LogWarning("Could not resolve the outermost Prefab root."); return; }
+
+            if (!PrefabUtility.HasPrefabInstanceAnyOverrides(root, false))
+            {
+                Debug.Log($"{root.name}: no overrides.");
+                return;
+            }
 
             // Values: scale, colours, component fields.
             var modifications = PrefabUtility.GetPropertyModifications(root);

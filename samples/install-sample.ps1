@@ -40,9 +40,15 @@ Copy-Item (Join-Path $repo "samples\Editor\*.cs") $samplesEditor -Force
 # The UI audit needs com.unity.ugui; without it the asmdef skips that file.
 $manifestPath = Join-Path $ProjectPath "Packages\manifest.json"
 $manifest = Get-Content $manifestPath -Raw
-if ($manifest -notmatch "com\.unity\.ugui") {
-    $manifest = $manifest.Replace('"com.unity.ide.visualstudio": "2.0.26",', '"com.unity.ide.visualstudio": "2.0.26",' + "`n" + '    "com.unity.ugui": "2.0.0",')
+if ($manifest -notmatch '"com\.unity\.ugui"') {
+    # Insert after the dependencies block opens, without assuming which packages are present.
+    $manifest = [regex]::Replace($manifest, '("dependencies"\s*:\s*\{)', "`$1`n    `"com.unity.ugui`": `"2.0.0`",", 1)
     [System.IO.File]::WriteAllText($manifestPath, $manifest, (New-Object System.Text.UTF8Encoding($false)))
+
+    $written = Get-Content $manifestPath -Raw
+    if ($written -notmatch '"com\.unity\.ugui"') {
+        throw "Could not add com.unity.ugui to manifest.json; the UI audit would be skipped silently."
+    }
 }
 
 $lock = Join-Path $ProjectPath "Temp\UnityLockfile"
