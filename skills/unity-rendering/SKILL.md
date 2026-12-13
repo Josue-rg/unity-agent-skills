@@ -24,7 +24,7 @@ Get that wrong and the result is a pink mesh that looks like a crash, plus a hun
 
 | If the job is… | Use |
 |---|---|
-| Lightmaps, light probes, baked vs realtime lights | `unity-lighting` |
+| Lightmaps, light probes, baked vs realtime lights | `unity-lighting` (planned) |
 | Static flags for baking | `unity-scene-hierarchy` |
 | Import settings for textures and models | `unity-asset-import` (planned) |
 | UI Canvas and layout | `unity-ui-ugui` |

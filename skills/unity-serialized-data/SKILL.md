@@ -25,8 +25,8 @@ The question that drives everything: **where does this value live, and who is al
 | If the job is… | Use |
 |---|---|
 | Hierarchy, Prefabs and scene references between Prefab and scene | `unity-scene-hierarchy` |
-| Naming, class structure, SOLID, general C# conventions | `unity-code-style` |
-| Custom drawers, `PropertyAttribute` or Inspector windows | `unity-editor-scripting` |
+| Naming, class structure, SOLID, general C# conventions | `unity-code-conventions` |
+| Custom drawers, `PropertyAttribute` or Inspector windows | `unity-editor-tooling` |
 | How systems talk to each other (event channels, services) | `unity-event-architecture` |
 
 ## The key decision: where does this value live?
