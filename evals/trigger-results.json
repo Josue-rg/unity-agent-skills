@@ -168,7 +168,7 @@
     "The prompt set was written by the pack author, who knows the descriptions. It measures that the 14 descriptions are mutually distinguishable on these cases, not general accuracy.",
     "Single-choice format: some requests legitimately need the contract plus a domain skill. Those were excluded on purpose.",
     "One run, one model family.",
-    "25/25 is a ceiling effect: these prompts are not adversarial."
+    "26/26 is a ceiling effect: these prompts are not adversarial."
   ],
   "next": "Write adversarial prompts that reuse vocabulary from two skills at once, and allow two answers (contract + domain)."
 }

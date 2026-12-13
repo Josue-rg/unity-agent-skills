@@ -12,7 +12,7 @@ Nothing yet.
 
 ### Fixed
 
-- Eval matrix: 25 unique assignments (15 positives, 10 negatives) over 26 prompts, each prompt used once, prompt 25 as an extra observation. Score 26/26; the README counts now match the data.
+- Eval matrix: 25 unique assignments (15 positives, 10 negatives) over 26 prompts, each matrix prompt used once, prompt 25 listed as an extra observation. Score 26/26; the README counts now match the data.
 - `CHANGELOG.md` gained the missing 0.6.0 section.
 - `CONTRIBUTING.md` duplicate parenthesis.
 
