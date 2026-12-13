@@ -1,5 +1,6 @@
 ---
 name: unity-prefabs
+category: editor-scenes
 description: Designs and edits Unity Prefabs, Prefab Variants and nested Prefabs, and manages instance overrides, Apply/Revert and Prefab Mode without losing manual work. Use when creating a Prefab or Prefab Variant, deciding what belongs in the base, editing a Prefab from the Editor or from a script, resolving or reverting overrides, flattening a nesting chain, unpacking an instance, or recovering from a Missing Prefab.
 ---
 

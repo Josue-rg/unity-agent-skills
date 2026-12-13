@@ -1,5 +1,6 @@
 ---
 name: unity-tags-layers
+category: physics
 description: Configures Unity Tags, Layers, the Layer Collision Matrix, raycast LayerMasks and camera culling masks so physics queries hit only what they should. Use when a collision or raycast does not behave, when assigning or creating Tags and Layers, when setting up hitboxes, trigger zones or camera visibility filters, or when auditing project-wide filtering settings.
 ---
 

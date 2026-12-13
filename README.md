@@ -49,22 +49,21 @@ The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX
 
 ## Status
 
-Early development. Five skills are complete and the template is settled; the rest are being written one at a time.
+Early development. Five skills are complete, organized in **eight chapters plus one transversal contract**. A chapter is navigation; a skill is a job.
 
-| Skill | Status |
-|-------|--------|
-| `unity-scene-hierarchy` | available |
-| `unity-serialized-data` | available |
-| `unity-tags-layers` | available |
-| `unity-prefabs` | available |
-| `unity-visual-first` | available |
-| project structure and folder conventions | planned |
-| C# conventions and script architecture | planned |
-| MCP workflow: when to drive Unity from the agent | planned |
-| editor scripting: windows, drawers, ScriptableObjects | planned |
-| asset import pipeline | planned |
-| debugging and console triage | planned |
-| performance and draw calls | planned |
+| Chapter | Skills |
+|---|---|
+| 0 · Visible-first contract | `unity-visual-first` |
+| 1 · Editor, Hierarchy & Scenes | `unity-scene-hierarchy`, `unity-prefabs` |
+| 2 · Inspector, Data & ScriptableObjects | `unity-serialized-data` |
+| 3 · Project Organization & Assets | planned |
+| 4 · C# Script Architecture | planned |
+| 5 · Maps & Worlds | planned |
+| 6 · Physics, Collisions & Movement | `unity-tags-layers` |
+| 7 · Rendering, Materials, Lighting & UI | planned |
+| 8 · Animation & Audio | planned |
+
+[INDEX.md](INDEX.md) lists the planned skills inside each chapter.
 
 ## Installation
 
@@ -86,7 +85,8 @@ cp -r unity-agent-skills/skills/unity-scene-hierarchy ~/.config/opencode/skills/
 2. **Progressive disclosure.** Short entry file, deep references loaded on demand.
 3. **Opinionated, not exhaustive.** A default that works beats five options.
 4. **Verify before writing.** Inspect the project before generating files into it.
-5. **Agent-agnostic.** Plain Markdown. No vendor lock-in.
+5. **Visible first.** If it cannot be edited in the Editor, it was built wrong.
+6. **Agent-agnostic.** Plain Markdown. No vendor lock-in.
 
 ## Contributing
 
