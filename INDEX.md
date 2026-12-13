@@ -60,8 +60,7 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 
 | Skill | What it solves | Status |
 |---|---|---|
-| level composition (3D) | Module kits, blockout, scale and grid discipline | planned |
-| tilemaps (2D) | Tilemap, tile palette, rule tiles, sorting | planned |
+| [`unity-worldbuilding`](skills/unity-worldbuilding/SKILL.md) | Tilemaps and Rule Tiles, Terrain, ProBuilder, modular kits and trim sheets, spawns, zones, level scale | **available** |
 | navigation | NavMesh bake, agents, off-mesh links, obstacles | planned |
 
 ## 6 · Physics, Collisions & Movement
