@@ -1,42 +1,42 @@
-# Índice de skills
+# Skill index
 
-Catálogo de lo que hay y lo que falta. Cada skill es una carpeta en `skills/` con un `SKILL.md` y, cuando hace falta profundidad, una carpeta `referencias/`.
+Catalog of what exists and what is missing. Each skill is a folder under `skills/` with a `SKILL.md` and, when it needs depth, a `references/` folder.
 
-## Disponibles
+## Available
 
-| Skill | Qué resuelve | Se activa cuando |
+| Skill | What it solves | It activates when |
 |---|---|---|
-| [`unity-editor-hierarchy-escenas`](skills/unity-editor-hierarchy-escenas/SKILL.md) | Escenas, contenedores de Hierarchy, Prefabs, Prefab Variants, Tags, Layers y Static Flags | Creas o reestructuras una escena, ordenas la Hierarchy, decides entre Prefab y Variant, o ajustas Layers/Flags |
+| [`unity-scene-hierarchy`](skills/unity-scene-hierarchy/SKILL.md) | Scenes, Hierarchy containers, Prefabs, Prefab Variants, Tags, Layers and static flags | You create or restructure a scene, clean up a Hierarchy, choose between Prefab and Variant, or adjust Layers and flags |
 
-## En definición
+## Being defined
 
-El resto del plan se está cerrando. Criterio para que una skill entre: trabajo angosto, con respuesta por defecto clara, que el agente hoy hace mal, y verificable con un checklist.
+The rest of the plan is still being scoped. A skill qualifies only if it is a narrow job, has a clear default answer, fixes something the agent currently gets wrong, and can be verified with a checklist.
 
-## Anatomía de una skill
+## Anatomy of a skill
 
-Todas siguen la misma estructura, para que el agente las lea igual:
+Every skill follows the same structure, so the agent reads them all the same way:
 
 ```
-skills/<nombre>/
-├── SKILL.md            ← frontmatter + decisiones + verificación
-└── referencias/        ← detalle que solo se abre cuando hace falta
+skills/<name>/
+├── SKILL.md            ← frontmatter + decisions + verification
+└── references/         ← depth, opened only when needed
 ```
 
 `SKILL.md`:
 
-1. **Frontmatter**: `name` (slug, igual al de la carpeta) y `description` (qué hace **y** cuándo se activa).
-2. **Propósito**: dos o tres líneas. El criterio que manda.
-3. **Cuándo aplica / cuándo no aplica**: evita solapamiento con otras skills.
-4. **Decisión clave**: la tabla que resuelve el 80 % de los casos.
-5. **Reglas**: numeradas, verificables, con un default claro.
-6. **Verificación**: checklist que el agente puede comprobar antes de entregar.
-7. **Entrega**: formato del resumen final.
-8. **Anti-patrones**: qué no hacer y qué se rompe.
-9. **Referencias**: qué archivo abrir y en qué caso.
+1. **Frontmatter**: `name` (slug, matching the folder) and `description` (what it does **and** when it activates).
+2. **Purpose**: two or three lines. The rule that outranks the others.
+3. **When it applies / when it does not**: prevents overlap with other skills.
+4. **Key decision**: the table that resolves 80% of cases.
+5. **Rules**: numbered, verifiable, with a clear default.
+6. **Verification**: a checklist the agent can actually check before handing off.
+7. **Delivery**: the format of the final summary.
+8. **Anti-patterns**: what not to do, and what breaks.
+9. **References**: which file to open, and in which case.
 
-Reglas de estilo:
+Style rules:
 
-- `SKILL.md` por debajo de ~300 líneas. Si crece, algo va a `referencias/`.
-- Sin teoría: la skill decide, no enseña.
-- Tablas y checklists antes que párrafos.
-- Un solo default. Las alternativas se mencionan, no se ofrecen.
+- `SKILL.md` under ~300 lines. If it grows, something moves to `references/`.
+- No theory: a skill decides, it does not teach.
+- Tables and checklists before paragraphs.
+- One default. Alternatives are mentioned, not offered.
