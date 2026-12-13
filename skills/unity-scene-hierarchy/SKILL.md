@@ -77,7 +77,7 @@ Full templates, scene by scene: `references/scene-templates.md`.
 5. **Static and dynamic objects in separate containers.** What moves cannot share a parent with what gets baked.
 6. **One parent, one reason.** If you cannot name why a container exists, it should not.
 7. **Maximum depth 4–5 levels.** Beyond that nobody finds anything, in the Project or the Hierarchy.
-8. **Do not build hierarchy from code** (`Instantiate` in `Awake`, `new GameObject`) when the structure is fixed. It hides the design and breaks hand editing.
+8. **Do not build hierarchy from code** (`Instantiate` in `Awake`, `new GameObject`) when the structure is fixed. It hides the design and breaks hand editing. The rule and its exceptions are in `unity-visual-first`.
 
 ## Filtering is not structure
 
