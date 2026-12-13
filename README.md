@@ -26,9 +26,9 @@ Each skill is one narrow job, with a short `SKILL.md` at the top and deeper mate
 
 ```
 skills/
-  unity-editor-hierarchy-escenas/
+  unity-scene-hierarchy/
     SKILL.md
-    referencias/
+    references/
 ```
 
 The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX.md).
@@ -39,7 +39,7 @@ Early development. One skill is complete and the template is settled; the rest a
 
 | Skill | Status |
 |-------|--------|
-| `unity-editor-hierarchy-escenas` | available |
+| `unity-scene-hierarchy` | available |
 | project structure and folder conventions | planned |
 | C# conventions and script architecture | planned |
 | MCP workflow: when to drive Unity from the agent | planned |
@@ -56,10 +56,10 @@ Until the first release, clone the repository and copy the skills you want into 
 git clone https://github.com/Josue-rg/unity-agent-skills.git
 
 # Claude Code / agents that use ~/.claude/skills
-cp -r unity-agent-skills/skills/unity-editor-hierarchy-escenas ~/.claude/skills/
+cp -r unity-agent-skills/skills/unity-scene-hierarchy ~/.claude/skills/
 
 # opencode
-cp -r unity-agent-skills/skills/unity-editor-hierarchy-escenas ~/.config/opencode/skills/
+cp -r unity-agent-skills/skills/unity-scene-hierarchy ~/.config/opencode/skills/
 ```
 
 ## Principles behind this repo
