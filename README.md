@@ -50,6 +50,9 @@ skills/
   unity-worldbuilding/
     SKILL.md
     references/
+  unity-physics-movement/
+    SKILL.md
+    references/
 ```
 
 When someone asks an agent to build something and it produces a scene nobody can edit, the missing piece is almost always [`unity-visual-first`](skills/unity-visual-first/SKILL.md). Install that one first.
@@ -58,7 +61,7 @@ The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX
 
 ## Status
 
-Early development. Eight skills are complete, organized in **eight chapters plus one transversal contract**. A chapter is navigation; a skill is a job.
+Early development. Nine skills are complete, organized in **eight chapters plus one transversal contract**. A chapter is navigation; a skill is a job.
 
 | Chapter | Skills |
 |---|---|
@@ -68,7 +71,7 @@ Early development. Eight skills are complete, organized in **eight chapters plus
 | 3 · Project Organization & Assets | `unity-project-structure` |
 | 4 · C# Script Architecture | `unity-script-architecture` |
 | 5 · Maps & Worlds | `unity-worldbuilding` |
-| 6 · Physics, Collisions & Movement | `unity-tags-layers` |
+| 6 · Physics, Collisions & Movement | `unity-tags-layers`, `unity-physics-movement` |
 | 7 · Rendering, Materials, Lighting & UI | planned |
 | 8 · Animation & Audio | planned |
 

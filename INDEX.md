@@ -68,9 +68,8 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 | Skill | What it solves | Status |
 |---|---|---|
 | [`unity-tags-layers`](skills/unity-tags-layers/SKILL.md) | Tags, Layers, collision matrix, raycast masks, culling masks | **available** |
-| rigidbody setup | Mass, drag, interpolation, collision detection modes, joints | planned |
-| character movement | Character controller vs rigidbody, ground check, slopes, steps | planned |
-| 2D physics | `Rigidbody2D`, effectors, one-way platforms | planned |
+| [`unity-physics-movement`](skills/unity-physics-movement/SKILL.md) | Body choice, movement APIs, FixedUpdate, tunneling, jitter, spawn explosions, character controllers | **available** |
+| 2D physics | Effectors, one-way platforms, joints 2D | planned |
 
 ## 7 · Rendering, Materials, Lighting & UI
 
