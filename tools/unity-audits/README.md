@@ -1,0 +1,45 @@
+# Unity audit scripts
+
+Read-only Editor checks for the mechanical parts of each skill's verification
+checklist. They report in the Console and **never modify the project**.
+
+## Install
+
+Copy this folder into your project:
+
+```
+Assets/Editor/UnityAgentSkills/
+├── HierarchyAudit.cs
+├── PrefabAudit.cs
+├── LayersAudit.cs
+└── UIAudit.cs
+```
+
+Any folder named `Editor` keeps them out of the build.
+
+## Menus
+
+| Menu | Audits | Used by |
+|---|---|---|
+| `Tools > Audit > Hierarchy` | Loose root objects, non-uniform parent scale, generated names, static flags on dynamic bodies | `unity-scene-hierarchy` |
+| `Tools > Audit > Prefabs` | Missing scripts, missing Prefab assets, nesting deeper than 2 | `unity-prefabs` |
+| `Tools > Audit > Selected Prefab Root Transform` | Root position, rotation and scale of the selected Prefab | `unity-prefabs` |
+| `Tools > Audit > Layers` | User layer count, duplicates, the reserved index 31 | `unity-tags-layers` |
+| `Tools > Audit > UI` | EventSystem count, Canvases without a scaler, decorative Raycast Targets | `unity-ui-ugui` |
+
+## Rules
+
+- Reports only: no `Undo`, no writes, no asset changes. Run them on any scene.
+- They run against the **active scene** (Unity's `SceneManager.GetActiveScene`), so
+  with additive loading set the level active first.
+- `Prefabs` walks `GetComponentsInChildren<MonoBehaviour>(true)` to catch missing
+  scripts, which appear as `null` entries.
+- `UI` counts `EventSystem` objects across the loaded scenes, which is how the
+  duplicate-singleton bug shows up.
+
+## Not covered
+
+These are heuristics, not a linter. They do not check art quality, naming
+conventions per project, or anything that needs a human decision. When an audit
+reports nothing, the checklist is satisfied mechanically — not necessarily
+correctly.

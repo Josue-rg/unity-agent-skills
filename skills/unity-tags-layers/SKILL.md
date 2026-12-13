@@ -197,6 +197,7 @@ Creating them by code, and the diff/merge rules: `references/project-settings.md
 - [ ] Tags are identities, not categories or states.
 - [ ] `CompareTag` used, never `tag ==`.
 - [ ] Every Tag, Layer, matrix or culling mask change is listed in the delivery.
+- [ ] `Tools > Audit > Layers` reports the expected count and no duplicates (`tools/unity-audits/LayersAudit.cs`).
 
 ## Delivery
 

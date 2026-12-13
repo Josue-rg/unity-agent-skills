@@ -136,6 +136,19 @@ Version-specific APIs used in the skills:
 
 If a snippet uses one of these and you are on an older version, the skill text or the table above names the alternative.
 
+## Audits
+
+The mechanical part of every verification checklist ships as read-only Editor scripts in [`tools/unity-audits/`](tools/unity-audits/). Copy the folder into `Assets/Editor/` and run:
+
+| Menu | Checks |
+|---|---|
+| `Tools > Audit > Hierarchy` | Loose root objects, parent scale, generated names, static flags on dynamic bodies |
+| `Tools > Audit > Prefabs` | Missing scripts, missing Prefab assets, nesting depth |
+| `Tools > Audit > Layers` | User layer count, duplicates, reserved index 31 |
+| `Tools > Audit > UI` | EventSystem count, missing Canvas Scaler, decorative Raycast Targets |
+
+They only report; they never modify the project.
+
 ## Changelog, contributing and agents
 
 - [CHANGELOG.md](CHANGELOG.md) — what changed in each version.
