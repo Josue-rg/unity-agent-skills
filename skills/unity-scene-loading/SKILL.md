@@ -51,7 +51,8 @@ Do not use `DontDestroyOnLoad` as the default. It is the escape hatch; a Bootstr
 
 One component, in the Bootstrap scene, never unloaded.
 
-```csharp
+`````csharp
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -63,30 +64,50 @@ public class SceneLoader : MonoBehaviour
 
     private string _currentLevel;
 
+    public event Action<Scene> LevelLoaded;
+
     public IEnumerator LoadLevel(string sceneName)
     {
-        yield return Fade(1f);
-
-        if (!string.IsNullOrEmpty(_currentLevel))
-            yield return SceneManager.UnloadSceneAsync(_currentLevel);
-
-        var load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-        if (load == null)
+        // Validate before touching anything: never unload a level for a scene that cannot load.
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
             Debug.LogError($"Scene '{sceneName}' is not in Build Settings.", this);
             yield break;
         }
 
+        yield return Fade(1f);
+
+        var load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        if (load == null)
+        {
+            Debug.LogError($"Could not start loading '{sceneName}'.", this);
+            yield return Fade(0f);
+            yield break;
+        }
+
         float start = Time.unscaledTime;
         while (!load.isDone) yield return null;
-
-        // Keep the loading screen up long enough for the player to read it
         while (Time.unscaledTime - start < _minimumLoadTime) yield return null;
 
         var scene = SceneManager.GetSceneByName(sceneName);
-        if (scene.IsValid()) SceneManager.SetActiveScene(scene);
+        if (!scene.IsValid() || !scene.isLoaded)
+        {
+            Debug.LogError($"'{sceneName}' loaded but is not available.", this);
+            yield return Fade(0f);
+            yield break;
+        }
+
+        // New level is loaded: make it active before anything is instantiated into it.
+        SceneManager.SetActiveScene(scene);
+
+        if (!string.IsNullOrEmpty(_currentLevel))
+        {
+            var previous = SceneManager.GetSceneByName(_currentLevel);
+            if (previous.isLoaded) yield return SceneManager.UnloadSceneAsync(previous);
+        }
 
         _currentLevel = sceneName;
+        LevelLoaded?.Invoke(scene);   // level managers initialize here, not in Awake
         yield return Fade(0f);
     }
 
@@ -107,10 +128,12 @@ public class SceneLoader : MonoBehaviour
 
 Rules the code encodes:
 
-1. **Unload the previous level after the transition**, not before: the player sees the fade, not a black frame with nothing.
-2. **Check `LoadSceneAsync` for `null`.** It returns `null` when the scene is not in Build Settings, and a missing scene fails silently otherwise.
-3. **`SetActiveScene` before instantiating anything.** Otherwise the spawned objects go to the previously active scene and look like they vanished.
-4. **Unscaled time in the fade.** With `timeScale = 0` on a pause screen, the fade never finishes.
+1. **Validate the scene before unloading anything.** `CanStreamedLevelBeLoaded` is the check; without it, a missing scene leaves a black screen with the previous level already gone.
+2. **Load, then unload.** The old level dies only after the new one is loaded and active.
+3. **Restore the fade on every failure path**, or the screen stays black and the player is stuck.
+4. **`SetActiveScene` before instantiating**, and before unloading the previous level, so nothing new is created in the scene that is about to disappear.
+5. **Level initialization goes through `LevelLoaded`**, not `Awake`: when the level's `Awake` runs, it is not the active scene yet.
+6. **Unscaled time in the fade.** With `timeScale = 0` on a pause screen, the fade never finishes.
 
 Full workflow, async progress and failure handling: `references/additive-loading.md`.
 

@@ -1,6 +1,10 @@
 using UnityEngine;
 
-/// <summary>Mirrors the controller in unity-physics-movement/references/character-movement.md.</summary>
+/// <summary>
+/// Mirrors the controller in unity-physics-movement/references/character-movement.md.
+/// Input: uses the legacy Input Manager when it is enabled; wire your Input System
+/// action here when the project is new-input-only.
+/// </summary>
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMotor : MonoBehaviour
 {
@@ -22,10 +26,17 @@ public class PlayerMotor : MonoBehaviour
 
         if (_grounded && _velocity.y < 0f) _velocity.y = -2f;
 
-        var input = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));
+        Vector3 input = Vector3.zero;
+        bool jump = false;
+
+#if ENABLE_LEGACY_INPUT_MANAGER
+        input = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));
+        jump = Input.GetButtonDown("Jump");
+#endif
+
         var move = transform.TransformDirection(input.normalized) * _speed;
 
-        if (Input.GetButtonDown("Jump") && _grounded)
+        if (jump && _grounded)
             _velocity.y = Mathf.Sqrt(_jumpHeight * -2f * _gravity);
 
         _velocity.y += _gravity * Time.deltaTime;
