@@ -92,7 +92,6 @@ Constraints:
 
 - The method must be **public**.
 - Zero or one parameter; `float`, `int`, `string` or `object`.
-- The component must be on the **same GameObject** as the Animator.
 - Renaming breaks it with **no error anywhere**. Before renaming, search the project for the clip.
 - The method must be on a component of the **same GameObject** as the Animator. Any component on that object works, so moving the method between components is safe; moving it to another GameObject is not.
 

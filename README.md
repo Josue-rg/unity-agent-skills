@@ -40,6 +40,9 @@ skills/
   unity-prefabs/
     SKILL.md
     references/
+  unity-scene-loading/
+    SKILL.md
+    references/
   unity-visual-first/
     SKILL.md
     references/
@@ -93,7 +96,7 @@ Early development. Fourteen skills are complete, organized in **eight chapters p
 
 ## Installation
 
-Until the first release, clone the repository and copy the skills into your agent's skills directory:
+Clone the repository and copy the skills into your agent's skills directory:
 
 ```bash
 git clone https://github.com/Josue-rg/unity-agent-skills.git
@@ -128,7 +131,7 @@ Version-specific APIs used in the skills:
 |---|---|---|
 | `Rigidbody.linearVelocity` | Unity 6 | Use `velocity` on older versions |
 | `Rigidbody2D.linearVelocity` | Unity 6 | Use `velocity` on older versions |
-| `FindFirstObjectByType` | 2023.1+ | `FindObjectOfType` is obsolete in Unity 6 |
+| `FindFirstObjectByType` | 2022.2+ | `FindObjectOfType` is obsolete in Unity 6 |
 | `[SerializeReference]` | 2019.3+ | Needed for interfaces and abstract fields |
 | `[Min]` clamping | 2020.1+ | The attribute exists earlier; the Inspector clamp does not |
 | `double` serialization | 2020.2+ | Otherwise it serializes as `float` |

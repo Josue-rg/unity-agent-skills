@@ -1,6 +1,6 @@
 # Skill index
 
-The pack is organized in **eight chapters** plus **one transversal contract**. Chapters are navigation; skills are jobs.
+The pack is organized in **eight chapters** plus **one transversal contract**. Chapters are navigation; a skill is one domain with one main decision.
 
 | # | Chapter | `metadata.category` |
 |---|---|---|
