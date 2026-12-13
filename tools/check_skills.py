@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate the skill pack.
 
-Checks structure, frontmatter, references, routing and the delivery contract.
+Checks structure, frontmatter, references, routing, the delivery contract and
+cross-surface drift between README, INDEX, docs and the skills themselves.
 Exits 1 on any error so it can gate a pull request.
 
     python tools/check_skills.py
@@ -33,6 +34,7 @@ NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKILL_MENTION_RE = re.compile(r"`(unity-[a-z0-9-]+)`")
 MAX_DESCRIPTION = 1024
 MAX_SKILL_LINES = 500
+MAX_REFERENCE_LINES = 250
 
 
 def parse_frontmatter(text: str):
@@ -58,7 +60,7 @@ def parse_frontmatter(text: str):
 def load_index(root: Path):
     index = root / "INDEX.md"
     if not index.exists():
-        return set(), set(), set(), ""
+        return set(), set(), ""
     text = index.read_text(encoding="utf-8")
     planned = set()
     for line in text.splitlines():
@@ -79,8 +81,7 @@ def run(root: Path) -> list[str]:
 
     folders = sorted(p for p in skills_dir.iterdir() if p.is_dir())
     available = {p.name for p in folders}
-    planned, index_categories, _ = load_index(root)
-    declared = available | planned
+    planned, index_categories, index_text = load_index(root)
 
     for folder in folders:
         skill = folder / "SKILL.md"
@@ -150,6 +151,8 @@ def run(root: Path) -> list[str]:
             for md in sorted(refs_dir.glob("*.md")):
                 if md.name not in referenced:
                     errors.append(f"{md.relative_to(root)}: orphan reference (not linked from SKILL.md)")
+                if len(md.read_text(encoding="utf-8").splitlines()) > MAX_REFERENCE_LINES:
+                    errors.append(f"{md.relative_to(root)}: longer than {MAX_REFERENCE_LINES} lines")
 
         for md in [skill, *sorted(refs_dir.glob("*.md"))] if refs_dir.exists() else [skill]:
             body = md.read_text(encoding="utf-8")
@@ -165,6 +168,26 @@ def run(root: Path) -> list[str]:
                 if "(planned)" not in body[m.end() : m.end() + 20]:
                     errors.append(f"{md.relative_to(root)}: planned `{mentioned}` without `(planned)` marker")
 
+    # Cross-surface: an available skill must be linked in INDEX, mentioned in the
+    # public docs, and never described as planned.
+    readme = (root / "README.md").read_text(encoding="utf-8") if (root / "README.md").exists() else ""
+    docs_path = root / "docs" / "index.md"
+    docs = docs_path.read_text(encoding="utf-8") if docs_path.exists() else ""
+
+    surfaces = [root / name for name in ("README.md", "INDEX.md", "AGENTS.md", "SYMPTOMS.md")]
+    surfaces.append(docs_path)
+
+    for name in sorted(available):
+        if f"skills/{name}/SKILL.md" not in index_text:
+            errors.append(f"INDEX.md: available skill `{name}` is not linked")
+        if name not in readme and name not in docs:
+            errors.append(f"README.md: available skill `{name}` is not mentioned")
+
+        marked_planned = re.compile(rf"`{re.escape(name)}`\s*\(planned\)")
+        for path in [p for p in surfaces if p.exists()] + sorted((root / "skills").rglob("*.md")):
+            if marked_planned.search(path.read_text(encoding="utf-8")):
+                errors.append(f"{path.relative_to(root)}: available skill `{name}` marked `(planned)`")
+
     for md_name in ("README.md", "INDEX.md"):
         md = root / md_name
         if not md.exists():
@@ -177,9 +200,7 @@ def run(root: Path) -> list[str]:
     return errors
 
 
-def self_test() -> int:
-    """Build throwaway fixtures and assert each check fires."""
-    base = """---
+BASE = """---
 name: {name}
 metadata:
   category: physics
@@ -220,70 +241,64 @@ None.
 | `references/detail.md` | Always |
 """
 
+
+def _build(root: Path, **options) -> Path:
+    """Create one isolated fixture project."""
+    name = options.get("name", "unity-fixture")
+    folder = root / "skills" / name
+    (folder / "references").mkdir(parents=True)
+
+    extra = ""
+    text = BASE.format(name=name, extra=options.get("extra", ""))
+    if options.get("compat"):
+        text = text.replace("description:", "compatibility: Unity 2022.3+\ndescription:")
+    if not options.get("delivery", True):
+        text = text.replace("4. **Still manual** — x\n", "")
+    (folder / "SKILL.md").write_text(text, encoding="utf-8")
+    (folder / "references" / "detail.md").write_text("# Detail\n", encoding="utf-8")
+    if options.get("orphan"):
+        (folder / "references" / "orphan.md").write_text("# Orphan\n", encoding="utf-8")
+
+    index = "| # | Chapter | `metadata.category` |\n|---|---|---|\n| 6 | Physics | `physics` |\n\n"
+    if options.get("index_link", True):
+        index += f"| [`{name}`](skills/{name}/SKILL.md) | x | **available** |\n"
+    index += "| `unity-ghost` | x | planned |\n"
+    (root / "INDEX.md").write_text(index, encoding="utf-8")
+
+    readme = "# Fixture\n\n"
+    if options.get("readme_mentions", True):
+        readme += f"{name}\n"
+    if options.get("readme_planned"):
+        readme += f"`{name}` (planned)\n"
+    (root / "README.md").write_text(readme, encoding="utf-8")
+    return root
+
+
+def self_test() -> int:
     cases = [
         ("valid", {}, False),
-        ("planned unmarked", {"extra": "Mentions `unity-ghost` here.\n"}, True),
-        ("missing delivery", {"override": "delivery"}, True),
+        ("planned mention without marker", {"extra": "Mentions `unity-ghost` here.\n"}, True),
+        ("missing delivery field", {"delivery": False}, True),
         ("invalid name", {"name": "Unity_Bad Name"}, True),
         ("orphan reference", {"orphan": True}, True),
+        ("available skill marked planned", {"readme_planned": True}, True),
+        ("index missing link", {"index_link": False}, True),
+        ("compatibility accepted", {"compat": True}, False),
     ]
 
     failures = []
-    with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        (root / "skills").mkdir()
-        (root / "INDEX.md").write_text(
-            "| # | Chapter | `metadata.category` |\n|---|---|---|\n| 6 | Physics | `physics` |\n\n"
-            "| `unity-ghost` | x | planned |\n",
-            encoding="utf-8",
-        )
-        (root / "README.md").write_text("# Fixture\n", encoding="utf-8")
-
-        for label, options, should_fail in cases:
-            folder = root / "skills" / ("unity-bad-name" if "name" in options else "unity-fixture")
-            if folder.exists():
-                import shutil
-
-                shutil.rmtree(folder)
-            (folder / "references").mkdir(parents=True)
-            (folder / "references" / "detail.md").write_text("# Detail\n", encoding="utf-8")
-
-            text = base.format(
-                name=options.get("name", folder.name),
-                extra=options.get("extra", ""),
-            )
-            if options.get("orphan"):
-                (folder / "references" / "orphan.md").write_text("# Orphan\n", encoding="utf-8")
-            if options.get("override") == "delivery":
-                text = text.split("## Delivery")[0] + text.split("## Verification")[1]
-                text = text.replace("\n- [ ] ok", "")
-                text = "## Verification before delivery\n\n- [ ] ok\n\n## Anti-patterns\n\nNone.\n\n## References\n"
-            if "compatibility" in options:
-                text = text.replace("description:", "compatibility: Unity 2022.3+\ndescription:")
-
-            (folder / "SKILL.md").write_text(text, encoding="utf-8")
+    for label, options, should_fail in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _build(Path(tmp), **options)
             found = run(root)
-            failed = bool(found)
-            if failed != should_fail:
+            if bool(found) != should_fail:
                 failures.append(f"{label}: expected fail={should_fail}, got {found}")
-
-        # compatibility must be accepted
-        folder = root / "skills" / "unity-compat"
-        (folder / "references").mkdir(parents=True)
-        (folder / "references" / "detail.md").write_text("# Detail\n", encoding="utf-8")
-        (folder / "SKILL.md").write_text(
-            base.format(name="unity-compat", extra="compatibility: Unity 2022.3+\n"),
-            encoding="utf-8",
-        )
-        found = [e for e in run(root) if "unity-compat" in e]
-        if found:
-            failures.append(f"compatibility rejected: {found}")
 
     for failure in failures:
         print(f"FAIL  {failure}")
     if failures:
         return 1
-    print("self-test ok")
+    print(f"self-test ok ({len(cases)} cases)")
     return 0
 
 
@@ -292,7 +307,8 @@ if __name__ == "__main__":
         sys.exit(self_test())
 
     errors = run(ROOT)
-    print(f"skills checked: {len([p for p in (ROOT / 'skills').iterdir() if p.is_dir()])}")
+    count = len([p for p in (ROOT / "skills").iterdir() if p.is_dir()])
+    print(f"skills checked: {count}")
     for error in errors:
         print(f"ERROR {error}")
     if errors:
