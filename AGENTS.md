@@ -5,7 +5,7 @@ Instructions for coding agents that read `AGENTS.md` instead of `SKILL.md`
 
 ## What this repository is
 
-13 Markdown skills that teach an agent how to build Unity projects properly.
+14 Markdown skills that teach an agent how to build Unity projects properly.
 They are not code, not a plugin and not an MCP server. Each one is a set of
 decisions, rules and a verification checklist you apply while working.
 
@@ -19,6 +19,7 @@ decisions, rules and a verification checklist you apply while working.
 | Task | Skill |
 |---|---|
 | Scene containers, transforms, static flags | `skills/unity-scene-hierarchy/` |
+| Bootstrap, additive loading, persistent objects | `skills/unity-scene-loading/` |
 | Prefabs, Variants, overrides, Apply/Revert | `skills/unity-prefabs/` |
 | Serialized fields, Inspector, ScriptableObjects | `skills/unity-serialized-data/` |
 | Folders, `.meta`, git, assemblies | `skills/unity-project-structure/` |

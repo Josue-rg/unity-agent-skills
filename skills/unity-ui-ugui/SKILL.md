@@ -31,6 +31,7 @@ Two rules outrank the rest:
 | World-space UI attached to characters | This skill, with a World Space `Canvas` |
 | Material and shader problems on UI | `unity-rendering` |
 | Knowing which screen is open, game state | `unity-script-architecture` |
+| Which EventSystem survives a scene load | `unity-scene-loading` |
 
 ---
 

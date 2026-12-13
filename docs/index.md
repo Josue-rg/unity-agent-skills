@@ -5,10 +5,10 @@ title: Unity Agent Skills
 
 **The MCP gives the agent hands in Unity. These skills give it judgment.**
 
-13 skills that teach AI coding agents — Claude Code, Cursor, opencode, Codex — how to build Unity projects the way a senior developer would.
+14 skills that teach AI coding agents — Claude Code, Cursor, opencode, Codex — how to build Unity projects the way a senior developer would.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Josue-rg/unity-agent-skills/blob/main/LICENSE)
-[![Skills](https://img.shields.io/badge/skills-13-brightgreen.svg)](https://github.com/Josue-rg/unity-agent-skills)
+[![Skills](https://img.shields.io/badge/skills-14-brightgreen.svg)](https://github.com/Josue-rg/unity-agent-skills)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20opencode%20%7C%20Codex-black.svg)](https://github.com/Josue-rg/unity-agent-skills)
 
 [Source repository](https://github.com/Josue-rg/unity-agent-skills) · [Index](https://github.com/Josue-rg/unity-agent-skills/blob/main/INDEX.md) · [License](https://github.com/Josue-rg/unity-agent-skills/blob/main/LICENSE)
@@ -57,6 +57,7 @@ Start with **unity-visual-first**: it is the contract the other twelve assume �
 |---|---|
 | [unity-scene-hierarchy](https://github.com/Josue-rg/unity-agent-skills/blob/main/skills/unity-scene-hierarchy/SKILL.md) | Containers, transforms, naming, static flags |
 | [unity-prefabs](https://github.com/Josue-rg/unity-agent-skills/blob/main/skills/unity-prefabs/SKILL.md) | Prefabs, Variants, nesting, overrides, Apply/Revert |
+| [unity-scene-loading](https://github.com/Josue-rg/unity-agent-skills/blob/main/skills/unity-scene-loading/SKILL.md) | Bootstrap, additive loading, persistent vs per-level objects |
 
 ### 2 · Inspector, Data & ScriptableObjects
 

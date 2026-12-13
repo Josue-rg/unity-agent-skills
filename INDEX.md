@@ -34,7 +34,7 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 |---|---|---|
 | [`unity-scene-hierarchy`](skills/unity-scene-hierarchy/SKILL.md) | Containers, transforms, naming, static flags, scene save safety | **available** |
 | [`unity-prefabs`](skills/unity-prefabs/SKILL.md) | Prefab base/Variant/nested, overrides, Apply/Revert, Prefab Mode | **available** |
-| `unity-scene-loading` | Additive loading, `SceneLoader`, single-event-system rule | planned |
+| [`unity-scene-loading`](skills/unity-scene-loading/SKILL.md) | Bootstrap and additive loading, `SceneLoader`, persistent vs per-level ownership | **available** |
 | `unity-editor-tooling` | Menus, windows, `PropertyDrawer`, custom inspectors | planned |
 
 ## 2 · Inspector, Data & ScriptableObjects
