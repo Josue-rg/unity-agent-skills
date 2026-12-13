@@ -135,7 +135,7 @@ skills/<name>/
 
 Style rules:
 
-- `SKILL.md` under ~300 lines. If it grows, something moves to `references/`.
+- `SKILL.md` under 300 lines (enforced by `tools/check_skills.py`). If it grows, something moves to `references/`.
 - No theory: a skill decides, it does not teach.
 - Tables and checklists before paragraphs.
 - One default. Alternatives are mentioned, not offered.

@@ -28,7 +28,7 @@ skills/<name>/
 2. `## When this applies`
 3. `## When it does not apply` — with routing to the skill that takes over
 4. The decision table or tree that resolves most cases
-5. `## Rules`
+5. `## Rules` (recommended, not required by the validator) (recommended; not required by the validator)
 6. `## Delivery` — the four fields: created/changed, location, how to edit, still manual
 7. `## Verification before delivery`
 8. `## Anti-patterns`
@@ -48,7 +48,7 @@ description: What it does. Use when …    # one trigger sentence, under 1024 ch
 Rules of style:
 
 - English only.
-- Under ~250 lines. If it grows, move depth to `references/`.
+- Under 300 lines (the validator enforces it). If it grows, move depth to `references/`.
 - Tables and checklists before paragraphs.
 - One default. Alternatives are mentioned, not offered.
 - No duplicate rules across skills. Route instead.
