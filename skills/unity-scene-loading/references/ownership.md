@@ -73,6 +73,30 @@ Some systems are per-level: a wave spawner, a level controller, a boss state mac
 
 A per-level manager is initialized by the loader **after** `SetActiveScene`, not in its own `Awake`: at `Awake` time the level may not be the active scene yet.
 
+```csharp
+// Bootstrap
+loader.LevelLoaded += scene =>
+{
+    var level = FindLevelController(scene);   // or a registry
+    level?.Initialize();
+};
+```
+
+```csharp
+// Level: no Awake that spawns permanent objects
+public class LevelController : MonoBehaviour
+{
+    [SerializeField] private Transform _spawnRoot;
+
+    public void Initialize()
+    {
+        // safe: the level is the active scene now
+    }
+}
+```
+
+An `Awake` in a level that calls `Instantiate` puts the objects in whatever scene was active at that moment — often the menu or the Bootstrap, where they are never unloaded.
+
 ---
 
 ## 6. `DontDestroyOnLoad`

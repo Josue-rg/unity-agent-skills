@@ -11,17 +11,24 @@ Bootstrap (loaded once, never unloaded)
    │
    ├─ MainMenu        additive
    │     └─ LoadLevel("Gameplay_Level01")
+   │           ├─ validate: CanStreamedLevelBeLoaded(level)
    │           ├─ fade in
-   │           ├─ unload previous level
    │           ├─ LoadSceneAsync(level, Additive)
    │           ├─ wait for isDone + minimum duration
    │           ├─ SetActiveScene(level)
+   │           ├─ unload previous level
+   │           ├─ LevelLoaded(level)   ← level managers initialize here
    │           └─ fade out
    │
    └─ Gameplay_Level01
 ```
 
 Only the loader calls `LoadSceneAsync`. Nothing else loads a scene directly, or two loads can race and the second one unloads what the first just built.
+
+Two rules the order protects:
+
+- **Never unload before the new scene is loaded and active.** A missing scene then costs a log line, not the level.
+- **Never instantiate before `SetActiveScene`.** Level managers initialize on `LevelLoaded`, because at `Awake` the level is not the active scene yet.
 
 ---
 
@@ -91,6 +98,7 @@ yield return SceneManager.UnloadSceneAsync(previousSceneName);
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| Black screen after a failed load | Previous level unloaded before validating | Validate with `CanStreamedLevelBeLoaded` first; restore the fade |
 | Nothing happens on load | Scene not in Build Settings | Add it; check `LoadSceneAsync == null` |
 | Objects spawn in the wrong scene | Active scene not set | `SetActiveScene` after load |
 | Two EventSystems | One in Bootstrap, one in level | Level template marks it Bootstrap-only |

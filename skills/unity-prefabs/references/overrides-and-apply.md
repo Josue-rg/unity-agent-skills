@@ -36,9 +36,19 @@ static void ReportOverrides(GameObject instanceRoot)
         return;
     }
 
+    var root = PrefabUtility.GetOutermostPrefabInstanceRoot(instanceRoot);
+
     // Values: scale, colours, component fields
-    foreach (var mod in PrefabUtility.GetPropertyModifications(instanceRoot, null))
-        Debug.Log($"Property {mod.propertyPath} = {mod.value}");
+    var modifications = PrefabUtility.GetPropertyModifications(root);
+    if (modifications != null)
+    {
+        foreach (var mod in modifications)
+        {
+            // Position and rotation are default overrides; Apply All ignores them.
+            if (PrefabUtility.IsDefaultOverride(mod)) continue;
+            Debug.Log($"Property {mod.propertyPath} = {mod.value}");
+        }
+    }
 
     // Structure: added or removed children and components
     List<ObjectOverride> objectOverrides =
@@ -49,7 +59,11 @@ static void ReportOverrides(GameObject instanceRoot)
 }
 ```
 
-This is the step that precedes any `Apply All`. If the list contains things you did not intend to publish — a scale, a name, an added child, a temporary collider — stop.
+This is the step that precedes any `Apply All`. `GetPropertyModifications` returns `null` when there is nothing, and it includes the default transform overrides, which is why they are filtered: those are exactly the ones `Apply All` does not touch.
+
+If the list contains things you did not intend to publish — a scale, a name, an added child, a temporary collider — stop.
+
+The compiled version of this recipe lives in `samples/Editor/PrefabOverrideReport.cs`.
 
 ---
 
