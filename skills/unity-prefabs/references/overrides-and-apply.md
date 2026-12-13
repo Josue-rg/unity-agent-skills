@@ -126,3 +126,24 @@ If a value "does not apply" somewhere, look one level up.
 `Revert All` deletes every override on the instance, including names and references the designer set by hand. There is no confirmation beyond the dialog and no undo entry for a whole-instance revert beyond `Ctrl+Z` within the same session.
 
 Before reverting, list the overrides (section 2) and confirm the user knows which manual work disappears.
+
+---
+
+## 8. Registering changes written by code
+
+When a script modifies a component on a Prefab instance, Unity does not always record the result as an override. Do it explicitly:
+
+```csharp
+using UnityEditor;
+using UnityEngine;
+
+static void SetInstanceValue(MyComponent component, float value)
+{
+    Undo.RecordObject(component, "Set value");
+    component.value = value;
+    PrefabUtility.RecordPrefabInstancePropertyModifications(component);
+    EditorUtility.SetDirty(component);
+}
+```
+
+`RecordPrefabInstancePropertyModifications` tells the Prefab system that the current state is a deliberate override. Without it the change can disappear on `Revert`, fail to appear in the override list, or not survive a save.
