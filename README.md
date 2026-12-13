@@ -35,19 +35,23 @@ skills/
   unity-tags-layers/
     SKILL.md
     references/
+  unity-prefabs/
+    SKILL.md
+    references/
 ```
 
 The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX.md).
 
 ## Status
 
-Early development. Three skills are complete and the template is settled; the rest are being written one at a time.
+Early development. Four skills are complete and the template is settled; the rest are being written one at a time.
 
 | Skill | Status |
 |-------|--------|
 | `unity-scene-hierarchy` | available |
 | `unity-serialized-data` | available |
 | `unity-tags-layers` | available |
+| `unity-prefabs` | available |
 | project structure and folder conventions | planned |
 | C# conventions and script architecture | planned |
 | MCP workflow: when to drive Unity from the agent | planned |
@@ -85,3 +89,4 @@ Issues and PRs are welcome. If you want to add a skill, open an issue describing
 ## License
 
 [MIT](LICENSE)
+
