@@ -59,7 +59,7 @@ Load **`unity-visual-first`** plus the skill in the last column. If two rows see
 | Objects pass through walls | Tunneling: speed × fixed step vs thickness | `unity-physics-movement` |
 | Objects launch across the map on spawn | Spawned overlapping geometry | `unity-physics-movement` |
 | Everything vibrates at rest | Solver, mass ratio or scale | `unity-physics-movement` |
-| The character walks through crates | CharacterController pushes nothing without code | `unity-physics-movement` |
+| The character stops at crates and cannot push them | CharacterController blocks but pushes nothing without code | `unity-physics-movement` |
 | The character jitters but the camera is smooth | Missing interpolation | `unity-physics-movement` |
 | Triggers never fire | No Rigidbody in the pair, or the matrix pair is off | `unity-tags-layers` |
 

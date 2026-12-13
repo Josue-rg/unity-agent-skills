@@ -98,7 +98,7 @@ Rules:
 - Set the active scene before instantiating objects into it.
 - Unload the previous level after the transition, not before.
 
-Scene loading details belong to `unity-scene-hierarchy` and `unity-scene-loading` (planned).
+Scene loading details belong to `unity-scene-hierarchy` and `unity-scene-loading`.
 
 ---
 

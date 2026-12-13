@@ -6,50 +6,65 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.4.0] - 2026-12-13
+
 ### Added
 
 - `samples/`: the copy-paste scripts, compiled in Unity 6000.6.0f1 in batch mode.
 - `evals/`: two A/B cases with rubrics and results.
-- `tools/unity-audits/`: read-only Editor checks.
 - `SYMPTOMS.md`: 45 symptom-to-skill routes.
 - `unity-scene-loading` skill.
-- `tools/check_skills.py`: validates frontmatter, folder/name agreement, required
-  sections, the delivery contract, broken and orphan references, planned markers,
-  code fences and size limits. `--self-test` runs its own fixtures.
-- `.github/workflows/validate.yml`: runs the validator and the self-test on every
-  push and pull request.
-- `install.ps1` for Windows.
-- `docs/index.md`: public landing page on GitHub Pages.
-- `AGENTS.md` and `CONTRIBUTING.md`.
-
-### Changed
-
-- Frontmatter: `category` moved to `metadata.category`, so strict validators do
-  not reject an unknown top-level key.
-- Delivery contract unified: every skill reports created/changed, location, how to
-  edit and what is still manual.
-- `unity-visual-first` renamed its report section to `## Delivery`.
-- Installation guidance: install the whole pack; one skill leaves its routes dead.
+- `tools/unity-audits/`: read-only Editor checks for hierarchy, Prefabs, layers and UI.
 
 ### Fixed
 
-- `UIAudit.cs` did not compile without `com.unity.ugui`; now guarded by an asmdef version define.
-- Tunneling now starts with the speed x fixed-step arithmetic, the only rubric item the control answer got right.
-- Prefabs: `Apply All` does not move position or rotation; nested applies target the
-  outermost Prefab; override listing covers property and object overrides.
-- Multi-scene ownership: `EventSystem`, `AudioListener` and global `Volume` are one
-  active across the loaded scenes, not one per scene.
-- Layers: 23 usable user slots; 3D and 2D share the same Layers.
-- Character ground check: sphere at the capsule bottom, not one metre below it.
-- `MovePosition` documented as kinematic-only; `CharacterController` blocks but does
-  not push rigidbodies.
+- `UIAudit.cs` did not compile without `com.unity.ugui`; guarded by an asmdef version define.
+- Prefab override recipe: one-argument `GetPropertyModifications`, null check, default overrides filtered.
+- `SceneLoader` unloaded the current level before validating the new one; now validates first, loads, then unloads, and restores the fade on failure.
+- `samples/install-sample.ps1` reproduces the compile path from a fresh project.
+- Tunneling starts with the speed × fixed-step arithmetic, the only rubric item the control answer got right.
+
+## [0.3.0] - 2026-12-13
+
+### Added
+
+- `unity-scene-loading`: Bootstrap, additive loading, persistent vs per-level ownership.
+- `tools/unity-audits/`: hierarchy, Prefab, layer and UI audits.
+- `SYMPTOMS.md` router.
+
+### Changed
+
+- Multi-scene ownership belongs to `unity-scene-loading`; the scene templates point at it.
+
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- `tools/check_skills.py` with fixtures, and a CI workflow.
+- `CHANGELOG.md`, `CONTRIBUTING.md`, `AGENTS.md`.
+- `install.ps1` and a Unity compatibility matrix.
+- Public landing page on GitHub Pages.
+
+### Changed
+
+- Frontmatter: `category` moved to `metadata.category`.
+- One delivery contract: created/changed, location, how to edit, still manual.
+- Installation: the whole pack, not a single skill.
+
+### Fixed
+
+- Prefabs: `Apply All` does not move position or rotation; nested applies target the outermost Prefab.
+- Multi-scene ownership: EventSystem, AudioListener and global Volume are one active across loaded scenes.
+- 23 usable user layers; 3D and 2D share the same Layers.
+- Character ground check at the capsule bottom.
+- `MovePosition` is kinematic-only; CharacterController blocks but does not push.
 - Pipeline detection uses the effective `currentRenderPipeline`.
 - Animation Events work on any component of the same GameObject.
-- Audio pool sets `spatialBlend`, mixer group and rolloff, and stops the voice before
-  reuse.
-- Empty folders: use `.gitkeep`; a committed `.meta` does not recreate the folder.
-- `autoReferenced` only affects the predefined assemblies.
-- Planned skills are marked `(planned)`; chapter references replaced by skill names.
+- Audio pool sets spatial blend, mixer group and rolloff, and stops before reuse.
+- Empty folders need `.gitkeep`; `autoReferenced` only affects predefined assemblies.
+- Planned skills marked `(planned)`; chapter references replaced by skill names.
 
 ## [0.1.0] - 2026-12-13
 

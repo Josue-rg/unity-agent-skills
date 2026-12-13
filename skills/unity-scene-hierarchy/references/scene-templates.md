@@ -47,7 +47,7 @@ Rules for this template:
 
 ## 2. Bootstrap scene (persistent)
 
-Loaded once, never unloaded. Its managers survive via `DontDestroyOnLoad`.
+Loaded once and never unloaded. Its managers persist because the scene itself is never unloaded — `DontDestroyOnLoad` is the escape hatch, not the design.
 
 ```
 Bootstrap
@@ -60,7 +60,8 @@ Bootstrap
     ├── Canvas_Fade
     ├── Canvas_Pause
     ├── Canvas_Notifications
-    └── EventSystem
+    ├── EventSystem
+    └── Global Volume                (base look)
 ```
 
 - One `EventSystem` for the whole game: it lives here.

@@ -14,7 +14,9 @@ decisions, rules and a verification checklist you apply while working.
 1. **Always start with `skills/unity-visual-first/SKILL.md`.** It is the contract:
    keep work visible and editable in the Editor, use safe Editor APIs, report
    changes with their location.
-2. Then read the skill for the domain. Do not read all fourteen.\n\nIf the request is a symptom ("it falls through the floor", "everything is pink"), start from [SYMPTOMS.md](SYMPTOMS.md) instead of guessing the domain.
+2. Then read the skill for the domain. Do not read all fourteen.
+
+If the request is a symptom ("it falls through the floor", "everything is pink"), start from [SYMPTOMS.md](SYMPTOMS.md) instead of guessing the domain.
 
 | Task | Skill |
 |---|---|

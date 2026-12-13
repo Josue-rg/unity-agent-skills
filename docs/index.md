@@ -39,7 +39,7 @@ cp -r unity-agent-skills/skills/* ~/.claude/skills/
 cp -r unity-agent-skills/skills/* ~/.config/opencode/skills/
 ```
 
-Start with **unity-visual-first**: it is the contract the other twelve assume — keep work visible and editable in the Editor instead of hidden in code.
+Start with **unity-visual-first**: it is the contract the other thirteen assume — keep work visible and editable in the Editor instead of hidden in code.
 
 ---
 
@@ -114,7 +114,7 @@ skills/<name>/
 └── references/     depth, opened only when the task needs it
 ```
 
-Each `SKILL.md` is under ~200 lines and follows the same shape: purpose, when it applies, when it does **not**, a decision table, rules, a verification checklist, delivery format and anti-patterns.
+Each `SKILL.md` is around 250 lines or less and follows the same shape: purpose, when it applies, when it does **not**, a decision table, rules, a verification checklist, delivery format and anti-patterns.
 
 The `references/` files are read only when needed, so the agent keeps its context small and its answers consistent.
 
