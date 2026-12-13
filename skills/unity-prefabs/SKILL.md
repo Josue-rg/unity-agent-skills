@@ -113,7 +113,7 @@ Nesting is supported since Unity 2018.3. The problem is depth, not nesting:
 
 Warning sign: to change a value you open three Prefabs and guess which one wins. If that happens, the hierarchy is wrong.
 
-Resolution order: the **innermost** override wins, then the outer instances, then the base. An override applied at the wrong level looks correct in one scene and wrong everywhere else.
+Resolution order: the **most specific instance** wins. Scene instance > outer Prefab instance > nested Prefab asset > base asset. An override applied at the wrong level looks correct in one scene and wrong everywhere else.
 
 ## Structural changes and unpacking
 

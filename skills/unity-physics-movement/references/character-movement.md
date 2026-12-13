@@ -110,7 +110,7 @@ void OnControllerColliderHit(ControllerColliderHit hit)
 }
 ```
 
-Without this, the character walks through crates as if they were not there.
+Without this, the character stops at the crate instead of pushing it: a `CharacterController` blocks against solid colliders but never moves another body by itself.
 
 ---
 

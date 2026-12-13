@@ -30,9 +30,9 @@ Gameplay_Level01
 │   └── LevelController
 ├── UI
 │   ├── Canvas_HUD
-│   └── EventSystem
+│   └── EventSystem                  (only if no Bootstrap is loaded)
 └── POST
-    └── Global Volume
+    └── Global Volume                (only if no Bootstrap owns the base look)
 ```
 
 Rules for this template:
@@ -41,6 +41,7 @@ Rules for this template:
 - `GAMEPLAY` never shares a parent with `ENVIRONMENT`.
 - `SYSTEMS` exists only if the scene does not depend on a `Bootstrap` scene.
 - `UI` stays last: it is the last thing anyone reviews.
+- With a Bootstrap, the `EventSystem` and the base global `Volume` live there. Loading them again in the level gives two of each.
 
 ---
 
