@@ -161,6 +161,7 @@ Recipes, listing overrides and the `PrefabStage` API: `references/prefab-mode-an
 - [ ] No missing scripts in the Prefab (`GetComponentsInChildren<MonoBehaviour>` returns no `null`).
 - [ ] Root transform at identity; position lives on the instance.
 - [ ] The level of every change is reported: base, Variant, instance override or plain scene object.
+- [ ] `Tools > Audit > Prefabs` reports no missing scripts, missing assets or deep nesting (`tools/unity-audits/PrefabAudit.cs`).
 
 ## Delivery
 

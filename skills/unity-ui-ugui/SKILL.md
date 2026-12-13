@@ -216,6 +216,7 @@ The gameplay system calls `Set`; it does not know `Image`, `fillAmount` or the C
 - [ ] One `EventSystem` active across the loaded scenes.
 - [ ] Each screen is a Prefab and is activated, not built in code.
 - [ ] Tabs are sub-containers with one `ToggleGroup`.
+- [ ] `Tools > Audit > UI` reports one EventSystem and no missing scalers (`tools/unity-audits/UIAudit.cs`).
 
 ## Delivery
 

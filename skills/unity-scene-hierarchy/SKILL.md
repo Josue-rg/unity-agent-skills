@@ -129,6 +129,7 @@ Read the resulting hierarchy and check:
 - [ ] Static and dynamic objects live in separate containers.
 - [ ] Moving objects carry no static flags.
 - [ ] The scene is saved and free of temporary objects.
+- [ ] `Tools > Audit > Hierarchy` reports no issues (`tools/unity-audits/HierarchyAudit.cs`).
 
 ## Delivery
 
