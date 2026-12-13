@@ -10,6 +10,7 @@ Catalog of what exists and what is missing. Each skill is a folder under `skills
 | [`unity-serialized-data`](skills/unity-serialized-data/SKILL.md) | Serialized fields, Inspector attributes, validation, and ScriptableObject configuration assets | You add or review serialized fields, design an Inspector, create stats or tables, or move hardcoded values into configuration |
 | [`unity-tags-layers`](skills/unity-tags-layers/SKILL.md) | Tags, Layers, collision matrix, raycast masks and camera culling masks | A collision or raycast misbehaves, you add a Tag or Layer, or you set up hitboxes, triggers or camera filters |
 | [`unity-prefabs`](skills/unity-prefabs/SKILL.md) | Prefab architecture: base Prefabs, Variants, nested Prefabs, overrides, Apply/Revert and Prefab Mode | You create or edit a Prefab or Variant, resolve overrides, flatten nesting, or recover a Missing Prefab |
+| [`unity-visual-first`](skills/unity-visual-first/SKILL.md) | Keeps generated work visible and hand-editable: visible-first decisions, runtime generation rules, safe Editor edits and change reports | Anything is generated or modified from a prompt and someone will review, present or edit it later |
 
 ## Being defined
 
