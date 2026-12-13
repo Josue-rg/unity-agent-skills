@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "run": "2026-12-13",
+  "method": "The agent receives only the 14 name+description pairs (evals/descriptions.txt), never the skills, and names the one skill it would load per request.",
+  "score": { "correct": 25, "total": 25 },
+  "observed": [
+    { "id": 1, "expected": "unity-physics-movement", "got": "unity-physics-movement", "ok": true },
+    { "id": 2, "expected": "unity-physics-movement", "got": "unity-physics-movement", "ok": true },
+    { "id": 3, "expected": "unity-physics-movement", "got": "unity-physics-movement", "ok": true },
+    { "id": 4, "expected": "unity-tags-layers", "got": "unity-tags-layers", "ok": true },
+    { "id": 5, "expected": "unity-ui-ugui", "got": "unity-ui-ugui", "ok": true },
+    { "id": 6, "expected": "unity-prefabs", "got": "unity-prefabs", "ok": true },
+    { "id": 7, "expected": "unity-prefabs", "got": "unity-prefabs", "ok": true },
+    { "id": 8, "expected": "unity-prefabs", "got": "unity-prefabs", "ok": true },
+    { "id": 9, "expected": "unity-scene-hierarchy", "got": "unity-scene-hierarchy", "ok": true },
+    { "id": 10, "expected": "unity-project-structure", "got": "unity-project-structure", "ok": true },
+    { "id": 11, "expected": "unity-serialized-data", "got": "unity-serialized-data", "ok": true },
+    { "id": 12, "expected": "unity-serialized-data", "got": "unity-serialized-data", "ok": true },
+    { "id": 13, "expected": "unity-serialized-data", "got": "unity-serialized-data", "ok": true },
+    { "id": 14, "expected": "unity-animation", "got": "unity-animation", "ok": true },
+    { "id": 15, "expected": "unity-audio", "got": "unity-audio", "ok": true },
+    { "id": 16, "expected": "unity-ui-ugui", "got": "unity-ui-ugui", "ok": true },
+    { "id": 17, "expected": "unity-ui-ugui", "got": "unity-ui-ugui", "ok": true },
+    { "id": 18, "expected": "unity-ui-ugui", "got": "unity-ui-ugui", "ok": true },
+    { "id": 19, "expected": "unity-rendering", "got": "unity-rendering", "ok": true },
+    { "id": 20, "expected": "unity-scene-loading", "got": "unity-scene-loading", "ok": true },
+    { "id": 21, "expected": "unity-scene-hierarchy", "got": "unity-scene-hierarchy", "ok": true },
+    { "id": 22, "expected": "unity-scene-hierarchy", "got": "unity-scene-hierarchy", "ok": true },
+    { "id": 23, "expected": "unity-prefabs", "got": "unity-prefabs", "ok": true },
+    { "id": 24, "expected": "unity-animation", "got": "unity-animation", "ok": true },
+    { "id": 25, "expected": "unity-scene-loading", "got": "unity-scene-loading", "ok": true }
+  ],
+  "caveats": [
+    "The prompt set was written by the pack author, who knows the descriptions. It measures that the 14 descriptions are mutually distinguishable on these cases, not general accuracy.",
+    "Single-choice format: some requests legitimately need the contract plus a domain skill. Those were excluded on purpose.",
+    "One run, one model family.",
+    "25/25 is a ceiling effect: these prompts are not adversarial."
+  ],
+  "next": "Write adversarial prompts that reuse vocabulary from two skills at once, and allow two answers (contract + domain)."
+}

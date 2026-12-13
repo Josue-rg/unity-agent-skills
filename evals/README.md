@@ -22,6 +22,29 @@ Re-run after changing a description or a rule:
 
 ## Results — 2026-12-13, Unity 6000.6.0f1
 
+### Trigger accuracy
+
+An agent received **only the 14 name+description pairs** ([`descriptions.txt`](descriptions.txt)) and named the skill it would load for 25 requests: 3 positives and 2 near-miss negatives per core skill.
+
+| | |
+|---|---|
+| Correct | **25 / 25** |
+| Near-misses routed elsewhere | 10 / 10 |
+| Prompts and expectations | [`trigger-prompts.json`](trigger-prompts.json) |
+| Observed answers | [`trigger-results.json`](trigger-results.json) |
+
+**Do not read this as "the pack routes perfectly".** The set was written by the
+pack author, who knows the descriptions; the prompts reuse the vocabulary of the
+skill that should answer them. A 25/25 ceiling on a friendly set means the
+descriptions are mutually distinguishable on these cases — nothing more.
+
+The residual risk is `unity-visual-first`: its description is the broadest, and it
+could steal a domain request. This set did not stress it. The next eval should use
+prompts that mix vocabulary from two skills and allow two answers (contract +
+domain).
+
+### Answer quality
+
 | Case | With skill | Without |
 |---|---|---|
 | **A · "the player falls through walls"** | 6/7 | 3/7 |
