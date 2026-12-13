@@ -6,7 +6,7 @@ A pack of focused skills that teach AI coding agents — Claude Code, Cursor, op
 
 Not a plugin. Not an MCP server. Skills are plain Markdown instructions, so they work with any agent that can read a file.
 
-**Browse it as a website:** https://josue-rg.github.io/unity-agent-skills/
+**Browse it as a website:** https://josue-rg.github.io/unity-agent-skills/ · **Got a symptom instead of a task?** [SYMPTOMS.md](SYMPTOMS.md) maps "it falls through the floor" to the right skill.
 
 ---
 
