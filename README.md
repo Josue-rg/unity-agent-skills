@@ -26,30 +26,27 @@ Each skill is one narrow job, with a short `SKILL.md` at the top and deeper mate
 
 ```
 skills/
-  unity-project-structure/     folders, .meta files, .gitignore, asmdef
-  unity-code-style/            C# conventions, SOLID, patterns, serialization
-  unity-mcp-workflow/          when and how to drive Unity through MCP
-  unity-scene-composition/     GameObjects, prefabs, hierarchies, materials
-  unity-editor-scripting/      EditorWindow, menus, PropertyDrawer, ScriptableObject
-  unity-asset-pipeline/        model import, scale, materials, textures
-  unity-debugging/             compile errors, console, Play Mode, MCP failures
-  unity-performance/           draw calls, batching, profiling
+  unity-editor-hierarchy-escenas/
+    SKILL.md
+    referencias/
 ```
+
+The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX.md).
 
 ## Status
 
-Early development. The repository structure and naming are settled; skills are being written one at a time, in the order above.
+Early development. One skill is complete and the template is settled; the rest are being written one at a time.
 
-| # | Skill | Status |
-|---|-------|--------|
-| 1 | `unity-project-structure` | planned |
-| 2 | `unity-code-style` | planned |
-| 3 | `unity-mcp-workflow` | planned |
-| 4 | `unity-scene-composition` | planned |
-| 5 | `unity-editor-scripting` | planned |
-| 6 | `unity-asset-pipeline` | planned |
-| 7 | `unity-debugging` | planned |
-| 8 | `unity-performance` | planned |
+| Skill | Status |
+|-------|--------|
+| `unity-editor-hierarchy-escenas` | available |
+| project structure and folder conventions | planned |
+| C# conventions and script architecture | planned |
+| MCP workflow: when to drive Unity from the agent | planned |
+| editor scripting: windows, drawers, ScriptableObjects | planned |
+| asset import pipeline | planned |
+| debugging and console triage | planned |
+| performance and draw calls | planned |
 
 ## Installation
 
@@ -59,10 +56,10 @@ Until the first release, clone the repository and copy the skills you want into 
 git clone https://github.com/Josue-rg/unity-agent-skills.git
 
 # Claude Code / agents that use ~/.claude/skills
-cp -r unity-agent-skills/skills/unity-project-structure ~/.claude/skills/
+cp -r unity-agent-skills/skills/unity-editor-hierarchy-escenas ~/.claude/skills/
 
 # opencode
-cp -r unity-agent-skills/skills/unity-project-structure ~/.config/opencode/skills/
+cp -r unity-agent-skills/skills/unity-editor-hierarchy-escenas ~/.config/opencode/skills/
 ```
 
 ## Principles behind this repo
