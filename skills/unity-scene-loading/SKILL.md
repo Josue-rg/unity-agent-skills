@@ -171,6 +171,8 @@ Rules the code encodes:
 7. **Level initialization goes through `LevelLoaded`**, not `Awake`: when the level's `Awake` runs, it is not the active scene yet.
 8. **Unscaled time in the fade**, or it never finishes while paused.
 
+Reloading the current level is deliberately **not** part of `LoadLevel`: a reload unloads and loads the same scene, which is a different flow. If the game needs it, add a separate `ReloadCurrent` that unloads first and then loads.
+
 Full workflow, async progress and failure handling: `references/additive-loading.md`.
 
 ---

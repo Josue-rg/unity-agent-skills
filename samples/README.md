@@ -6,7 +6,7 @@ Scripts from the skills, compiled against a real Unity install.
 
 | | |
 |---|---|
-| Unity | **6000.6.0f1** (any 6000.x LTS should work) |
+| Unity | **6000.6.0f1** (a Unity 6 / 6000.x editor; tested on this exact version) |
 | Added package | `com.unity.ugui` 2.0.0 — needed by the UI audit |
 | Input | legacy Input Manager for `PlayerMotor`; the code is guarded, see below |
 
