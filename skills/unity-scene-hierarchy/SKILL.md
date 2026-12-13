@@ -31,6 +31,7 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 | Designing an `EditorWindow` or a `PropertyDrawer` | `unity-editor-tooling` (planned) |
 | Tags, Layers, collision matrix, raycast masks, culling masks | `unity-tags-layers` |
 | Prefabs, Prefab Variants, nested Prefabs, overrides, Apply/Revert | `unity-prefabs` |
+| Bootstrap, additive loading, what persists across a load | `unity-scene-loading` |
 
 ## The key decision: what belongs in this scene?
 

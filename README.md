@@ -75,12 +75,12 @@ The full catalog, and the anatomy every skill follows, lives in [INDEX.md](INDEX
 
 ## Status
 
-Early development. Thirteen skills are complete, organized in **eight chapters plus one transversal contract**. A chapter is navigation; a skill is a domain with one main decision.
+Early development. Fourteen skills are complete, organized in **eight chapters plus one transversal contract**. A chapter is navigation; a skill is a domain with one main decision.
 
 | Chapter | Skills |
 |---|---|
 | 0 · Visible-first contract | `unity-visual-first` |
-| 1 · Editor, Hierarchy & Scenes | `unity-scene-hierarchy`, `unity-prefabs` |
+| 1 · Editor, Hierarchy & Scenes | `unity-scene-hierarchy`, `unity-prefabs`, `unity-scene-loading` |
 | 2 · Inspector, Data & ScriptableObjects | `unity-serialized-data` |
 | 3 · Project Organization & Assets | `unity-project-structure` |
 | 4 · C# Script Architecture | `unity-script-architecture` |

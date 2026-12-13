@@ -29,6 +29,7 @@ Get that wrong and the result is a pink mesh that looks like a crash, plus a hun
 | Static flags for baking | `unity-scene-hierarchy` |
 | Import settings for textures and models | `unity-asset-import` (planned) |
 | UI Canvas and layout | `unity-ui-ugui` |
+| Which global Volume owns the look across loaded scenes | `unity-scene-loading` |
 | Creating a mesh or a prop | separate Blender skills repo (outside this pack) |
 
 ---

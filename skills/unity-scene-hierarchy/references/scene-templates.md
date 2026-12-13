@@ -70,15 +70,13 @@ Bootstrap
 
 ### Who owns the singletons when scenes load additively
 
-| Object | Owner | Rule |
-|---|---|---|
-| `EventSystem` | Bootstrap | Exactly one active across loaded scenes. Without a Bootstrap, one in the first scene that loads |
-| `AudioListener` | Main camera of the active scene | Exactly one active; disable the listeners of other loaded scenes |
-| Global `Volume` | Bootstrap (or the persistent UI scene) | One base look; local volumes stay in their own scene |
-| Managers | Bootstrap | Persistent; never duplicated in a level |
-| Main camera | The level, unless the game uses one persistent camera | One active camera, or an explicit stack |
+The canonical table lives in `unity-scene-loading` (`references/ownership.md`). Short version:
 
-"One per scene" is only correct while the game loads a single scene at a time. With additive loading, these become "one active in the loaded set".
+- `EventSystem`, global `Volume`, managers and the loader: the Bootstrap.
+- `AudioListener`: one active across the loaded scenes.
+- Everything else: the level.
+
+"One per scene" is only correct while the game loads a single scene at a time.
 
 ---
 

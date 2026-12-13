@@ -27,6 +27,7 @@ Audio in Unity is two things running in parallel: a **budget of voices** and a *
 | UI button feedback wiring | `unity-ui-ugui` |
 | Triggering a sound from an animation frame | `unity-animation` (Animation Events) |
 | Import settings for the asset itself | `unity-asset-import` (planned) |
+| Which AudioListener survives a scene load | `unity-scene-loading` |
 
 ---
 
