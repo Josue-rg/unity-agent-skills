@@ -57,17 +57,34 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>Mirrors the loader in unity-scene-loading/SKILL.md.</summary>
 public class SceneLoader : MonoBehaviour
 {
     [SerializeField] private CanvasGroup _fade;
     [SerializeField] private float _minimumLoadTime = 0.4f;
 
     private string _currentLevel;
+    private bool _isLoading;
 
     public event Action<Scene> LevelLoaded;
+    public bool IsLoading => _isLoading;
 
     public IEnumerator LoadLevel(string sceneName)
     {
+        // One load at a time: a second click must not start a competing coroutine.
+        if (_isLoading)
+        {
+            Debug.LogWarning($"Already loading a level; ignoring '{sceneName}'.", this);
+            yield break;
+        }
+
+        // Loading the current level additively would duplicate it; do nothing.
+        if (sceneName == _currentLevel)
+        {
+            Debug.Log($"'{sceneName}' is already the current level.", this);
+            yield break;
+        }
+
         // Validate before touching anything: never unload a level for a scene that cannot load.
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
@@ -75,40 +92,57 @@ public class SceneLoader : MonoBehaviour
             yield break;
         }
 
-        yield return Fade(1f);
-
-        var load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-        if (load == null)
+        _isLoading = true;
+        try
         {
-            Debug.LogError($"Could not start loading '{sceneName}'.", this);
+            yield return Fade(1f);
+
+            var load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+            if (load == null)
+            {
+                Debug.LogError($"Could not start loading '{sceneName}'.", this);
+                yield return Fade(0f);
+                yield break;
+            }
+
+            float start = Time.unscaledTime;
+            while (!load.isDone) yield return null;
+            while (Time.unscaledTime - start < _minimumLoadTime) yield return null;
+
+            var scene = SceneManager.GetSceneByName(sceneName);
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                Debug.LogError($"'{sceneName}' loaded but is not available.", this);
+                yield return Fade(0f);
+                yield break;
+            }
+
+            // New level is loaded: make it active before anything is instantiated into it.
+            SceneManager.SetActiveScene(scene);
+
+            if (!string.IsNullOrEmpty(_currentLevel))
+            {
+                var previous = SceneManager.GetSceneByName(_currentLevel);
+                if (previous.isLoaded)
+                {
+                    var unload = SceneManager.UnloadSceneAsync(previous);
+                    if (unload != null) yield return unload;
+                    else Debug.LogWarning($"Could not unload '{previous.name}'.", this);
+                }
+            }
+
+            _currentLevel = sceneName;
+
+            // A throwing subscriber must not leave the screen black.
+            try { LevelLoaded?.Invoke(scene); }
+            catch (Exception exception) { Debug.LogException(exception, this); }
+
             yield return Fade(0f);
-            yield break;
         }
-
-        float start = Time.unscaledTime;
-        while (!load.isDone) yield return null;
-        while (Time.unscaledTime - start < _minimumLoadTime) yield return null;
-
-        var scene = SceneManager.GetSceneByName(sceneName);
-        if (!scene.IsValid() || !scene.isLoaded)
+        finally
         {
-            Debug.LogError($"'{sceneName}' loaded but is not available.", this);
-            yield return Fade(0f);
-            yield break;
+            _isLoading = false;
         }
-
-        // New level is loaded: make it active before anything is instantiated into it.
-        SceneManager.SetActiveScene(scene);
-
-        if (!string.IsNullOrEmpty(_currentLevel))
-        {
-            var previous = SceneManager.GetSceneByName(_currentLevel);
-            if (previous.isLoaded) yield return SceneManager.UnloadSceneAsync(previous);
-        }
-
-        _currentLevel = sceneName;
-        LevelLoaded?.Invoke(scene);   // level managers initialize here, not in Awake
-        yield return Fade(0f);
     }
 
     private IEnumerator Fade(float target)
@@ -128,12 +162,14 @@ public class SceneLoader : MonoBehaviour
 
 Rules the code encodes:
 
-1. **Validate the scene before unloading anything.** `CanStreamedLevelBeLoaded` is the check; without it, a missing scene leaves a black screen with the previous level already gone.
-2. **Load, then unload.** The old level dies only after the new one is loaded and active.
-3. **Restore the fade on every failure path**, or the screen stays black and the player is stuck.
-4. **`SetActiveScene` before instantiating**, and before unloading the previous level, so nothing new is created in the scene that is about to disappear.
-5. **Level initialization goes through `LevelLoaded`**, not `Awake`: when the level's `Awake` runs, it is not the active scene yet.
-6. **Unscaled time in the fade.** With `timeScale = 0` on a pause screen, the fade never finishes.
+1. **One load at a time.** `_isLoading` ignores a second request instead of starting a competing coroutine; two clicks would race and both would unload the previous level.
+2. **Loading the current level is a no-op.** Additively loading it again duplicates it, and the unload may remove the wrong copy.
+3. **Validate the scene before unloading anything.** `CanStreamedLevelBeLoaded` is the check; without it, a missing scene leaves a black screen with the previous level already gone.
+4. **Load, then unload.** The old level dies only after the new one is loaded and active, and the unload result is checked.
+5. **`SetActiveScene` before instantiating**, and before unloading the previous level, so nothing new is created in the scene that is about to disappear.
+6. **`LevelLoaded` is invoked inside `try`/`catch`**, so a throwing subscriber cannot leave the screen black.
+7. **Level initialization goes through `LevelLoaded`**, not `Awake`: when the level's `Awake` runs, it is not the active scene yet.
+8. **Unscaled time in the fade**, or it never finishes while paused.
 
 Full workflow, async progress and failure handling: `references/additive-loading.md`.
 

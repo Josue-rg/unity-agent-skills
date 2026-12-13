@@ -28,15 +28,17 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-static void ReportOverrides(GameObject instanceRoot)
+static void ReportOverrides(GameObject selected)
 {
-    if (!PrefabUtility.HasPrefabInstanceAnyOverrides(instanceRoot, false))
+    // Resolve the root first: selecting a child must still report the root's overrides.
+    var root = PrefabUtility.GetOutermostPrefabInstanceRoot(selected);
+    if (root == null) { Debug.LogWarning($"{selected.name} is not part of a Prefab instance."); return; }
+
+    if (!PrefabUtility.HasPrefabInstanceAnyOverrides(root, false))
     {
-        Debug.Log($"{instanceRoot.name}: no overrides.");
+        Debug.Log($"{root.name}: no overrides.");
         return;
     }
-
-    var root = PrefabUtility.GetOutermostPrefabInstanceRoot(instanceRoot);
 
     // Values: scale, colours, component fields
     var modifications = PrefabUtility.GetPropertyModifications(root);
@@ -51,9 +53,7 @@ static void ReportOverrides(GameObject instanceRoot)
     }
 
     // Structure: added or removed children and components
-    List<ObjectOverride> objectOverrides =
-        PrefabUtility.GetObjectOverrides(instanceRoot, true);
-
+    List<ObjectOverride> objectOverrides = PrefabUtility.GetObjectOverrides(root, true);
     foreach (var o in objectOverrides)
         Debug.Log($"Override on {o.instanceObject.name} -> {o.coupledPrefabObject?.name}", o.instanceObject);
 }

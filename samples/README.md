@@ -20,7 +20,7 @@ stays small. Reproduce it with one script:
 ```
 
 The script creates the project if it is missing, creates the destination folders,
-copies the samples and the audits, adds `com.unity.ugui` when absent, and compiles
+copies the samples and the audits, adds `com.unity.ugui` when absent (and fails if it cannot), and compiles
 in batch mode. It exits non-zero on `error CS`.
 
 ## What compiles

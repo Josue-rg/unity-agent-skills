@@ -103,10 +103,12 @@ yield return SceneManager.UnloadSceneAsync(previousSceneName);
 | Objects spawn in the wrong scene | Active scene not set | `SetActiveScene` after load |
 | Two EventSystems | One in Bootstrap, one in level | Level template marks it Bootstrap-only |
 | Audio doubles | Two `AudioListener`s | Disable the level's |
-| Old level still visible | Not unloaded | `UnloadSceneAsync` after the transition |
+| Old level still visible | Not unloaded | `UnloadSceneAsync` after the transition, result checked |
+| The same level appears twice | Loading the current level additively | Compare with `_currentLevel` and do nothing |
+| Black screen after the load finishes | A `LevelLoaded` subscriber threw | Invoke inside `try`/`catch` |
 | Player destroyed on transition | Player instanced into the unloaded scene | Set active scene before instancing |
 | Fade never ends | `timeScale = 0` | `unscaledDeltaTime` |
-| Scene loads twice | Two callers | Only the loader loads |
+| Scene loads twice | Two callers, or a double click | Only the loader loads; `_isLoading` ignores the second request |
 
 ---
 
