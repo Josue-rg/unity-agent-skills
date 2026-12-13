@@ -8,6 +8,20 @@ All notable changes to this project are documented here. Format follows
 
 Nothing yet.
 
+## [0.5.0] - 2026-12-13
+
+### Fixed
+
+- Prefab override recipe: root resolved before the check, so selecting a child reports the root's overrides.
+- `SceneLoader`: reentrancy guard, same-level loads are a no-op, `LevelLoaded` is exception-safe, unload result checked.
+- `install-sample.ps1`: adds `com.unity.ugui` by inserting into `dependencies`, verifies the write, and fails instead of silently skipping the UI audit.
+- Public drift: "one skill, one job", "Install that one first", line limits unified at 300, `## Rules` marked optional, CHANGELOG sections for 0.2 to 0.5.
+
+### Changed
+
+- Validator: `MAX_SKILL_LINES` raised to 300 and enforced; self-test now asserts specific errors and covers 11 isolated cases.
+- Evals: explicit 15/10 matrix over 25 prompts, with the README claims corrected.
+
 ## [0.4.0] - 2026-12-13
 
 ### Added

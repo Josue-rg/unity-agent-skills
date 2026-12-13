@@ -114,7 +114,7 @@ skills/<name>/
 └── references/     depth, opened only when the task needs it
 ```
 
-Each `SKILL.md` is around 250 lines or less and follows the same shape: purpose, when it applies, when it does **not**, a decision table, rules, a verification checklist, delivery format and anti-patterns.
+Each `SKILL.md` is under 300 lines and follows the same shape: purpose, when it applies, when it does **not**, a decision table, rules, a verification checklist, delivery format and anti-patterns.
 
 The `references/` files are read only when needed, so the agent keeps its context small and its answers consistent.
 
@@ -122,7 +122,7 @@ The `references/` files are read only when needed, so the agent keeps its contex
 
 ## Why it works
 
-1. **One skill, one job.** If the description needs an "and", it is two skills.
+1. **One domain, one main decision.** If the skill bundles two unrelated jobs, it is two skills.
 2. **Decisions, not theory.** Tables and defaults, not explanations.
 3. **Verification.** Every skill ends with a checklist the agent can actually check.
 4. **Routing instead of overlap.** Each skill declares when it does *not* apply and which skill takes over.

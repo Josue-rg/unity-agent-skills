@@ -33,7 +33,7 @@ DELIVERY_FIELDS = ("Created/changed", "Location", "How to edit", "Still manual")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKILL_MENTION_RE = re.compile(r"`(unity-[a-z0-9-]+)`")
 MAX_DESCRIPTION = 1024
-MAX_SKILL_LINES = 500
+MAX_SKILL_LINES = 300
 MAX_REFERENCE_LINES = 250
 
 
@@ -248,14 +248,21 @@ def _build(root: Path, **options) -> Path:
     folder = root / "skills" / name
     (folder / "references").mkdir(parents=True)
 
-    extra = ""
     text = BASE.format(name=name, extra=options.get("extra", ""))
     if options.get("compat"):
         text = text.replace("description:", "compatibility: Unity 2022.3+\ndescription:")
     if not options.get("delivery", True):
         text = text.replace("4. **Still manual** — x\n", "")
+    if options.get("body_extra"):
+        text = text.replace("Test.", "Test.\n\n" + options["body_extra"], 1)
+    if options.get("long_skill"):
+        text = text.replace("Test.", "Test.\n" + ("- filler\n" * 400), 1)
     (folder / "SKILL.md").write_text(text, encoding="utf-8")
-    (folder / "references" / "detail.md").write_text("# Detail\n", encoding="utf-8")
+
+    detail = "# Detail\n"
+    if options.get("long_reference"):
+        detail += "filler\n" * 300
+    (folder / "references" / "detail.md").write_text(detail, encoding="utf-8")
     if options.get("orphan"):
         (folder / "references" / "orphan.md").write_text("# Orphan\n", encoding="utf-8")
 
@@ -276,23 +283,29 @@ def _build(root: Path, **options) -> Path:
 
 def self_test() -> int:
     cases = [
-        ("valid", {}, False),
-        ("planned mention without marker", {"extra": "Mentions `unity-ghost` here.\n"}, True),
-        ("missing delivery field", {"delivery": False}, True),
-        ("invalid name", {"name": "Unity_Bad Name"}, True),
-        ("orphan reference", {"orphan": True}, True),
-        ("available skill marked planned", {"readme_planned": True}, True),
-        ("index missing link", {"index_link": False}, True),
-        ("compatibility accepted", {"compat": True}, False),
+        ("valid", {}, None),
+        ("planned mention without marker", {"body_extra": "Mentions `unity-ghost` here."}, "without `(planned)` marker"),
+        ("missing delivery field", {"delivery": False}, "delivery is missing"),
+        ("invalid name", {"name": "Unity_Bad Name"}, "not lowercase-kebab"),
+        ("orphan reference", {"orphan": True}, "orphan reference"),
+        ("available skill marked planned", {"readme_planned": True}, "marked `(planned)`"),
+        ("index missing link", {"index_link": False}, "is not linked"),
+        ("readme missing mention", {"readme_mentions": False}, "is not mentioned"),
+        ("skill too long", {"long_skill": True}, "lines (max"),
+        ("reference too long", {"long_reference": True}, "longer than"),
+        ("compatibility accepted", {"compat": True}, None),
     ]
 
     failures = []
-    for label, options, should_fail in cases:
+    for label, options, expected in cases:
         with tempfile.TemporaryDirectory() as tmp:
             root = _build(Path(tmp), **options)
             found = run(root)
-            if bool(found) != should_fail:
-                failures.append(f"{label}: expected fail={should_fail}, got {found}")
+            if expected is None:
+                if found:
+                    failures.append(f"{label}: expected pass, got {found}")
+            elif not any(expected in error for error in found):
+                failures.append(f"{label}: expected an error containing {expected!r}, got {found}")
 
     for failure in failures:
         print(f"FAIL  {failure}")

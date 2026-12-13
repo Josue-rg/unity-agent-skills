@@ -24,7 +24,7 @@ Re-run after changing a description or a rule:
 
 ### Trigger accuracy
 
-An agent received **only the 14 name+description pairs** ([`descriptions.txt`](descriptions.txt)) and named the skill it would load for 25 requests: 3 positives and 2 near-miss negatives per core skill.
+An agent received **only the 14 name+description pairs** ([`descriptions.txt`](descriptions.txt)) and named the skill it would load for 25 requests: **15 positive assignments and 10 near-miss negatives**, three and two per core skill. Prompt 9 counts as a positive for `scene-hierarchy` and a negative for `prefabs`, which is why the matrix has more assignments than prompts.
 
 | | |
 |---|---|
@@ -92,13 +92,15 @@ asset, a component, an event and gizmos.
 **Proves:** the skills change API choices, structure and the final report. Two
 independent prompts, same pattern.
 
-**Does not prove:** trigger accuracy across the 14 descriptions. Both runs were
-given the skill by hand. Measuring which skill an agent *selects* needs a harness
-that sees only the `description` fields, and a larger prompt set — that is the
-next eval, not this one.
+**Proves (trigger):** on the 25 prompts above, an agent that sees only the
+descriptions picks the intended skill every time, including the ten near-misses.
 
-**Caveat:** both conditions ran on the same model family, one run per prompt.
-Treat this as a smoke test with a rubric, not a benchmark.
+**Does not prove:** general trigger accuracy. The prompt set is author-written and
+friendly, one model family, one run. The selection test also forces a single
+answer, so requests that legitimately need the contract plus a domain skill were
+excluded.
+
+**Caveat:** treat both tests as smoke tests with rubrics, not benchmarks.
 
 ## Rubric design notes
 
