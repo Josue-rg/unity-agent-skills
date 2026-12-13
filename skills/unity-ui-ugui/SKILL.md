@@ -1,6 +1,7 @@
 ---
 name: unity-ui-ugui
-category: rendering
+metadata:
+  category: rendering
 description: Builds responsive uGUI screens with correct RectTransform anchors, Canvas Scaler settings, Layout Groups, nested canvases and tab structures, keeping layout separate from game logic. Use when creating a menu, HUD, pause screen or settings panel, when a UI breaks on another resolution or aspect ratio, or when a Canvas causes performance drops.
 ---
 
@@ -27,7 +28,7 @@ Two rules outrank the rest:
 | If the job is… | Use |
 |---|---|
 | UI Toolkit (UXML/USS) | `unity-ui-toolkit` (planned) |
-| World-space health bars attached to characters | `unity-worldbuilding` |
+| World-space UI attached to characters | This skill, with a World Space `Canvas` |
 | Material and shader problems on UI | `unity-rendering` |
 | Knowing which screen is open, game state | `unity-script-architecture` |
 
@@ -91,7 +92,7 @@ Typical setup:
 |---|---|
 | Reference Resolution | 1920 × 1080 |
 | Screen Match Mode | Match Width Or Height |
-| Match | 0.5 for landscape, 1.0 when height matters (portrait HUDs), 0.0 when width matters |
+| Match | `0` scales with width, `1` with height, `0.5` balanced. Choose by which dimension must not overflow, then test portrait and ultrawide |
 
 Match is the setting that decides whether the UI grows by width or by height on a different aspect ratio. 0.5 is balanced; the value is a design decision, not a default to ignore.
 

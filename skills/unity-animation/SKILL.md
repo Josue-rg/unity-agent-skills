@@ -1,6 +1,7 @@
 ---
 name: unity-animation
-category: animation-audio
+metadata:
+  category: animation-audio
 description: Builds readable Unity Animator Controllers with typed parameters, clean transitions (Has Exit Time, interruption), 1D/2D Blend Trees, Avatar masks, root motion choices and safe Animation Events. Use when setting up character or object animation, when a transition feels slow or a jump does not respond, when a blend between walk and run looks wrong, when an Animation Event stops firing after a rename, or when an imported model animates at the wrong scale.
 ---
 
@@ -110,9 +111,10 @@ Layer weight blends the whole layer; the mask decides which bones it touches. A 
 
 | Situation | Tree |
 |---|---|
-| Walk ↔ run by speed | **1D** with one parameter (`Speed`) |
-| Strafe in 8 directions | **2D Freeform Directional** with two parameters (`X`, `Y`) |
-| Speed plus turn rate | **2D Simple Directional** |
+| Walk ↔ run by speed | **1D**, one parameter (`Speed`) |
+| 8 strafes, one clip each | **2D Simple Directional**, one clip per direction |
+| 8 strafes × walk/run per direction | **2D Freeform Directional**, several clips per direction |
+| Speed and turn rate, independent axes | **2D Freeform Cartesian** |
 
 Rules:
 

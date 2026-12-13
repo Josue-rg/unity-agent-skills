@@ -1,6 +1,7 @@
 ---
 name: unity-worldbuilding
-category: worlds
+metadata:
+  category: worlds
 description: Builds Unity levels with the right technique — Tilemaps and Rule Tiles for 2D grids, Terrain, ProBuilder and modular Prefabs for 3D — with correct colliders, scale conventions, spawn points, trigger zones and a blockout-to-art workflow. Use when creating or extending a level, choosing between tilemap, terrain, ProBuilder or modular pieces, setting up tilemap collisions, placing spawns and zones, or fixing a level whose scale and collision feel wrong.
 ---
 
@@ -28,7 +29,7 @@ Two failures cause almost every bad level: the wrong technique for the job (a ti
 | Container hierarchy, transforms, static flags | `unity-scene-hierarchy` |
 | Collision matrix, Layers, trigger physics | `unity-tags-layers` |
 | NavMesh, agents, patrol routes | `unity-navigation` (planned) |
-| Modelling a prop or a character | the Blender repo |
+| Modelling a prop or a character | the separate Blender skills repo |
 
 ---
 
@@ -194,7 +195,7 @@ Building the art first is the most expensive mistake in level design: every layo
 | Terrain for an interior | Cannot do walls or ceilings; collider is huge | Modular pieces |
 | Resizing terrain after painting | Destroys the heightmap | Decide size first |
 | ProBuilder blocks shipped as final | Grey boxes with a material | Art pass after blockout |
-| Modular pieces with centre pivots | Cannot snap to the floor | Pivot at base centre |
+| Modular pieces with centre pivots | Cannot snap to the grid | Pivot on the contact surface (floor top, wall base) |
 | A texture per modular piece | Draw calls explode | Trim sheet, shared material |
 | Spawn positions in code | Invisible, cannot be moved by hand | Spawn objects |
 | Kill plane checked in `Update` | Runs forever for a static condition | Trigger volume |

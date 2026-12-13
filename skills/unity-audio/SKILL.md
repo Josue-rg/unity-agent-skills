@@ -1,6 +1,7 @@
 ---
 name: unity-audio
-category: animation-audio
+metadata:
+  category: animation-audio
 description: Routes and plays Unity audio correctly — AudioSources with the right spatial blend and rolloff, AudioMixer groups and snapshots instead of per-source volume, pooled one-shots without PlayClipAtPoint, and import settings that match the clip's role. Use when adding sound effects, music, ambience or UI audio, when sounds cut each other off, when 3D audio is inaudible or wrong, or when the mix is inconsistent between scenes.
 ---
 
@@ -145,6 +146,10 @@ Use a pool:
 public class SfxPool : MonoBehaviour
 {
     [SerializeField] private int _size = 12;
+    [SerializeField] private AudioMixerGroup _group;
+    [SerializeField] private bool _spatial = true;
+    [SerializeField] private float _maxDistance = 25f;
+
     private AudioSource[] _sources;
     private int _next;
 
@@ -155,20 +160,34 @@ public class SfxPool : MonoBehaviour
         {
             var go = new GameObject($"Sfx_{i}");
             go.transform.SetParent(transform);
-            _sources[i] = go.AddComponent<AudioSource>();
-            _sources[i].playOnAwake = false;
+
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = _group;          // routed, or the mix ignores it
+            source.spatialBlend = _spatial ? 1f : 0f;       // 0 would make every "3D" sound 2D
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.minDistance = 1f;
+            source.maxDistance = _maxDistance;
+            source.dopplerLevel = 0f;
+            source.priority = 100;
+            _sources[i] = source;
         }
     }
 
     public void Play(AudioClip clip, Vector3 position, float volume = 1f)
     {
         var source = _sources[_next++ % _size];
+        source.Stop();                                      // avoid stacking on a busy voice
         source.transform.position = position;
         source.pitch = Random.Range(0.95f, 1.05f);
-        source.PlayOneShot(clip, volume);
+        source.clip = clip;
+        source.volume = volume;
+        source.Play();
     }
 }
 ```
+
+`PlayOneShot` is right for a single source playing several clips on top; a pool that reuses voices needs `Play` after `Stop`, or the previous sound keeps playing under the new one.
 
 Pool size is a design decision: 12 voices is plenty for most games; 40 for a bullet hell.
 

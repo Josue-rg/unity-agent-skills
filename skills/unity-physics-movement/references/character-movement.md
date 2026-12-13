@@ -41,7 +41,8 @@ public class PlayerMotor : MonoBehaviour
 
     void Update()
     {
-        _grounded = Physics.CheckSphere(transform.position + Vector3.down, 0.2f, _groundMask);
+        // Sphere at the bottom of the capsule, not at the pivot
+        _grounded = Physics.CheckSphere(_controller.bounds.min + Vector3.up * 0.1f, 0.2f, _groundMask);
 
         if (_grounded && _velocity.y < 0f) _velocity.y = -2f;   // stick to the floor
 

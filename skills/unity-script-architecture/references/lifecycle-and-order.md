@@ -96,7 +96,7 @@ Common leak: a coroutine restarted in `Update` without stopping the previous one
 | Works in the Editor, not in a build | Relied on scene order that happens to be alphabetical | Explicit initialization |
 | Event fires before the listener exists | Listener subscribes in `Start` | Subscribe in `OnEnable`, or use a channel |
 | Camera jitter | Follow logic in `Update` | `LateUpdate` |
-| Physics jitter | Movement applied in `Update` to a `Rigidbody` | `FixedUpdate` + `Rigidbody.MovePosition` |
+| Physics jitter | Movement applied in `Update` to a `Rigidbody` | `FixedUpdate`: velocity/`AddForce` for a dynamic body, `MovePosition` only for a kinematic one |
 | Movement stops when `timeScale = 0` | Logic in `FixedUpdate` | Move non-physical logic to `Update` |
 
 ---

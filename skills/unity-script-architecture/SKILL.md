@@ -1,6 +1,7 @@
 ---
 name: unity-script-architecture
-category: script-architecture
+metadata:
+  category: script-architecture
 description: Structures Unity C# scripts around one responsibility, decoupled interfaces and events, correct lifecycle placement (Awake, OnEnable, Start, Update, FixedUpdate, LateUpdate, OnDisable) and allocation-free hot loops. Use when writing, splitting or reviewing a Unity component, wiring events or interfaces between systems, deciding where code should run in the frame, or fixing garbage collection spikes and per-frame lookups.
 ---
 
@@ -23,10 +24,10 @@ The rule that outranks the rest: **a class should be explainable in one sentence
 
 | If the job is… | Use |
 |---|---|
-| Naming, namespaces, file layout, asmdefs | `unity-code-conventions` (chapter 4) |
+| Naming, namespaces, file layout, asmdefs | `unity-code-conventions` (planned) |
 | Serialized fields, `[SerializeField]`, ScriptableObject data | `unity-serialized-data` |
 | Visible-first structure instead of code-built objects | `unity-visual-first` |
-| Physics settings, Rigidbody tuning, collisions | `unity-tags-layers`, chapter 6 |
+| Physics settings, Rigidbody tuning, movement | `unity-physics-movement`, chapter 6 |
 | Editor tooling | chapter 1 |
 
 ## Decision 1: what kind of class is this?

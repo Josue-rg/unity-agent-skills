@@ -42,7 +42,7 @@ static void ReportOverrides(GameObject instanceRoot)
 }
 ```
 
-This is the step that precedes any `Apply All`. If the list contains things you did not intend to publish — a position, a name, a temporary collider — stop.
+This is the step that precedes any `Apply All`. If the list contains things you did not intend to publish — a scale, a name, an added child, a temporary collider — stop.
 
 ---
 
@@ -63,26 +63,28 @@ This is the step that precedes any `Apply All`. If the list contains things you 
 |---|---|---|
 | Base Prefab | The base asset | Every instance and every Variant |
 | Variant | The Variant asset | Instances of that Variant only |
-| Nested child Prefab | That child's asset | Every parent containing it |
 
-The middle row is the safe one. The first and third are project-wide changes disguised as a button.
+`Apply All` (the button, and `ApplyPrefabInstance`) always targets the **outermost** Prefab of the instance. To push a change into a nested child, use the Overrides dropdown on that child, or apply the specific property from the child's context menu.
 
 ---
 
-## 4. The position trap
+## 4. What `Apply All` does not touch
 
-`Apply All` applies **all** property modifications, including the transform of the root.
+The root transform **position and rotation** are instance data, not overrides: `Apply All` never changes them, which is why moving an instance is normally safe.
 
-Sequence that breaks a scene:
+What it does apply:
 
-1. Instance A is at `(0, 0, 0)` in `Level_01`.
-2. Someone moves instance B to `(12, 0, 4)` in `Level_02`.
-3. `Apply All` on B.
-4. The asset now has position `(12, 0, 4)`, so A moves too.
+| Override | Effect of applying |
+|---|---|
+| **Scale** of the root | Every instance changes size |
+| Component values | The new value becomes the default everywhere |
+| Added or removed children | The structure changes for all instances |
+| Added or removed components | Same |
+| The instance name | Every instance keeps the `(1)` style name |
 
-The position of a Prefab instance is scene data. It should never be applied unless the asset's origin is genuinely wrong.
+That last one is the quiet one: an instance renamed `Boss` and applied renames the asset, and every instance inherits the name.
 
-Prevention: apply property by property, or `Revert` the transform component before applying.
+Prevention: apply property by property, or review the override list first (section 2).
 
 ---
 

@@ -29,7 +29,7 @@ The pivot decides whether a piece can be placed by hand or by code.
 | Pillar | Base centre |
 | Stairs | Bottom step, front edge |
 
-Rule: **pivot at the base centre**. A piece that pivots at its geometric centre sinks into the floor or floats above it, and the next person spends ten minutes discovering it.
+Rule: **pivot on the surface that touches the grid** — the top face for a floor, the base for a wall or pillar. A piece that pivots at its geometric centre sinks into the floor or floats above it, and the next person spends ten minutes discovering it.
 
 If a piece must be placed on a wall, its pivot goes on the wall face, not in the middle of the mesh.
 

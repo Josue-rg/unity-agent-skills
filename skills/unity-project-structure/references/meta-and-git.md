@@ -116,15 +116,9 @@ Rules:
 
 ## 6. Empty folders and clones
 
-Git does not track empty directories. Unity creates `Folder.meta`, but the folder itself may be empty:
+Git does not track empty directories, and Unity deletes an orphaned `Folder.meta` whose folder is gone. Committing `Sandbox.meta` alone does **not** recreate the folder on a fresh clone.
 
-```
-Assets/_Project/Sandbox/          no files
-```
-
-If `Sandbox.meta` is committed, the clone recreates the folder on import. If the `.meta` was not committed, the folder disappears.
-
-Fix: commit the `.meta`, or keep a `.gitkeep` in deliberately empty folders.
+Fix: put a real file inside deliberately empty folders (`.gitkeep` is the convention), or do not keep empty folders.
 
 ---
 
