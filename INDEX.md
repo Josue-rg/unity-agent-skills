@@ -9,6 +9,7 @@ Catalog of what exists and what is missing. Each skill is a folder under `skills
 | [`unity-scene-hierarchy`](skills/unity-scene-hierarchy/SKILL.md) | Scenes, Hierarchy containers, Prefabs, Prefab Variants, Tags, Layers and static flags | You create or restructure a scene, clean up a Hierarchy, choose between Prefab and Variant, or adjust Layers and flags |
 | [`unity-serialized-data`](skills/unity-serialized-data/SKILL.md) | Serialized fields, Inspector attributes, validation, and ScriptableObject configuration assets | You add or review serialized fields, design an Inspector, create stats or tables, or move hardcoded values into configuration |
 | [`unity-tags-layers`](skills/unity-tags-layers/SKILL.md) | Tags, Layers, collision matrix, raycast masks and camera culling masks | A collision or raycast misbehaves, you add a Tag or Layer, or you set up hitboxes, triggers or camera filters |
+| [`unity-prefabs`](skills/unity-prefabs/SKILL.md) | Prefab architecture: base Prefabs, Variants, nested Prefabs, overrides, Apply/Revert and Prefab Mode | You create or edit a Prefab or Variant, resolve overrides, flatten nesting, or recover a Missing Prefab |
 
 ## Being defined
 

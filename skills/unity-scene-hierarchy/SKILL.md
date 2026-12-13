@@ -1,13 +1,13 @@
 ---
 name: unity-scene-hierarchy
-description: Organizes Unity scenes, Hierarchy containers, parent/child transforms, static flags, Prefabs and Prefab Variants so the result stays clean and hand-editable in the Editor. Use when creating or restructuring a scene, cleaning up a messy Hierarchy, choosing between a base Prefab, a Prefab Variant or a plain scene object, or deciding which objects should be marked static.
+description: Organizes Unity scenes and Hierarchy containers — grouping, parent/child transforms, naming, static flags and scene save safety — so the scene stays hand-editable in the Editor. Use when creating or restructuring a scene, cleaning up a messy Hierarchy, fixing non-uniform parent scale or reset transforms, or deciding which objects should be marked static.
 ---
 
-# Scenes, Hierarchy and Prefabs
+# Scenes and Hierarchy structure
 
 ## Purpose
 
-Leave scenes and Prefabs that another person can open, understand and adjust without reading a script: containers that mean something, predictable transforms, controlled overrides and correct static state.
+Leave scenes that another person can open, understand and adjust without reading a script: containers that mean something, predictable transforms and correct static state.
 
 One rule outranks all others: **if it cannot be edited by hand in the Inspector, it is built wrong.** A system generated in `Awake()` is harder to debug than one assembled in the scene, even if it saves hierarchy.
 
@@ -15,9 +15,9 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 
 - Creating a new scene, or restructuring an existing one.
 - Cleaning a Hierarchy with loose objects, duplicated names or meaningless containers.
-- Deciding whether something belongs in the scene, as a Prefab, or as a Prefab Variant.
+- Deciding which objects are plain scene objects and which are Prefab instances.
 - Adjusting static flags for baking and batching.
-- Preparing objects so someone else can edit them later.
+- Preparing a scene so someone else can edit it by hand.
 
 ## When it does not apply
 
@@ -28,20 +28,21 @@ One rule outranks all others: **if it cannot be edited by hand in the Inspector,
 | Gameplay logic inside a component | `unity-code-style` |
 | Designing an `EditorWindow` or a `PropertyDrawer` | `unity-editor-scripting` |
 | Tags, Layers, collision matrix, raycast masks, culling masks | `unity-tags-layers` |
+| Prefabs, Prefab Variants, nested Prefabs, overrides, Apply/Revert | `unity-prefabs` |
 
-## The key decision: scene object, Prefab or Variant
+## The key decision: what belongs in this scene?
 
-| The object… | Correct form | Why |
+| The object… | Form | Why |
 |---|---|---|
-| Repeats across scenes, or several times in one | **Prefab** | Single source of truth |
-| Already exists as a Prefab and only a value or a child changes | **Prefab Variant** | Inherits from the base without duplicating it |
+| Repeats across scenes, or several times in one | **Prefab** → `unity-prefabs` | Single source of truth |
 | Is unique to this scene (lights, spawn points, level triggers) | **Scene object** | A Prefab here only adds indirection |
-| Is two copies that live only here | Copy in the scene | Prefab only if it gets reused |
-| Is configuration without a transform (stats, tables, dialogue) | **ScriptableObject** | Needs no hierarchy |
+| Is two copies that live only here | Copy in the scene | A Prefab only pays off when it is reused |
+| Is configuration without a transform (stats, tables, dialogue) | **ScriptableObject** → `unity-serialized-data` | Needs no hierarchy |
+| Groups other objects for readability | **Empty container** | Real structure, no components |
 
 Hard rule: **do not turn something into a Prefab "just in case"**. A Prefab with a single instance and no overrides is dead indirection.
 
-Nesting rule: **at most 2 levels** of Prefab inside Prefab. Beyond that, overrides stop being readable and nobody knows where a value comes from.
+How to model the Prefab itself — base, Variant, nesting, overrides — is `unity-prefabs`, not this skill.
 
 ## Default layout
 
@@ -102,38 +103,17 @@ An object that moves **cannot** carry static flags: the result is ghost geometry
 
 Per-flag detail and how to set them from code: `references/static-flags.md`.
 
-## Prefabs and overrides
-
-A **base Prefab** is created from scratch. A **Prefab Variant** is created from an instance of another Prefab and keeps the inheritance.
-
-**Where you edit, and what it implies:**
-
-| You edit… | It affects… | Risk |
-|---|---|---|
-| Prefab Mode (double-click the asset) | Every instance | None; this is the correct place for structural changes |
-| An instance in the scene | Only that instance | Creates a local override that `Revert` discards |
-| A Prefab Variant | Instances of the Variant | The base stays untouched |
-
-Rules:
-
-1. **Structural changes → Prefab Mode.** Never "fix this instance and then apply".
-2. **Overrides for per-instance values only**: position, unique references, one different colour. If the override is structural, it belongs in the Prefab.
-3. **`Apply` pushes instance changes into the asset** and affects every instance. `Revert` discards them. Before `Apply`, confirm you are not overwriting a deliberate override on another instance.
-4. **Always report the level of the change**: base Prefab, Variant, scene override, or plain scene object.
-
-Full decision tree, `Apply`/`Revert` semantics and `PrefabUtility` recipes: `references/prefabs-and-overrides.md`.
-
 ## Safe editing from Editor scripts
 
-When you modify scenes or Prefabs from code:
+When you modify a scene from code:
 
 - `Undo.RegisterCreatedObjectUndo` / `Undo.RecordObject` on every change, or the user loses `Ctrl+Z`.
-- `PrefabUtility.InstantiatePrefab` instead of `Object.Instantiate`, to keep the link to the asset.
-- `PrefabUtility.EditPrefabContentsScope` to edit Prefabs without opening them by hand.
 - `EditorSceneManager.MarkSceneDirty` and save the scene when done.
 - **Never leave temporary objects** in the scene: if you created a helper, delete it in the same block.
 
-Ready-to-paste recipes: `references/editor-api.md`.
+Editing Prefabs from code (`PrefabUtility`, `EditPrefabContentsScope`, Prefab Stage) is `unity-prefabs`.
+
+Ready-to-paste scene recipes: `references/editor-api.md`.
 
 ## Verification before delivery
 
@@ -144,8 +124,6 @@ Read the resulting hierarchy and check:
 - [ ] No parent container has non-uniform scale or rotation.
 - [ ] Newly parented children have a reset local transform.
 - [ ] Static and dynamic objects live in separate containers.
-- [ ] Every Prefab instance is **connected** (not broken, no missing asset).
-- [ ] No Prefabs nested deeper than 2 levels.
 - [ ] Moving objects carry no static flags.
 - [ ] The scene is saved and free of temporary objects.
 
@@ -153,9 +131,9 @@ Read the resulting hierarchy and check:
 
 Short, verifiable summary, always in this order:
 
-1. **What was created or changed**: containers, GameObjects, Prefabs, Variants.
+1. **What was created or changed**: containers, GameObjects, and which objects are Prefab instances.
 2. **Project settings touched**: static flags. If nothing was touched, say so.
-3. **Where each change lives**: base Prefab, Variant, scene override or plain scene object.
+3. **Where each change lives**: container, plain scene object or Prefab instance.
 4. **What is left pending** for manual editing (for example: "assign the `Canvas` reference in the Inspector").
 
 ## Anti-patterns
@@ -165,17 +143,15 @@ Short, verifiable summary, always in this order:
 | Everything at the root | Impossible to tell what belongs to what | One container per function |
 | `--- SEPARATOR ---` objects with logic | Clutter in the Hierarchy and in the build | Real containers, empty, with no components |
 | Scaling the parent to "make it bigger" | Skews children, colliders and normals | Scale the mesh, or adjust each child |
-| Instantiating Prefabs and editing them in the scene | Invisible overrides that get lost | Prefab Mode or a Prefab Variant |
 | Marking everything `Static` | Batching memory, broken bakes | Flag by flag, justified |
 | Adding a Layer to label a type of object | Consumes one of 24 permanent slots | Component, or `unity-tags-layers` |
 | Building the scene in `Awake()` | Not editable, not debuggable | Assemble it in the Editor |
-| Blind `Apply` on a shared Prefab | Overwrites other instances' settings | Review overrides before applying |
+| Turning a unique object into a Prefab | Dead indirection, one asset for one instance | Keep it a scene object |
 
 ## References
 
 | File | Read it when… |
 |---|---|
 | `references/scene-templates.md` | You need the full hierarchy for a specific scene type |
-| `references/prefabs-and-overrides.md` | You must choose between Prefab, Variant or instance, or resolve overrides |
 | `references/static-flags.md` | Static flags, baking, batching or occlusion are involved |
-| `references/editor-api.md` | You are about to modify scenes or Prefabs from code |
+| `references/editor-api.md` | You are about to modify a scene from code |
