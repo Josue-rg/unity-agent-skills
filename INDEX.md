@@ -53,8 +53,8 @@ Transversal. Applies to every other chapter, which is why it is not inside one.
 
 | Skill | What it solves | Status |
 |---|---|---|
-| code conventions | Naming, namespaces, file layout, `[SerializeField]` vs property | planned |
-| architecture patterns | Component composition, events vs singletons, interfaces, state machines | planned |
+| [`unity-script-architecture`](skills/unity-script-architecture/SKILL.md) | Responsibility split, interfaces and events, lifecycle placement, allocation-free hot loops | **available** |
+| code conventions | Namespaces, file layout, naming, `#region` discipline, asmdef organization | planned |
 
 ## 5 · Maps & Worlds
 
