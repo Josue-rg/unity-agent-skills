@@ -24,11 +24,11 @@ Re-run after changing a description or a rule:
 
 ### Trigger accuracy
 
-An agent received **only the 14 name+description pairs** ([`descriptions.txt`](descriptions.txt)) and named the skill it would load for 25 requests: **15 positive assignments and 10 near-miss negatives**, three and two per core skill. Prompt 9 counts as a positive for `scene-hierarchy` and a negative for `prefabs`, which is why the matrix has more assignments than prompts.
+An agent received **only the 14 name+description pairs** ([`descriptions.txt`](descriptions.txt)) and named the skill it would load for 26 requests. The matrix assigns **25 of them** to exactly one role: **15 positives and 10 near-miss negatives**, three and two per core skill. Prompt 25 is an extra observation outside the matrix.
 
 | | |
 |---|---|
-| Correct | **25 / 25** |
+| Correct | **26 / 26** |
 | Near-misses routed elsewhere | 10 / 10 |
 | Prompts and expectations | [`trigger-prompts.json`](trigger-prompts.json) |
 | Observed answers | [`trigger-results.json`](trigger-results.json) |

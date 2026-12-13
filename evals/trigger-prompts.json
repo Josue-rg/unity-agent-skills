@@ -1,239 +1,249 @@
 {
-    "version":  1,
-    "method":  "An agent receives only the 14 name+description pairs, never the skills, and names the single skill it would load for each request.",
-    "matrix":  {
-                   "unity-physics-movement":  {
-                                                  "positives":  [
-                                                                    1,
-                                                                    2,
-                                                                    3
-                                                                ],
-                                                  "negatives":  [
-                                                                    4,
-                                                                    5
-                                                                ]
-                                              },
-                   "unity-prefabs":  {
-                                         "positives":  [
-                                                           6,
-                                                           7,
-                                                           8
-                                                       ],
-                                         "negatives":  [
-                                                           9,
-                                                           10
-                                                       ]
-                                     },
-                   "unity-serialized-data":  {
-                                                 "positives":  [
-                                                                   11,
-                                                                   12,
-                                                                   13
-                                                               ],
-                                                 "negatives":  [
-                                                                   14,
-                                                                   15
-                                                               ]
-                                             },
-                   "unity-ui-ugui":  {
-                                         "positives":  [
-                                                           16,
-                                                           17,
-                                                           18
-                                                       ],
-                                         "negatives":  [
-                                                           19,
-                                                           20
-                                                       ]
-                                     },
-                   "unity-scene-hierarchy":  {
-                                                 "positives":  [
-                                                                   9,
-                                                                   21,
-                                                                   22
-                                                               ],
-                                                 "negatives":  [
-                                                                   23,
-                                                                   24
-                                                               ]
-                                             }
-               },
-    "prompts":  [
-                    {
-                        "id":  1,
-                        "text":  "El jugador atraviesa las paredes cuando corre rápido.",
-                        "expected":  "unity-physics-movement",
-                        "kind":  "positive",
-                        "skill":  "unity-physics-movement"
-                    },
-                    {
-                        "id":  2,
-                        "text":  "El personaje vibra cuando se queda quieto en una rampa.",
-                        "expected":  "unity-physics-movement",
-                        "kind":  "positive",
-                        "skill":  "unity-physics-movement"
-                    },
-                    {
-                        "id":  3,
-                        "text":  "Los enemigos salen disparados al aparecer en la escena.",
-                        "expected":  "unity-physics-movement",
-                        "kind":  "positive",
-                        "skill":  "unity-physics-movement"
-                    },
-                    {
-                        "id":  4,
-                        "text":  "Mi raycast no detecta el suelo.",
-                        "expected":  "unity-tags-layers",
-                        "kind":  "negative",
-                        "skill":  "unity-physics-movement"
-                    },
-                    {
-                        "id":  5,
-                        "text":  "Los botones del menú no responden a los clics.",
-                        "expected":  "unity-ui-ugui",
-                        "kind":  "negative",
-                        "skill":  "unity-physics-movement"
-                    },
-                    {
-                        "id":  6,
-                        "text":  "Los cambios que hago en una instancia desaparecen cuando hago Revert.",
-                        "expected":  "unity-prefabs",
-                        "kind":  "positive",
-                        "skill":  "unity-prefabs"
-                    },
-                    {
-                        "id":  7,
-                        "text":  "Necesito tres tipos de cofre que compartan el mismo prefab base.",
-                        "expected":  "unity-prefabs",
-                        "kind":  "positive",
-                        "skill":  "unity-prefabs"
-                    },
-                    {
-                        "id":  8,
-                        "text":  "Aparece \"Missing Prefab\" en rojo en la escena.",
-                        "expected":  "unity-prefabs",
-                        "kind":  "positive",
-                        "skill":  "unity-prefabs"
-                    },
-                    {
-                        "id":  9,
-                        "text":  "La escena tiene objetos sueltos en la raíz y no encuentro nada.",
-                        "expected":  "unity-scene-hierarchy",
-                        "kind":  "negative",
-                        "skill":  "unity-prefabs"
-                    },
-                    {
-                        "id":  10,
-                        "text":  "Al mover una carpeta se rompieron todas las referencias.",
-                        "expected":  "unity-project-structure",
-                        "kind":  "negative",
-                        "skill":  "unity-prefabs"
-                    },
-                    {
-                        "id":  11,
-                        "text":  "Al cambiar el valor por defecto en el código, los componentes siguen con el viejo.",
-                        "expected":  "unity-serialized-data",
-                        "kind":  "positive",
-                        "skill":  "unity-serialized-data"
-                    },
-                    {
-                        "id":  12,
-                        "text":  "Quiero una tabla de stats para 20 armas sin duplicar valores en cada una.",
-                        "expected":  "unity-serialized-data",
-                        "kind":  "positive",
-                        "skill":  "unity-serialized-data"
-                    },
-                    {
-                        "id":  13,
-                        "text":  "El Inspector de este componente tiene 25 campos y no se entiende.",
-                        "expected":  "unity-serialized-data",
-                        "kind":  "positive",
-                        "skill":  "unity-serialized-data"
-                    },
-                    {
-                        "id":  14,
-                        "text":  "La animación de ataque tarda en responder después del input.",
-                        "expected":  "unity-animation",
-                        "kind":  "negative",
-                        "skill":  "unity-serialized-data"
-                    },
-                    {
-                        "id":  15,
-                        "text":  "El volumen del menú no se puede ajustar bien con el slider.",
-                        "expected":  "unity-audio",
-                        "kind":  "negative",
-                        "skill":  "unity-serialized-data"
-                    },
-                    {
-                        "id":  16,
-                        "text":  "El HUD se desarma en el móvil y en un monitor ultrawide.",
-                        "expected":  "unity-ui-ugui",
-                        "kind":  "positive",
-                        "skill":  "unity-ui-ugui"
-                    },
-                    {
-                        "id":  17,
-                        "text":  "Los botones de la pantalla de pausa no reciben clics.",
-                        "expected":  "unity-ui-ugui",
-                        "kind":  "positive",
-                        "skill":  "unity-ui-ugui"
-                    },
-                    {
-                        "id":  18,
-                        "text":  "Necesito pestañas en el menú de opciones.",
-                        "expected":  "unity-ui-ugui",
-                        "kind":  "positive",
-                        "skill":  "unity-ui-ugui"
-                    },
-                    {
-                        "id":  19,
-                        "text":  "Todo se ve rosa después de cambiar el render pipeline.",
-                        "expected":  "unity-rendering",
-                        "kind":  "negative",
-                        "skill":  "unity-ui-ugui"
-                    },
-                    {
-                        "id":  20,
-                        "text":  "Al cargar el siguiente nivel, dos EventSystems se pelean.",
-                        "expected":  "unity-scene-loading",
-                        "kind":  "negative",
-                        "skill":  "unity-ui-ugui"
-                    },
-                    {
-                        "id":  21,
-                        "text":  "Los contenedores de la escena tienen escala rara y deforman a los hijos.",
-                        "expected":  "unity-scene-hierarchy",
-                        "kind":  "positive",
-                        "skill":  "unity-scene-hierarchy"
-                    },
-                    {
-                        "id":  22,
-                        "text":  "¿Qué objetos deberían marcarse estáticos para el bake de iluminación?",
-                        "expected":  "unity-scene-hierarchy",
-                        "kind":  "positive",
-                        "skill":  "unity-scene-hierarchy"
-                    },
-                    {
-                        "id":  23,
-                        "text":  "La variante del prefab y el prefab base se pisan los cambios.",
-                        "expected":  "unity-prefabs",
-                        "kind":  "negative",
-                        "skill":  "unity-scene-hierarchy"
-                    },
-                    {
-                        "id":  24,
-                        "text":  "Las animaciones de caminar y correr se ven mal al mezclarse.",
-                        "expected":  "unity-animation",
-                        "kind":  "negative",
-                        "skill":  "unity-scene-hierarchy"
-                    },
-                    {
-                        "id":  25,
-                        "text":  "Dos AudioListeners hacen que el sonido se escuche mal.",
-                        "expected":  "unity-scene-loading",
-                        "kind":  "negative",
-                        "skill":  "unity-scene-hierarchy"
-                    }
-                ],
-    "extraPrompt":  25
+  "version": 1,
+  "method": "The agent receives only the 14 name+description pairs, never the skills, and names the one skill it would load per request. The matrix assigns each of the 25 tested prompts to exactly one role; prompt 25 is an extra observation outside the matrix.",
+  "matrix": {
+    "unity-physics-movement": {
+      "positives": [
+        1,
+        2,
+        3
+      ],
+      "negatives": [
+        4,
+        5
+      ]
+    },
+    "unity-prefabs": {
+      "positives": [
+        6,
+        7,
+        8
+      ],
+      "negatives": [
+        10,
+        26
+      ]
+    },
+    "unity-serialized-data": {
+      "positives": [
+        11,
+        12,
+        13
+      ],
+      "negatives": [
+        14,
+        15
+      ]
+    },
+    "unity-ui-ugui": {
+      "positives": [
+        16,
+        17,
+        18
+      ],
+      "negatives": [
+        19,
+        20
+      ]
+    },
+    "unity-scene-hierarchy": {
+      "positives": [
+        9,
+        21,
+        22
+      ],
+      "negatives": [
+        23,
+        24
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "id": 1,
+      "text": "El jugador atraviesa las paredes cuando corre rápido.",
+      "expected": "unity-physics-movement",
+      "kind": "positive",
+      "skill": "unity-physics-movement"
+    },
+    {
+      "id": 2,
+      "text": "El personaje vibra cuando se queda quieto en una rampa.",
+      "expected": "unity-physics-movement",
+      "kind": "positive",
+      "skill": "unity-physics-movement"
+    },
+    {
+      "id": 3,
+      "text": "Los enemigos salen disparados al aparecer en la escena.",
+      "expected": "unity-physics-movement",
+      "kind": "positive",
+      "skill": "unity-physics-movement"
+    },
+    {
+      "id": 4,
+      "text": "Mi raycast no detecta el suelo.",
+      "expected": "unity-tags-layers",
+      "kind": "negative",
+      "skill": "unity-physics-movement"
+    },
+    {
+      "id": 5,
+      "text": "Los botones del menú no responden a los clics.",
+      "expected": "unity-ui-ugui",
+      "kind": "negative",
+      "skill": "unity-physics-movement"
+    },
+    {
+      "id": 6,
+      "text": "Los cambios que hago en una instancia desaparecen cuando hago Revert.",
+      "expected": "unity-prefabs",
+      "kind": "positive",
+      "skill": "unity-prefabs"
+    },
+    {
+      "id": 7,
+      "text": "Necesito tres tipos de cofre que compartan el mismo prefab base.",
+      "expected": "unity-prefabs",
+      "kind": "positive",
+      "skill": "unity-prefabs"
+    },
+    {
+      "id": 8,
+      "text": "Aparece \"Missing Prefab\" en rojo en la escena.",
+      "expected": "unity-prefabs",
+      "kind": "positive",
+      "skill": "unity-prefabs"
+    },
+    {
+      "id": 9,
+      "text": "La escena tiene objetos sueltos en la raíz y no encuentro nada.",
+      "expected": "unity-scene-hierarchy",
+      "kind": "negative",
+      "skill": "unity-prefabs"
+    },
+    {
+      "id": 10,
+      "text": "Al mover una carpeta se rompieron todas las referencias.",
+      "expected": "unity-project-structure",
+      "kind": "negative",
+      "skill": "unity-prefabs"
+    },
+    {
+      "id": 11,
+      "text": "Al cambiar el valor por defecto en el código, los componentes siguen con el viejo.",
+      "expected": "unity-serialized-data",
+      "kind": "positive",
+      "skill": "unity-serialized-data"
+    },
+    {
+      "id": 12,
+      "text": "Quiero una tabla de stats para 20 armas sin duplicar valores en cada una.",
+      "expected": "unity-serialized-data",
+      "kind": "positive",
+      "skill": "unity-serialized-data"
+    },
+    {
+      "id": 13,
+      "text": "El Inspector de este componente tiene 25 campos y no se entiende.",
+      "expected": "unity-serialized-data",
+      "kind": "positive",
+      "skill": "unity-serialized-data"
+    },
+    {
+      "id": 14,
+      "text": "La animación de ataque tarda en responder después del input.",
+      "expected": "unity-animation",
+      "kind": "negative",
+      "skill": "unity-serialized-data"
+    },
+    {
+      "id": 15,
+      "text": "El volumen del menú no se puede ajustar bien con el slider.",
+      "expected": "unity-audio",
+      "kind": "negative",
+      "skill": "unity-serialized-data"
+    },
+    {
+      "id": 16,
+      "text": "El HUD se desarma en el móvil y en un monitor ultrawide.",
+      "expected": "unity-ui-ugui",
+      "kind": "positive",
+      "skill": "unity-ui-ugui"
+    },
+    {
+      "id": 17,
+      "text": "Los botones de la pantalla de pausa no reciben clics.",
+      "expected": "unity-ui-ugui",
+      "kind": "positive",
+      "skill": "unity-ui-ugui"
+    },
+    {
+      "id": 18,
+      "text": "Necesito pestañas en el menú de opciones.",
+      "expected": "unity-ui-ugui",
+      "kind": "positive",
+      "skill": "unity-ui-ugui"
+    },
+    {
+      "id": 19,
+      "text": "Todo se ve rosa después de cambiar el render pipeline.",
+      "expected": "unity-rendering",
+      "kind": "negative",
+      "skill": "unity-ui-ugui"
+    },
+    {
+      "id": 20,
+      "text": "Al cargar el siguiente nivel, dos EventSystems se pelean.",
+      "expected": "unity-scene-loading",
+      "kind": "negative",
+      "skill": "unity-ui-ugui"
+    },
+    {
+      "id": 21,
+      "text": "Los contenedores de la escena tienen escala rara y deforman a los hijos.",
+      "expected": "unity-scene-hierarchy",
+      "kind": "positive",
+      "skill": "unity-scene-hierarchy"
+    },
+    {
+      "id": 22,
+      "text": "¿Qué objetos deberían marcarse estáticos para el bake de iluminación?",
+      "expected": "unity-scene-hierarchy",
+      "kind": "positive",
+      "skill": "unity-scene-hierarchy"
+    },
+    {
+      "id": 23,
+      "text": "La variante del prefab y el prefab base se pisan los cambios.",
+      "expected": "unity-prefabs",
+      "kind": "negative",
+      "skill": "unity-scene-hierarchy"
+    },
+    {
+      "id": 24,
+      "text": "Las animaciones de caminar y correr se ven mal al mezclarse.",
+      "expected": "unity-animation",
+      "kind": "negative",
+      "skill": "unity-scene-hierarchy"
+    },
+    {
+      "id": 25,
+      "text": "Dos AudioListeners hacen que el sonido se escuche mal.",
+      "expected": "unity-scene-loading",
+      "kind": "negative",
+      "skill": "unity-scene-hierarchy"
+    },
+    {
+      "id": 26,
+      "text": "Los hijos del prefab se deforman cuando escalo el contenedor padre.",
+      "expected": "unity-scene-hierarchy",
+      "kind": "negative",
+      "skill": "unity-prefabs"
+    }
+  ],
+  "extraPrompt": 25,
+  "notInMatrix": [
+    25
+  ]
 }

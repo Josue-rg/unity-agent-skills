@@ -8,19 +8,46 @@ All notable changes to this project are documented here. Format follows
 
 Nothing yet.
 
-## [0.5.0] - 2026-12-13
+## [0.7.0] - 2026-12-13
 
 ### Fixed
 
-- Prefab override recipe: root resolved before the check, so selecting a child reports the root's overrides.
-- `SceneLoader`: reentrancy guard, same-level loads are a no-op, `LevelLoaded` is exception-safe, unload result checked.
-- `install-sample.ps1`: adds `com.unity.ugui` by inserting into `dependencies`, verifies the write, and fails instead of silently skipping the UI audit.
-- Public drift: "one skill, one job", "Install that one first", line limits unified at 300, `## Rules` marked optional, CHANGELOG sections for 0.2 to 0.5.
+- Eval matrix: 25 unique assignments (15 positives, 10 negatives) over 26 prompts, each prompt used once, prompt 25 as an extra observation. Score 26/26; the README counts now match the data.
+- `CHANGELOG.md` gained the missing 0.6.0 section.
+- `CONTRIBUTING.md` duplicate parenthesis.
 
 ### Changed
 
-- Validator: `MAX_SKILL_LINES` raised to 300 and enforced; self-test now asserts specific errors and covers 11 isolated cases.
-- Evals: explicit 15/10 matrix over 25 prompts, with the README claims corrected.
+- `install-sample.ps1` parses and rewrites the manifest as JSON instead of inserting text, so an empty or unusual `dependencies` block cannot produce invalid JSON.
+- `samples/README.md` no longer calls 6000.6.0f1 an LTS.
+- `unity-scene-loading` documents that reloading the current level is a separate flow.
+
+## [0.6.0] - 2026-12-13
+
+### Fixed
+
+- Prefab override report: root resolved before the check, so selecting a child reports the root's overrides.
+- `SceneLoader`: reentrancy guard, same-level loads are a no-op, `LevelLoaded` is exception-safe, unload result checked, `_isLoading` released in `finally`.
+- `install-sample.ps1`: adds `com.unity.ugui` by parsing and rewriting the manifest, verifies the result, and fails instead of silently skipping the UI audit.
+- Public drift: "one skill, one job", "Install that one first", line limits unified at **300**, `## Rules` marked optional.
+
+### Changed
+
+- Validator: `MAX_SKILL_LINES` is 300 and enforced; self-test asserts specific errors across 11 isolated cases.
+- Evals: the matrix is 25 unique assignments (15 positives, 10 negatives) over 26 prompts, with prompt 25 as an extra observation.
+
+## [0.5.0] - 2026-12-13
+
+### Added
+
+- `samples/`: copy-paste scripts compiled in Unity 6000.6.0f1.
+- `evals/`: A/B cases with rubrics and a trigger matrix.
+- `SYMPTOMS.md`, `tools/unity-audits/`, `unity-scene-loading`.
+
+### Fixed
+
+- Prefab override recipe API, `SceneLoader` failure path, `UIAudit` package dependency.
+- Docs drift, residual text, audit false positives, validator cross-surface checks.
 
 ## [0.4.0] - 2026-12-13
 

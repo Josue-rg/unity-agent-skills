@@ -28,7 +28,7 @@ skills/<name>/
 2. `## When this applies`
 3. `## When it does not apply` — with routing to the skill that takes over
 4. The decision table or tree that resolves most cases
-5. `## Rules` (recommended, not required by the validator) (recommended; not required by the validator)
+5. `## Rules` (recommended, not required by the validator)
 6. `## Delivery` — the four fields: created/changed, location, how to edit, still manual
 7. `## Verification before delivery`
 8. `## Anti-patterns`
