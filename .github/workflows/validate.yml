@@ -15,3 +15,5 @@ jobs:
           python-version: "3.12"
       - name: Validate skills
         run: python tools/check_skills.py
+      - name: Validator self-test
+        run: python tools/check_skills.py --self-test
