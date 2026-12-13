@@ -37,9 +37,15 @@ Any folder named `Editor` keeps them out of the build. The `.asmdef` sets `UGUI_
 - `UI` counts `EventSystem` objects across the loaded scenes, which is how the
   duplicate-singleton bug shows up.
 
-## Not covered
+## Heuristics that are deliberately lenient
 
-These are heuristics, not a linter. They do not check art quality, naming
-conventions per project, or anything that needs a human decision. When an audit
-reports nothing, the checklist is satisfied mechanically — not necessarily
-correctly.
+| Check | Behaviour |
+|---|---|
+| Free layers | Counted in the header only. A project with free slots logs "Nothing to report" |
+| `CanvasScaler` | Only required on **root** canvases. Nested canvases usually inherit the scaler |
+| Raycast Target | Reported as a review hint, not an issue: a modal backdrop is supposed to block clicks |
+| Generated names | `(1)`, `(Clone)` and ` Copy` are flagged; other naming conventions are project-specific |
+| Static flags on dynamic bodies | Only when the object has a non-kinematic `Rigidbody` |
+
+The audits are a smoke test for structure, not a style linter. A clean run means the
+mechanical checklist passed, not that the work is correct.
